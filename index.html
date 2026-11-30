@@ -398,7 +398,7 @@ footer button:hover{color:var(--tx)}
 <!-- ============ ADMIN ============ -->
 <section id="view-admin" hidden>
   <div class="a-head">
-    <div><h1><span data-icon="shield" style="color:var(--acc)"></span> Admin Control Panel</h1><p class="muted" style="font-size:13.5px;margin-top:4px">Signed in as <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="265547424f524e4755131f66414b474f4a0845494b">[email&#160;protected]</a> • live data from <span id="a-mode"></span></p></div>
+    <div><h1><span data-icon="shield" style="color:var(--acc)"></span> Admin Control Panel</h1><p class="muted" style="font-size:13.5px;margin-top:4px">Signed in as <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="403321242934282133757900272d21292c6e232f2d">[email&#160;protected]</a> • live data from <span id="a-mode"></span></p></div>
     <button class="btn btn-danger" id="a-logout" data-icon="logout"> Logout</button>
   </div>
   <div class="sgrid" id="a-stats"></div>
@@ -595,21 +595,24 @@ const baseUrl = () => {
   if (location.protocol === 'file:') return location.href.split('#')[0].split('?')[0];
   return `https://${firebaseConfig.projectId}.web.app/`;
 };
+let syncingHash = false;
 const catPath = cat => {
-  const base = rootPath();
-  if (!cat || cat === 'home' || !CATEGORIES[cat]) return base;
-  return base + CATEGORIES[cat].slug;
+  const isHome = !cat || cat === 'home' || !CATEGORIES[cat];
+  if (isWebProto()) {
+    const base = rootPath();
+    return isHome ? base : `${base}#${CATEGORIES[cat].slug}`;
+  }
+  return isHome ? './' : `#${CATEGORIES[cat].slug}`;
 };
 const catUrl = cat => {
-  const b = baseUrl();
+  const b = baseUrl().replace(/\/?$/, '/');
   if (!cat || cat === 'home' || !CATEGORIES[cat]) return b;
-  if (location.protocol === 'file:') return `${b}#/${CATEGORIES[cat].slug}`;
-  return b.replace(/\/?$/, '/') + CATEGORIES[cat].slug;
+  return `${b}#${CATEGORIES[cat].slug}`;
 };
 function catFromLocation() {
   const qc = new URLSearchParams(location.search).get('cat');
   if (qc && SLUG_TO_CAT[qc.toLowerCase()]) return SLUG_TO_CAT[qc.toLowerCase()];
-  const h = location.hash.replace(/^#\/?/, '');
+  const h = location.hash.replace(/^#\/?/, '').replace(/\/+$/, '');
   if (h) {
     let hd = h; try { hd = decodeURIComponent(h); } catch {}
     if (SLUG_TO_CAT[hd.toLowerCase()]) return SLUG_TO_CAT[hd.toLowerCase()];
@@ -623,15 +626,29 @@ function catFromLocation() {
   return 'home';
 }
 function syncCatUrl(cat, replace = false) {
+  const isHome = !cat || cat === 'home' || !CATEGORIES[cat];
+  const hashPart = isHome ? '' : `#${CATEGORIES[cat].slug}`;
   try {
     if (isWebProto()) {
-      const target = catPath(cat);
-      if (location.pathname + location.search !== target) {
+      const target = rootPath() + hashPart;
+      const cur = location.pathname + location.search + location.hash;
+      if (cur !== target) {
         history[replace ? 'replaceState' : 'pushState'](null, '', target);
       }
-    } else if (location.protocol === 'file:') {
-      const targetHash = (!cat || cat === 'home' || !CATEGORIES[cat]) ? '' : `#/${CATEGORIES[cat].slug}`;
-      if (location.hash !== targetHash) history[replace ? 'replaceState' : 'pushState'](null, '', location.pathname + targetHash);
+      return;
+    }
+    if (location.protocol === 'file:') {
+      if (location.hash !== hashPart) {
+        history[replace ? 'replaceState' : 'pushState'](null, '', location.pathname + hashPart);
+      }
+      return;
+    }
+  } catch {}
+  try {
+    if (location.hash !== hashPart) {
+      syncingHash = true;
+      location.hash = isHome ? '' : CATEGORIES[cat].slug;
+      setTimeout(() => { syncingHash = false; }, 0);
     }
   } catch {}
 }
@@ -1089,16 +1106,21 @@ function openCreate() {
   openModal('m-create');
   setTimeout(() => $('#f-title')?.focus(), 50);
 }
+let adultAskPromise = null;
 async function ensureAdultOk() {
   if (SS.get('vls_18ok') === '1' || state.admin) return true;
-  const ok = await confirmBox(
+  if (adultAskPromise) return adultAskPromise;
+  adultAskPromise = confirmBox(
     '18+ Adult Category',
     'This category contains adult (18+) videos. Confirm that you are at least 18 years old to browse and watch.',
     'I am 18+ — Continue',
     'btn-primary'
-  );
-  if (ok) SS.set('vls_18ok', '1');
-  return ok;
+  ).then(ok => {
+    adultAskPromise = null;
+    if (ok) SS.set('vls_18ok', '1');
+    return ok;
+  });
+  return adultAskPromise;
 }
 async function selectCategory(cat, scroll = false, opts = {}) {
   const next = (cat === 'home' || CATEGORIES[cat]) ? cat : 'home';
@@ -1243,8 +1265,8 @@ function updatePreview() {
   const hint = $('#f-cat-hint');
   if (hint) {
     hint.textContent = cm.home
-      ? `${cm.name} videos appear on the main homepage (/) and at /${cm.slug}.`
-      : `${cm.name} videos get their own category page at /${cm.slug} (hidden from the default homepage).`;
+      ? `${cm.name} videos appear on the main homepage and at #${cm.slug}.`
+      : `${cm.name} videos get their own shareable hashtag link at #${cm.slug} (hidden from the default homepage).`;
   }
   const p = parseVideo(d.videoUrl);
   $('#f-detect').textContent = !d.videoUrl ? 'Paste a link to auto-detect the video type.' : (!isHttp(d.videoUrl) ? 'Enter a valid video URL (e.g. https://youtu.be/…)' : (p.kind === 'external' ? 'Unknown host — visitors will get a button that opens the link in a new tab.' : `Detected: ${p.label} — will play in an embedded player.`));
@@ -1284,7 +1306,7 @@ function renderCatControls(visible) {
   const sel = $('#feed-cat-select');
   if (sel) {
     sel.innerHTML = `<option value="home" ${state.cat === 'home' ? 'selected' : ''}>Homepage: Funny &amp; Movies (${homeCount})</option>` +
-      Object.entries(CATEGORIES).map(([k, c]) => `<option value="${k}" ${state.cat === k ? 'selected' : ''}>${esc(c.name)} — /${esc(c.slug)} (${counts[k] || 0})</option>`).join('');
+      Object.entries(CATEGORIES).map(([k, c]) => `<option value="${k}" ${state.cat === k ? 'selected' : ''}>${esc(c.name)} — #${esc(c.slug)} (${counts[k] || 0})</option>`).join('');
     sel.value = state.cat;
   }
   const urlBtn = $('#feed-cat-url');
@@ -1293,7 +1315,7 @@ function renderCatControls(visible) {
       const slug = CATEGORIES[state.cat].slug;
       urlBtn.hidden = false;
       urlBtn.dataset.copy = catUrl(state.cat);
-      urlBtn.innerHTML = `${icon('link', 12)} <code class="mono">/${esc(slug)}</code> ${icon('copy', 12)}`;
+      urlBtn.innerHTML = `${icon('link', 12)} <code class="mono">#${esc(slug)}</code> ${icon('copy', 12)}`;
     } else {
       urlBtn.hidden = true;
     }
@@ -1323,7 +1345,7 @@ function renderFeed() {
   $('#feed-title').textContent = isHome ? 'Featured: Funny & Movies' : `${cm.name} Videos`;
   $('#feed-sub').textContent = isHome
     ? 'Showing Funny & Movies on homepage — select any category below or use Search to find any video.'
-    : `Category link: #/${cm.slug} — choose “Homepage (Movies & Funny)” or search above anytime.`;
+    : `Category link: #${cm.slug} — choose “Homepage (Movies & Funny)” or search above anytime.`;
   $('#feed-count').textContent = `${list.length} video${list.length === 1 ? '' : 's'}`;
   if (!state.loaded) return;
   const emptyMsg = isHome
@@ -1634,7 +1656,7 @@ async function adminAction(act, id) {
 function updateHomeTitle() {
   if (state.view !== 'home') return;
   if (state.cat !== 'home' && CATEGORIES[state.cat]) {
-    document.title = `${CATEGORIES[state.cat].name} Videos (/${CATEGORIES[state.cat].slug}) — VaultLink`;
+    document.title = `${CATEGORIES[state.cat].name} Videos (#${CATEGORIES[state.cat].slug}) — VaultLink`;
   } else {
     document.title = 'VaultLink — Share videos behind optional unlock steps';
   }
@@ -1666,11 +1688,12 @@ function showAdmin() {
   setView('admin'); ensureVideos(); ensureUsers(); renderAdmin();
 }
 function route() {
+  if (syncingHash) return;
   const v = new URLSearchParams(location.search).get('v');
   if (v) { openWatch(v); return; }
   const urlCat = catFromLocation();
   if (urlCat !== 'home') {
-    selectCategory(urlCat, false, { fromRoute: true, skipUrl: true });
+    selectCategory(urlCat, false, { fromRoute: true, replace: true });
     return;
   }
   if (state.admin && state.view === 'admin') showAdmin();
@@ -1711,6 +1734,11 @@ function submitLogin(e) {
 /* ================================ BOOT ============================== */
 async function boot() {
   $('#yr').textContent = new Date().getFullYear();
+  if (isWebProto()) {
+    const rp = rootPath();
+    if ($('#nav-logo')) $('#nav-logo').href = rp;
+    if ($('#gone-home')) $('#gone-home').href = rp;
+  }
   $('#f-cat').innerHTML = catOptionsHtml('movies');
   $('#e-cat').innerHTML = catOptionsHtml('movies');
   $('#a-cat').innerHTML = `<option value="all">All Categories</option>` + catOptionsHtml('');
@@ -1835,5 +1863,5 @@ document.addEventListener('keydown', e => {
 
 bootReady = boot();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6279217c9dc46f0',t:'MTc5NjAxNzc4NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6279217c9dc46f0',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a627b418cb3377fc',t:'MTc5NjAxOTE3OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a627b418cb3377fc',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
