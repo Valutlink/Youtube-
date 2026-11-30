@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Redirecting — VaultLink</title>
+<script>
+// GitHub Pages SPA fallback: converts /Youtube-/movies or /Youtube-/18+ into /Youtube-/#/movies
+(function () {
+  var p = location.pathname.replace(/\/+$/, '');
+  var idx = p.lastIndexOf('/');
+  var base = idx >= 0 ? p.slice(0, idx + 1) : '/';
+  var seg = idx >= 0 ? p.slice(idx + 1) : '';
+  location.replace(location.origin + base + (location.search || '') + (seg ? '#/' + seg : ''));
+})();
+</script>
+</head>
+<body style="background:#09090B;color:#a1a1aa;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0">
+Redirecting…
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6279b34deb5ca57',t:'MTc5NjAxODE1OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6279b34deb5ca57',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
