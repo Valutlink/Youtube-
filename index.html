@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script data-cfasync="false" src="https://4xfreedom.com/1/da6c5b79d51a418f70fc05f73297e7f0"></script>
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VaultLink — Share videos behind optional unlock steps</title>
@@ -588,10 +588,21 @@ function parseVideo(u) {
 
 /* ============================ BACKENDS ============================ */
 let lastErrAt = 0;
+function friendlyErr(e) {
+  const c = (e && e.code) || '', m = (e && e.message) || String(e);
+  if (/permission-denied/.test(c) || /insufficient permissions/i.test(m))
+    return 'Firestore rules are blocking access. Open Firebase Console → Firestore Database → Rules, paste the rules from the Setup guide and click Publish.';
+  if (/unavailable|timeout|offline|deadline/i.test(c + ' ' + m))
+    return 'Cannot reach Firestore. In Firebase Console open Build → Firestore Database and make sure the database is CREATED for this project, then publish the rules (Setup guide). Also check your internet connection.';
+  if (/not-found/.test(c)) return 'Firestore database not found. Create it in Firebase Console → Build → Firestore Database → Create database.';
+  if (/api-key|invalid-argument|failed-precondition/.test(c)) return 'Firestore problem (' + c + '): ' + m;
+  return m;
+}
 function backendError(e) {
   if (Date.now() - lastErrAt < 8000) return; lastErrAt = Date.now();
-  toast('Firestore error: ' + (e.code || e.message) + '. Check your config & rules (Setup).', 'error');
+  toast(friendlyErr(e), 'error');
 }
+const withTimeout = (p, ms = 12000) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(Object.assign(new Error('Request timed out'), { code: 'timeout' })), ms))]);
 
 function localBackend() {
   const K = { v: 'vls_db_videos', u: 'vls_db_users' };
@@ -623,7 +634,9 @@ function localBackend() {
 async function firebaseBackend(cfg) {
   const V = 'https://www.gstatic.com/firebasejs/10.12.2/';
   const [A, F] = await Promise.all([import(V + 'firebase-app.js'), import(V + 'firebase-firestore.js')]);
-  const app = A.initializeApp(cfg); const fdb = F.getFirestore(app);
+  const app = A.initializeApp(cfg);
+  let fdb;
+  try { fdb = F.initializeFirestore(app, { experimentalAutoDetectLongPolling: true }); } catch { fdb = F.getFirestore(app); }
   const vd = id => F.doc(fdb, 'videos', id), ud = id => F.doc(fdb, 'users', id);
   const err = e => { console.error(e); backendError(e); };
   const snapList = s => s.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -809,19 +822,20 @@ async function createLink(e) {
   if (msg) { err.textContent = msg; return; }
   const btn = $('#f-submit'); btn.disabled = true; const old = btn.innerHTML; btn.innerHTML = '<span class="spin"></span> Publishing…';
   try {
-    const u = await db.getUser(deviceId);
+    let u = null;
+    try { u = await withTimeout(db.getUser(deviceId), 10000); } catch (ex) { if (/permission|timeout|unavailable|offline/i.test((ex.code || '') + ex.message)) throw ex; }
     if (u && (u.status || 'active') !== 'active') throw new Error(`Your device has been ${u.status} by an admin — you cannot create new links.`);
     let id = null;
-    for (let i = 0; i < 8 && !id; i++) { const c = 'vid_' + rid(8); if (!(await db.videoExists(c))) id = c; }
+    for (let i = 0; i < 8 && !id; i++) { const c = 'vid_' + rid(8); if (!(await withTimeout(db.videoExists(c), 10000))) id = c; }
     if (!id) throw new Error('Could not allocate a unique ID. Please try again.');
     const token = rid(24), now = Date.now();
-    await db.createVideo(id, { title: d.title, videoUrl: d.videoUrl, thumbUrl: d.thumbUrl, steps: d.steps, views: 0, unlocks: 0, disabled: false, ownerBlocked: false, ownerId: deviceId, creatorToken: token, createdAt: now, updatedAt: now });
-    await db.mergeUser(deviceId, { lastActive: now, status: u?.status || 'active', createdAt: u?.createdAt || now }, { linkCount: 1 }).catch(() => {});
+    await withTimeout(db.createVideo(id, { title: d.title, videoUrl: d.videoUrl, thumbUrl: d.thumbUrl, steps: d.steps, views: 0, unlocks: 0, disabled: false, ownerBlocked: false, ownerId: deviceId, creatorToken: token, createdAt: now, updatedAt: now }), 15000);
+    withTimeout(db.mergeUser(deviceId, { deviceId, lastActive: now, status: u?.status || 'active', createdAt: u?.createdAt || now }, { linkCount: 1 }), 15000).catch(() => {});
     const ml = myLinks(); ml.unshift({ id, token, createdAt: now }); LS.set('vls_mylinks', ml.slice(0, 200));
     showResult(id, d.title); toast('Unique video link created!');
     $('#f-title').value = $('#f-url').value = $('#f-thumb').value = ''; sbCreate.set([]); updatePreview();
     renderMine();
-  } catch (ex) { console.error(ex); err.textContent = ex.message || 'Something went wrong.'; }
+  } catch (ex) { console.error(ex); err.textContent = friendlyErr(ex) || 'Something went wrong.'; }
   finally { btn.disabled = false; btn.innerHTML = old; }
 }
 
@@ -1063,17 +1077,22 @@ async function boot() {
   sbEdit = StepBuilder($('#sb-edit'));
   injectIcons(); updatePreview();
 
-  // user tracking
-  try {
-    const now = Date.now(); const u = await db.getUser(deviceId);
-    if (!u) await db.mergeUser(deviceId, { deviceId, status: 'active', createdAt: now, lastActive: now, agent: navigator.userAgent.slice(0, 80) }, { linkCount: 0 });
-    else await db.mergeUser(deviceId, { deviceId, lastActive: now }, null);
-    db.subscribeUser(deviceId, u => { state.me = u; });
-    setInterval(() => db.mergeUser(deviceId, { deviceId, lastActive: Date.now() }, null).catch(() => {}), 60000);
-  } catch (e) { console.error(e); backendError(e); }
   setInterval(() => { if (state.view === 'admin') renderAdmin(); }, 30000);
-
   route();
+
+  // user tracking (non-blocking so the UI never waits on the network)
+  (async () => {
+    try {
+      const now = Date.now(); const u = await withTimeout(db.getUser(deviceId), 10000);
+      if (!u) await db.mergeUser(deviceId, { deviceId, status: 'active', createdAt: now, lastActive: now, agent: navigator.userAgent.slice(0, 80) }, { linkCount: 0 });
+      else await db.mergeUser(deviceId, { deviceId, lastActive: now }, null);
+      db.subscribeUser(deviceId, u => { state.me = u; });
+      setInterval(() => db.mergeUser(deviceId, { deviceId, lastActive: Date.now() }, null).catch(() => {}), 60000);
+    } catch (e) {
+      console.error(e);
+      if (live) { $('#banner').hidden = false; $('#banner-t').textContent = friendlyErr(e); $('#sync-dot').classList.remove('live'); $('#sync-txt').textContent = 'Firestore not reachable'; }
+    }
+  })();
 }
 
 /* ============================== EVENTS ============================== */
