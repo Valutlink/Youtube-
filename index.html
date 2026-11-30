@@ -279,7 +279,7 @@ footer button:hover{color:var(--tx)}
 
 <header class="nav">
   <div class="wrap">
-    <a class="logo" id="nav-logo" href="./"><i data-icon="play"></i><span>VaultLink</span></a>
+    <a class="logo" id="nav-logo" href="/"><i data-icon="play"></i><span>VaultLink</span></a>
     <div class="nav-search">
       <div class="sbox">
         <span class="s-ic" data-icon="search"></span>
@@ -335,6 +335,7 @@ footer button:hover{color:var(--tx)}
       <p class="muted" id="feed-sub" style="font-size:13px;margin-top:3px">Showing Funny &amp; Movies on homepage — select any category below or use Search to find any video.</p>
     </div>
     <div class="feed-ctl">
+      <button type="button" class="pill pill-cat" id="feed-cat-url" hidden title="Copy category URL"></button>
       <select id="feed-cat-select" aria-label="Select video category"></select>
       <span class="pill" id="feed-count">0 videos</span>
     </div>
@@ -359,7 +360,7 @@ footer button:hover{color:var(--tx)}
     <h2 id="gone-t">Link unavailable</h2>
     <p class="muted" id="gone-p"></p>
     <div style="margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-      <a class="btn btn-primary" href="./" id="gone-home">Browse Videos</a>
+      <a class="btn btn-primary" href="/" id="gone-home">Browse Videos</a>
       <button class="btn" type="button" data-open-create="1" data-icon="plus">Create a Video Link</button>
     </div>
   </div>
@@ -397,7 +398,7 @@ footer button:hover{color:var(--tx)}
 <!-- ============ ADMIN ============ -->
 <section id="view-admin" hidden>
   <div class="a-head">
-    <div><h1><span data-icon="shield" style="color:var(--acc)"></span> Admin Control Panel</h1><p class="muted" style="font-size:13.5px;margin-top:4px">Signed in as <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1d6e7c797469757c6e28245d7a707c7471337e7270">[email&#160;protected]</a> • live data from <span id="a-mode"></span></p></div>
+    <div><h1><span data-icon="shield" style="color:var(--acc)"></span> Admin Control Panel</h1><p class="muted" style="font-size:13.5px;margin-top:4px">Signed in as <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d1a2b0b5b8a5b9b0a2e4e891b6bcb0b8bdffb2bebc">[email&#160;protected]</a> • live data from <span id="a-mode"></span></p></div>
     <button class="btn btn-danger" id="a-logout" data-icon="logout"> Logout</button>
   </div>
   <div class="sgrid" id="a-stats"></div>
@@ -542,16 +543,28 @@ const STEP_TYPES = {
   custom:    { name:'Custom Action',           label:'Complete Action',     ph:'https://…',                          icon:'star' }
 };
 const CATEGORIES = {
-  movies: { name:'Movies',           icon:'film',    home:true },
-  funny:  { name:'Funny',            icon:'smile',   home:true },
-  music:  { name:'Music',            icon:'music',   home:false },
-  gaming: { name:'Gaming',           icon:'gamepad', home:false },
-  viral:  { name:'Viral & Clips',    icon:'flame',   home:false },
-  anime:  { name:'Anime',            icon:'star',    home:false },
-  sports: { name:'Sports',           icon:'trophy',  home:false },
-  tech:   { name:'Tech & Tutorials', icon:'tv',      home:false },
-  adult:  { name:'Adult (18+)',      icon:'alert',   home:false, adult:true },
-  other:  { name:'Other',            icon:'grid',    home:false }
+  movies: { name:'Movies',           slug:'movies', icon:'film',    home:true },
+  funny:  { name:'Funny',            slug:'funny',  icon:'smile',   home:true },
+  music:  { name:'Music',            slug:'music',  icon:'music',   home:false },
+  gaming: { name:'Gaming',           slug:'gaming', icon:'gamepad', home:false },
+  viral:  { name:'Viral & Clips',    slug:'viral',  icon:'flame',   home:false },
+  anime:  { name:'Anime',            slug:'anime',  icon:'star',    home:false },
+  sports: { name:'Sports',           slug:'sports', icon:'trophy',  home:false },
+  tech:   { name:'Tech & Tutorials', slug:'tech',   icon:'tv',      home:false },
+  adult:  { name:'Adult (18+)',      slug:'18+',    icon:'alert',   home:false, adult:true },
+  other:  { name:'Other',            slug:'other',  icon:'grid',    home:false }
+};
+const SLUG_TO_CAT = {
+  movies:'movies', movie:'movies',
+  funny:'funny', comedy:'funny',
+  music:'music',
+  gaming:'gaming', games:'gaming',
+  viral:'viral', clips:'viral',
+  anime:'anime',
+  sports:'sports', sport:'sports',
+  tech:'tech',
+  '18+':'adult', '18':'adult', adult:'adult', nsfw:'adult',
+  other:'other'
 };
 
 /* ------------------------------ UTILS ------------------------------ */
@@ -567,11 +580,61 @@ const normUrl = u => {
 };
 const isHttp = u => { try { const x = new URL(u); return x.protocol === 'http:' || x.protocol === 'https:'; } catch { return false; } };
 const fmt = n => Number(n || 0).toLocaleString();
+const isWebProto = () => location.protocol === 'http:' || location.protocol === 'https:';
+const rootPath = () => {
+  if (!isWebProto()) return '/';
+  let p = location.pathname || '/';
+  try { p = decodeURIComponent(p); } catch {}
+  p = p.replace(/\/index\.html$/i, '/');
+  const m = p.match(/^(.*?\/)([^/]+)\/?$/);
+  if (m && SLUG_TO_CAT[m[2].toLowerCase()]) return m[1];
+  return p.endsWith('/') ? p : (p + '/');
+};
 const baseUrl = () => {
-  const clean = location.href.split('#')[0].split('?')[0];
-  if (/^https?:\/\//i.test(clean) || /^file:/i.test(clean)) return clean;
+  if (isWebProto()) return location.origin + rootPath();
+  if (location.protocol === 'file:') return location.href.split('#')[0].split('?')[0];
   return `https://${firebaseConfig.projectId}.web.app/`;
 };
+const catPath = cat => {
+  const base = rootPath();
+  if (!cat || cat === 'home' || !CATEGORIES[cat]) return base;
+  return base + CATEGORIES[cat].slug;
+};
+const catUrl = cat => {
+  const b = baseUrl();
+  if (!cat || cat === 'home' || !CATEGORIES[cat]) return b;
+  if (location.protocol === 'file:') return `${b}#/${CATEGORIES[cat].slug}`;
+  return b.replace(/\/?$/, '/') + CATEGORIES[cat].slug;
+};
+function catFromLocation() {
+  const qc = new URLSearchParams(location.search).get('cat');
+  if (qc && SLUG_TO_CAT[qc.toLowerCase()]) return SLUG_TO_CAT[qc.toLowerCase()];
+  const h = location.hash.replace(/^#\/?/, '');
+  if (h) {
+    let hd = h; try { hd = decodeURIComponent(h); } catch {}
+    if (SLUG_TO_CAT[hd.toLowerCase()]) return SLUG_TO_CAT[hd.toLowerCase()];
+  }
+  if (isWebProto()) {
+    let p = location.pathname || '/';
+    try { p = decodeURIComponent(p); } catch {}
+    const seg = p.replace(/\/+$/, '').split('/').pop().toLowerCase();
+    if (seg && SLUG_TO_CAT[seg]) return SLUG_TO_CAT[seg];
+  }
+  return 'home';
+}
+function syncCatUrl(cat, replace = false) {
+  try {
+    if (isWebProto()) {
+      const target = catPath(cat);
+      if (location.pathname + location.search !== target) {
+        history[replace ? 'replaceState' : 'pushState'](null, '', target);
+      }
+    } else if (location.protocol === 'file:') {
+      const targetHash = (!cat || cat === 'home' || !CATEGORIES[cat]) ? '' : `#/${CATEGORIES[cat].slug}`;
+      if (location.hash !== targetHash) history[replace ? 'replaceState' : 'pushState'](null, '', location.pathname + targetHash);
+    }
+  } catch {}
+}
 const linkFor = id => `${baseUrl()}?v=${encodeURIComponent(id)}`;
 const ago = t => { if (!t) return '—'; const s = Math.floor((Date.now() - t) / 1000); if (s < 60) return 'just now'; if (s < 3600) return Math.floor(s/60) + 'm ago'; if (s < 86400) return Math.floor(s/3600) + 'h ago'; return Math.floor(s/86400) + 'd ago'; };
 const rid = n => { const c = 'abcdefghijklmnopqrstuvwxyz0123456789'; const a = new Uint8Array(n); crypto.getRandomValues(a); return [...a].map(x => c[x % 36]).join(''); };
@@ -995,7 +1058,7 @@ function setQuery(val, skipEl = null) {
   state.query = String(val || '');
   syncSearchInputs(state.query, skipEl);
   if (state.query.trim() && state.view !== 'home') {
-    try { history.pushState(null, '', baseUrl()); } catch {}
+    syncCatUrl(state.cat);
     showHome();
   }
   renderFeed();
@@ -1037,10 +1100,17 @@ async function ensureAdultOk() {
   if (ok) SS.set('vls_18ok', '1');
   return ok;
 }
-async function selectCategory(cat, scroll = false) {
+async function selectCategory(cat, scroll = false, opts = {}) {
   const next = (cat === 'home' || CATEGORIES[cat]) ? cat : 'home';
   if (next === 'adult' && !(await ensureAdultOk())) {
-    if ($('#feed-cat-select')) $('#feed-cat-select').value = state.cat;
+    if (opts.fromRoute) {
+      state.cat = 'home';
+      syncCatUrl('home', true);
+      showHome();
+      renderFeed();
+    } else if ($('#feed-cat-select')) {
+      $('#feed-cat-select').value = state.cat;
+    }
     return;
   }
   state.cat = next;
@@ -1048,12 +1118,11 @@ async function selectCategory(cat, scroll = false) {
     state.query = '';
     syncSearchInputs('');
   }
-  if (state.view !== 'home') {
-    try { history.pushState(null, '', baseUrl()); } catch {}
-    showHome();
-  }
+  if (!opts.skipUrl) syncCatUrl(next, !!opts.replace);
+  if (state.view !== 'home') showHome();
+  else updateHomeTitle();
   renderFeed();
-  refreshAdUnit('ad-bottom', 22000);
+  if (!opts.fromRoute) refreshAdUnit('ad-bottom', 22000);
   if (scroll) $('#feed-sec')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -1174,8 +1243,8 @@ function updatePreview() {
   const hint = $('#f-cat-hint');
   if (hint) {
     hint.textContent = cm.home
-      ? `${cm.name} videos are shown directly on the main homepage feed.`
-      : `${cm.name} videos stay off the default homepage — visitors select “${cm.name}” in the category bar to browse and watch.`;
+      ? `${cm.name} videos appear on the main homepage (/) and at /${cm.slug}.`
+      : `${cm.name} videos get their own category page at /${cm.slug} (hidden from the default homepage).`;
   }
   const p = parseVideo(d.videoUrl);
   $('#f-detect').textContent = !d.videoUrl ? 'Paste a link to auto-detect the video type.' : (!isHttp(d.videoUrl) ? 'Enter a valid video URL (e.g. https://youtu.be/…)' : (p.kind === 'external' ? 'Unknown host — visitors will get a button that opens the link in a new tab.' : `Detected: ${p.label} — will play in an embedded player.`));
@@ -1205,18 +1274,29 @@ function renderCatControls(visible) {
   const bar = $('#cat-bar');
   if (bar) {
     const homeOn = !searching && state.cat === 'home';
-    const homeChip = `<button type="button" class="cat-chip ${homeOn ? 'on' : ''}" data-cat="home" role="tab" aria-selected="${homeOn}">${icon('film', 14)} Homepage (Movies &amp; Funny) <span class="cat-cnt">${homeCount}</span></button>`;
+    const homeChip = `<a href="${esc(catPath('home'))}" class="cat-chip ${homeOn ? 'on' : ''}" data-cat="home" role="tab" aria-selected="${homeOn}">${icon('film', 14)} Homepage (Movies &amp; Funny) <span class="cat-cnt">${homeCount}</span></a>`;
     const chips = Object.entries(CATEGORIES).map(([k, c]) => {
       const on = !searching && state.cat === k;
-      return `<button type="button" class="cat-chip ${c.adult ? 'adult-chip' : ''} ${on ? 'on' : ''}" data-cat="${k}" role="tab" aria-selected="${on}">${icon(c.icon, 14)} ${esc(c.name)} <span class="cat-cnt">${counts[k] || 0}</span></button>`;
+      return `<a href="${esc(catPath(k))}" class="cat-chip ${c.adult ? 'adult-chip' : ''} ${on ? 'on' : ''}" data-cat="${k}" role="tab" aria-selected="${on}">${icon(c.icon, 14)} ${esc(c.name)} <span class="cat-cnt">${counts[k] || 0}</span></a>`;
     }).join('');
     bar.innerHTML = homeChip + chips;
   }
   const sel = $('#feed-cat-select');
   if (sel) {
     sel.innerHTML = `<option value="home" ${state.cat === 'home' ? 'selected' : ''}>Homepage: Funny &amp; Movies (${homeCount})</option>` +
-      Object.entries(CATEGORIES).map(([k, c]) => `<option value="${k}" ${state.cat === k ? 'selected' : ''}>${esc(c.name)} (${counts[k] || 0})</option>`).join('');
+      Object.entries(CATEGORIES).map(([k, c]) => `<option value="${k}" ${state.cat === k ? 'selected' : ''}>${esc(c.name)} — /${esc(c.slug)} (${counts[k] || 0})</option>`).join('');
     sel.value = state.cat;
+  }
+  const urlBtn = $('#feed-cat-url');
+  if (urlBtn) {
+    if (!searching && state.cat !== 'home' && CATEGORIES[state.cat]) {
+      const slug = CATEGORIES[state.cat].slug;
+      urlBtn.hidden = false;
+      urlBtn.dataset.copy = catUrl(state.cat);
+      urlBtn.innerHTML = `${icon('link', 12)} <code class="mono">/${esc(slug)}</code> ${icon('copy', 12)}`;
+    } else {
+      urlBtn.hidden = true;
+    }
   }
 }
 function renderFeed() {
@@ -1243,7 +1323,7 @@ function renderFeed() {
   $('#feed-title').textContent = isHome ? 'Featured: Funny & Movies' : `${cm.name} Videos`;
   $('#feed-sub').textContent = isHome
     ? 'Showing Funny & Movies on homepage — select any category below or use Search to find any video.'
-    : `Browsing ${cm.name} — choose “Homepage (Movies & Funny)” or search above anytime.`;
+    : `Category URL: /${cm.slug} — choose “Homepage (Movies & Funny)” or search above anytime.`;
   $('#feed-count').textContent = `${list.length} video${list.length === 1 ? '' : 's'}`;
   if (!state.loaded) return;
   const emptyMsg = isHome
@@ -1551,12 +1631,21 @@ async function adminAction(act, id) {
 }
 
 /* ============================ VIEWS / ROUTER ======================== */
+function updateHomeTitle() {
+  if (state.view !== 'home') return;
+  if (state.cat !== 'home' && CATEGORIES[state.cat]) {
+    document.title = `${CATEGORIES[state.cat].name} Videos (/${CATEGORIES[state.cat].slug}) — VaultLink`;
+  } else {
+    document.title = 'VaultLink — Share videos behind optional unlock steps';
+  }
+}
 function setView(v) {
   state.view = v;
   ['home', 'watch', 'admin'].forEach(n => $('#view-' + n).hidden = n !== v);
   ['ad-top', 'ad-primary'].forEach(id => { if ($('#' + id)) $('#' + id).hidden = (v === 'admin'); });
   if (v !== 'watch') teardownWatch();
-  if (v !== 'watch') document.title = v === 'admin' ? 'Admin — VaultLink' : 'VaultLink — Share videos behind optional unlock steps';
+  if (v === 'admin') document.title = 'Admin — VaultLink';
+  else if (v === 'home') updateHomeTitle();
   updateNav(); window.scrollTo(0, 0);
 }
 function ensureVideos() {
@@ -1573,16 +1662,32 @@ function ensureUsers() {
 }
 function showHome() { setView('home'); ensureVideos(); refreshAdUnit('ad-top', 20000); }
 function showAdmin() {
-  if (location.search) { try { history.pushState(null, '', baseUrl()); } catch {} }
+  syncCatUrl('home');
   setView('admin'); ensureVideos(); ensureUsers(); renderAdmin();
 }
 function route() {
   const v = new URLSearchParams(location.search).get('v');
-  if (v) openWatch(v);
-  else if (state.admin && state.view === 'admin') showAdmin();
-  else showHome();
+  if (v) { openWatch(v); return; }
+  const urlCat = catFromLocation();
+  if (urlCat !== 'home') {
+    selectCategory(urlCat, false, { fromRoute: true, skipUrl: true });
+    return;
+  }
+  if (state.admin && state.view === 'admin') showAdmin();
+  else {
+    state.cat = 'home';
+    showHome();
+    renderFeed();
+  }
 }
-function goHome(e) { e && e.preventDefault(); try { history.pushState(null, '', baseUrl()); } catch {} showHome(); }
+function goHome(e) {
+  e && e.preventDefault();
+  state.cat = 'home';
+  if (state.query) { state.query = ''; syncSearchInputs(''); }
+  syncCatUrl('home');
+  showHome();
+  renderFeed();
+}
 function updateNav() {
   $('#nav-admin-t').textContent = state.admin ? 'Admin Panel' : 'Admin';
   $('#nav-logout').hidden = !state.admin;
@@ -1592,7 +1697,7 @@ function adminEntry() { if (state.admin) showAdmin(); else { $('#l-err').textCon
 function openVideoLink(id, e) {
   if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (typeof e.button === 'number' && e.button !== 0))) return;
   if (e) e.preventDefault();
-  try { history.pushState(null, '', `?v=${encodeURIComponent(id)}`); } catch {}
+  try { history.pushState(null, '', `${rootPath()}?v=${encodeURIComponent(id)}`); } catch {}
   openWatch(id);
 }
 function adminLogout() { state.admin = false; SS.rm('vls_admin'); toast('Logged out'); goHome(); }
@@ -1656,7 +1761,13 @@ $('#feed-search').addEventListener('input', e => setQuery(e.target.value, e.targ
 $('#nav-search').addEventListener('input', e => setQuery(e.target.value, e.target));
 $('#feed-search-clear').addEventListener('click', () => { setQuery(''); $('#feed-search').focus(); });
 $('#nav-search-clear').addEventListener('click', () => { setQuery(''); $('#nav-search').focus(); });
-$('#cat-bar').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (b) selectCategory(b.dataset.cat); });
+$('#cat-bar').addEventListener('click', e => {
+  const b = e.target.closest('[data-cat]');
+  if (!b) return;
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (typeof e.button === 'number' && e.button !== 0)) return;
+  e.preventDefault();
+  selectCategory(b.dataset.cat);
+});
 $('#feed-cat-select').addEventListener('change', e => selectCategory(e.target.value));
 $('#edit-form').addEventListener('submit', saveEdit);
 $('#e-save').addEventListener('click', saveEdit);
@@ -1669,6 +1780,7 @@ $('#nav-logout').addEventListener('click', adminLogout);
 $('#a-logout').addEventListener('click', adminLogout);
 $('#w-watch').addEventListener('click', watchClick);
 window.addEventListener('popstate', route);
+window.addEventListener('hashchange', route);
 
 $('#login-form').addEventListener('submit', submitLogin);
 $('#l-submit').addEventListener('click', submitLogin);
@@ -1723,5 +1835,5 @@ document.addEventListener('keydown', e => {
 
 bootReady = boot();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6273646dca12e2c',t:'MTc5NjAxNDAyNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6273646dca12e2c',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
