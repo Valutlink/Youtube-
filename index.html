@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script data-cfasync="false" src="https://4xfreedom.com/1/da6c5b79d51a418f70fc05f73297e7f0"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VaultLink — Share videos behind optional unlock steps</title>
@@ -39,9 +38,6 @@ main{flex:1;padding:28px 0 56px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--amb);box-shadow:0 0 0 0 rgba(245,158,11,.6)}
 .dot.live{background:var(--acc);animation:pulse 2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.55)}70%{box-shadow:0 0 0 8px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
-.banner{background:rgba(245,158,11,.08);border-bottom:1px solid rgba(245,158,11,.25);color:#fcd34d;font-size:13px;padding:9px 0}
-.banner .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.banner button{background:none;border:0;color:#fff;text-decoration:underline;font-size:13px}
 
 /* BUTTONS */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:12px;border:1px solid var(--bd2);background:transparent;color:var(--tx);font-weight:600;font-size:14px;transition:.18s;white-space:nowrap}
@@ -80,18 +76,35 @@ select option{background:#121218}
 .pill-ok{color:#6ee7b7;border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.08)}
 .pill-bad{color:#fda4af;border-color:rgba(244,63,94,.4);background:rgba(244,63,94,.08)}
 
-/* HERO */
-.hero{text-align:center;max-width:760px;margin:6px auto 30px}
-.hero .tag{display:inline-flex;gap:8px;align-items:center;font-size:12.5px;font-weight:600;color:#6ee7b7;border:1px solid rgba(16,185,129,.35);background:rgba(16,185,129,.08);padding:5px 12px;border-radius:99px;margin-bottom:16px}
-.hero h1{font-size:clamp(28px,5vw,48px);line-height:1.1;font-weight:800}
+/* HERO & SEARCH */
+.hero{text-align:center;max-width:860px;margin:4px auto 26px}
+.hero .tag{display:inline-flex;gap:8px;align-items:center;font-size:12.5px;font-weight:600;color:#6ee7b7;border:1px solid rgba(16,185,129,.35);background:rgba(16,185,129,.08);padding:5px 12px;border-radius:99px;margin-bottom:14px}
+.hero h1{font-size:clamp(26px,4.6vw,44px);line-height:1.12;font-weight:800}
 .hero h1 span{background:linear-gradient(135deg,var(--acc),var(--acc2) 55%,var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--mut);margin-top:14px;font-size:16px}
+.hero p{color:var(--mut);margin-top:10px;font-size:15.5px}
+.hero-bar{display:flex;gap:10px;align-items:stretch;max-width:780px;margin:20px auto 0}
+.sbox{position:relative;flex:1;min-width:0;display:flex;align-items:center}
+.sbox .s-ic{position:absolute;left:14px;color:var(--mut);pointer-events:none;display:grid;place-items:center}
+.sbox input{padding:13px 40px 13px 42px;border-radius:14px;background:var(--card);border:1px solid var(--bd2);font-size:14.5px;width:100%}
+.sbox input::-webkit-search-cancel-button{display:none}
+.sbox .s-clr{position:absolute;right:9px;width:28px;height:28px;border-radius:8px;border:0;background:rgba(255,255,255,.07);color:var(--mut);display:grid;place-items:center;transition:.15s}
+.sbox .s-clr:hover{color:var(--tx);background:rgba(255,255,255,.15)}
+.nav-search{flex:1;max-width:340px;margin:0 8px}
+.nav-search .sbox input{padding:8px 34px 8px 36px;border-radius:11px;font-size:13.5px;background:#0c0c11}
+.nav-search .sbox .s-ic{left:11px}
+.nav-search .sbox .s-clr{right:6px;width:24px;height:24px}
+.link-btn{background:none;border:0;color:var(--acc);font-weight:600;font-size:inherit;text-decoration:underline;padding:0;cursor:pointer}
+.link-btn:hover{color:#6ee7b7}
+@media(max-width:820px){.nav-search{display:none}}
+@media(max-width:640px){.hero-bar{flex-direction:column}}
 
 /* LAYOUT */
 .builder-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px;align-items:start}
 .sticky{position:sticky;top:84px;display:grid;gap:18px}
+.mbox .sticky{top:0}
 @media(max-width:920px){.builder-grid{grid-template-columns:minmax(0,1fr)}.sticky{position:static}}
 .sec-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:40px 0 16px;flex-wrap:wrap}
+#feed-sec{margin-top:18px}
 .sec-h h2{font-size:22px;font-weight:800;display:flex;align-items:center;gap:10px}
 
 /* STEP BUILDER */
@@ -117,6 +130,23 @@ select option{background:#121218}
 .badge{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:99px;backdrop-filter:blur(8px);z-index:2}
 .badge-lock{background:rgba(139,92,246,.85);color:#fff}
 .badge-open{background:rgba(16,185,129,.9);color:#04130e}
+.badge-cat{left:auto;right:10px;background:rgba(12,12,18,.84);color:#f4f4f5;border:1px solid rgba(255,255,255,.16);font-weight:600}
+.badge-cat.is-adult{background:rgba(244,63,94,.9);color:#fff;border-color:rgba(255,255,255,.25)}
+.cat-wrap{margin-bottom:18px;display:grid;gap:10px}
+.cat-bar{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.cat-chip{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:99px;border:1px solid var(--bd2);background:var(--card);color:var(--mut);font-size:13px;font-weight:600;transition:.18s;white-space:nowrap;flex:none}
+.cat-chip:hover{color:var(--tx);border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.05)}
+.cat-chip.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04130e;border-color:transparent}
+.cat-chip.adult-chip{border-color:rgba(244,63,94,.35);color:#fda4af}
+.cat-chip.adult-chip:hover{background:rgba(244,63,94,.1);border-color:var(--red)}
+.cat-chip.adult-chip.on{background:linear-gradient(135deg,var(--red),#e11d48);color:#fff;border-color:transparent}
+.cat-cnt{font-size:11px;padding:1px 7px;border-radius:99px;background:rgba(255,255,255,.09);color:inherit}
+.cat-chip.on .cat-cnt{background:rgba(0,0,0,.2)}
+.feed-ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.feed-ctl select{width:auto;min-width:195px;padding:8px 34px 8px 12px;font-size:13px;border-radius:99px;background-color:var(--card)}
+.pill-adult{color:#fda4af;border-color:rgba(244,63,94,.45);background:rgba(244,63,94,.1)}
+.pill-cat{cursor:pointer;transition:.15s}
+.pill-cat:hover{border-color:var(--acc);color:var(--tx)}
 .pv-body{padding-top:14px}
 .pv-body h3{font-size:17px;font-weight:700;word-break:break-word}
 .chk{list-style:none;display:grid;gap:8px;margin:12px 0 14px}
@@ -214,15 +244,11 @@ code.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#67e8f9}
 .mbg{position:absolute;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px)}
 .mbox{position:relative;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;background:var(--card);border:1px solid var(--bd2);border-radius:20px;padding:24px;animation:pop .2s ease;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .mbox.wide{max-width:680px}
+.mbox.xwide{max-width:960px}
 @keyframes pop{from{transform:translateY(12px) scale(.97);opacity:0}}
 .mbox h2{font-size:20px;font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:10px}
 .mclose{position:absolute;right:14px;top:14px}
 .mfoot{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
-.guide ol{margin:14px 0 0 20px;display:grid;gap:8px;color:#d4d4d8;font-size:14px}
-.guide code{background:#0c0c11;border:1px solid var(--bd);border-radius:6px;padding:1px 6px;font-size:12.5px;color:#67e8f9}
-.guide pre{background:#0c0c11;border:1px solid var(--bd);border-radius:12px;padding:14px;overflow-x:auto;font-size:12.5px;color:#a7f3d0;margin-top:10px;white-space:pre}
-.guide h3{margin-top:20px;font-size:15px}
-.guide .warn{margin-top:14px;font-size:13px;color:#fcd34d;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.3);padding:10px 12px;border-radius:10px}
 
 /* TOAST */
 #toasts{position:fixed;right:14px;bottom:14px;z-index:200;display:grid;gap:8px;max-width:calc(100vw - 28px)}
@@ -243,15 +269,21 @@ footer button:hover{color:var(--tx)}
 <header class="nav">
   <div class="wrap">
     <a class="logo" id="nav-logo" href="./"><i data-icon="play"></i><span>VaultLink</span></a>
+    <div class="nav-search">
+      <div class="sbox">
+        <span class="s-ic" data-icon="search"></span>
+        <input id="nav-search" type="search" autocomplete="off" placeholder="Search all videos…" aria-label="Search all videos">
+        <button type="button" class="s-clr" id="nav-search-clear" hidden aria-label="Clear search" data-icon="x"></button>
+      </div>
+    </div>
     <div class="nav-r">
-      <span class="sync" id="sync-pill"><span class="dot" id="sync-dot"></span><span id="sync-txt">Connecting…</span></span>
-      <button class="btn btn-sm" id="nav-guide" data-icon="gear"><span class="hide-sm">Setup</span></button>
-      <button class="btn btn-sm" id="nav-admin" data-icon="shield"><span id="nav-admin-t">Admin</span></button>
-      <button class="btn btn-sm btn-danger" id="nav-logout" data-icon="logout" hidden><span class="hide-sm">Logout</span></button>
+      <button class="btn btn-primary btn-sm" id="nav-create" type="button" data-icon="plus"><span>Create Video Link</span></button>
+      <span class="sync hide-sm" id="sync-pill"><span class="dot" id="sync-dot"></span><span id="sync-txt">Connecting…</span></span>
+      <button class="btn btn-sm" id="nav-admin" type="button" data-icon="shield"><span id="nav-admin-t" class="hide-sm">Admin</span></button>
+      <button class="btn btn-sm btn-danger" id="nav-logout" type="button" data-icon="logout" hidden><span class="hide-sm">Logout</span></button>
     </div>
   </div>
 </header>
-<div class="banner" id="banner" hidden><div class="wrap"><span id="banner-t"></span><button id="banner-btn">Open Setup Guide</button></div></div>
 
 <main>
 <div class="wrap">
@@ -259,57 +291,50 @@ footer button:hover{color:var(--tx)}
 <!-- ============ HOME ============ -->
 <section id="view-home">
   <div class="hero">
-    <span class="tag"><span data-icon="unlock"></span> No sign-up • Unique link per video • Live sync</span>
-    <h1>Share any video behind <span>0–3 optional unlock steps</span></h1>
-    <p>Paste a video link, add up to 3 actions (visit, subscribe, like…), and get a unique shareable URL that works on every device instantly.</p>
-  </div>
-
-  <div class="builder-grid">
-    <form class="card" id="create-form" novalidate autocomplete="off">
-      <h2>Create a video link</h2>
-      <p class="muted" style="font-size:13.5px;margin-top:2px">Supports YouTube, Shorts, Vimeo, Dailymotion, Google Drive, .mp4 and .m3u8.</p>
-
-      <label class="lbl" for="f-title">Video Title</label>
-      <input id="f-title" maxlength="120" placeholder="e.g. Full Tutorial — Episode 12">
-
-      <label class="lbl" for="f-url">Video URL</label>
-      <input id="f-url" type="url" placeholder="https://youtu.be/… or https://site.com/video.mp4">
-      <p class="hint" id="f-detect">Paste a link to auto-detect the video type.</p>
-
-      <label class="lbl" for="f-thumb">Thumbnail URL <small>(optional — YouTube thumbnails are fetched automatically)</small></label>
-      <input id="f-thumb" type="url" placeholder="https://…/thumbnail.jpg">
-
-      <div class="sb" id="sb-create"></div>
-
-      <div class="err" id="f-error" role="alert"></div>
-      <button class="btn btn-primary btn-lg btn-block" id="f-submit" type="button" style="margin-top:6px"><span data-icon="link"></span> Create Unique Video Link</button>
-    </form>
-
-    <div class="sticky">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>Live Preview</h2><span class="pill pill-ok"><span class="dot live" style="width:6px;height:6px"></span> Realtime</span></div>
-        <div id="preview" style="margin-top:14px"></div>
+    <span class="tag"><span data-icon="play"></span> Watch &amp; Share Videos • Instant Streaming</span>
+    <h1>Discover &amp; Watch <span>Videos Anywhere</span></h1>
+    <p>Search across every category on VaultLink, watch Funny &amp; Movies on the homepage, or create your own shareable video link in seconds.</p>
+    <div class="hero-bar">
+      <div class="sbox">
+        <span class="s-ic" data-icon="search"></span>
+        <input id="feed-search" type="search" autocomplete="off" placeholder="Search all videos (Movies, Funny, Adult, Music, Gaming…)" aria-label="Search all videos">
+        <button type="button" class="s-clr" id="feed-search-clear" hidden aria-label="Clear search" data-icon="x"></button>
       </div>
-      <div class="card result" id="result" hidden>
-        <h2><span data-icon="check" style="color:var(--acc)"></span> Your link is live!</h2>
-        <p class="muted" style="font-size:13.5px;margin-top:4px">Visible on every device in real time. Share it anywhere:</p>
-        <div class="copyrow"><input id="r-link" readonly><button class="btn btn-primary" id="r-copy" type="button" data-icon="copy"> Copy</button></div>
-        <div class="shares" id="r-shares"></div>
-        <div style="margin-top:12px"><a class="btn btn-sm" id="r-open" href="#"><span data-icon="external"></span> Open link page</a></div>
-      </div>
+      <button class="btn btn-primary btn-lg" id="hero-create" type="button" data-icon="plus">Create a Video Link</button>
     </div>
   </div>
+
+  <div class="card result" id="result" hidden style="margin-bottom:24px;position:relative">
+    <button type="button" class="icon-btn mclose" id="r-close" data-icon="x" aria-label="Dismiss"></button>
+    <h2><span data-icon="check" style="color:var(--acc)"></span> Your link is live!</h2>
+    <p class="muted" style="font-size:13.5px;margin-top:4px">Visible on every device in real time. Share it anywhere:</p>
+    <div class="copyrow"><input id="r-link" readonly><button class="btn btn-primary" id="r-copy" type="button" data-icon="copy"> Copy</button></div>
+    <div class="shares" id="r-shares"></div>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn btn-sm" id="r-open" href="#"><span data-icon="external"></span> Open link page</a>
+      <button class="btn btn-sm" type="button" id="r-another" data-icon="plus">Create another link</button>
+    </div>
+  </div>
+
+  <div class="sec-h" id="feed-sec">
+    <div>
+      <h2><span class="dot live"></span> <span id="feed-title">Featured: Funny &amp; Movies</span></h2>
+      <p class="muted" id="feed-sub" style="font-size:13px;margin-top:3px">Showing Funny &amp; Movies on homepage — select any category below or use Search to find any video.</p>
+    </div>
+    <div class="feed-ctl">
+      <select id="feed-cat-select" aria-label="Select video category"></select>
+      <span class="pill" id="feed-count">0 videos</span>
+    </div>
+  </div>
+  <div class="cat-wrap">
+    <div class="cat-bar" id="cat-bar" role="tablist" aria-label="Video categories"></div>
+  </div>
+  <div class="grid" id="feed"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
 
   <div id="mine-sec" hidden>
     <div class="sec-h"><h2><span data-icon="film" style="color:var(--vio)"></span> My Links</h2><span class="pill">Saved on this device</span></div>
     <div class="mylist" id="mine"></div>
   </div>
-
-  <div class="sec-h">
-    <h2><span class="dot live"></span> Live Public Feed</h2>
-    <span class="pill" id="feed-count">0 videos</span>
-  </div>
-  <div class="grid" id="feed"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
 </section>
 
 <!-- ============ WATCH ============ -->
@@ -319,7 +344,10 @@ footer button:hover{color:var(--tx)}
     <div class="big" data-icon="ban"></div>
     <h2 id="gone-t">Link unavailable</h2>
     <p class="muted" id="gone-p"></p>
-    <a class="btn btn-primary" href="./" style="margin-top:18px" id="gone-home">Create your own link</a>
+    <div style="margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <a class="btn btn-primary" href="./" id="gone-home">Browse Videos</a>
+      <button class="btn" type="button" data-open-create="1" data-icon="plus">Create a Video Link</button>
+    </div>
   </div>
   <div id="watch-main" hidden>
     <div class="watch-grid">
@@ -340,13 +368,20 @@ footer button:hover{color:var(--tx)}
         <div class="shares" id="w-shares"></div>
       </aside>
     </div>
+    <div id="w-more-sec" hidden>
+      <div class="sec-h">
+        <h2 id="w-more-title">More in this category</h2>
+        <button class="btn btn-sm" id="w-browse-cat" type="button"></button>
+      </div>
+      <div class="grid" id="w-more"></div>
+    </div>
   </div>
 </section>
 
 <!-- ============ ADMIN ============ -->
 <section id="view-admin" hidden>
   <div class="a-head">
-    <div><h1><span data-icon="shield" style="color:var(--acc)"></span> Admin Control Panel</h1><p class="muted" style="font-size:13.5px;margin-top:4px">Signed in as <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="691a080d001d01081a5c50290e04080005470a0604">[email&#160;protected]</a> • live data from <span id="a-mode"></span></p></div>
+    <div><h1><span data-icon="shield" style="color:var(--acc)"></span> Admin Control Panel</h1><p class="muted" style="font-size:13.5px;margin-top:4px">Signed in as <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="463527222f322e2735737f06212b272f2a6825292b">[email&#160;protected]</a> • live data from <span id="a-mode"></span></p></div>
     <button class="btn btn-danger" id="a-logout" data-icon="logout"> Logout</button>
   </div>
   <div class="sgrid" id="a-stats"></div>
@@ -355,8 +390,11 @@ footer button:hover{color:var(--tx)}
     <button class="tab" data-tab="users">All Users</button>
   </div>
   <div id="tab-links">
-    <div class="tools"><input id="a-search" placeholder="Search by title, ID, URL or owner…"></div>
-    <div class="tbl-wrap"><table><thead><tr><th>Video</th><th>Unique Link</th><th>Steps</th><th>Views</th><th>Unlocks</th><th>Owner</th><th>Status</th><th>Actions</th></tr></thead><tbody id="a-links"></tbody></table></div>
+    <div class="tools" style="flex-wrap:wrap">
+      <input id="a-search" style="flex:1;min-width:220px" placeholder="Search by title, category, ID, URL or owner…">
+      <select id="a-cat" style="width:auto;min-width:190px" aria-label="Filter by category"></select>
+    </div>
+    <div class="tbl-wrap"><table><thead><tr><th>Video</th><th>Category</th><th>Unique Link</th><th>Steps</th><th>Views</th><th>Unlocks</th><th>Owner</th><th>Status</th><th>Actions</th></tr></thead><tbody id="a-links"></tbody></table></div>
   </div>
   <div id="tab-users" hidden>
     <div class="tbl-wrap"><table style="min-width:760px"><thead><tr><th>Device ID</th><th>Links (live / created)</th><th>Status</th><th>Last active</th><th>First seen</th><th>Actions</th></tr></thead><tbody id="a-users"></tbody></table></div>
@@ -370,13 +408,51 @@ footer button:hover{color:var(--tx)}
   <div class="wrap">
     <span>© <span id="yr"></span> VaultLink — real-time video link sharing</span>
     <span style="display:flex;gap:14px;flex-wrap:wrap">
-      <button id="ft-guide" data-icon="gear"> Firebase Setup</button>
       <button id="ft-admin" data-icon="shield"> Admin</button>
     </span>
   </div>
 </footer>
 
 <!-- MODALS -->
+<div class="modal" id="m-create"><div class="mbg" data-close="m-create"></div>
+  <div class="mbox xwide">
+    <button type="button" class="icon-btn mclose" data-close="m-create" data-icon="x" aria-label="Close"></button>
+    <h2><span data-icon="link" style="color:var(--acc)"></span> Create a video link</h2>
+    <p class="muted" style="font-size:13.5px;margin-bottom:14px">Paste a video link (YouTube, Shorts, Vimeo, Dailymotion, Google Drive, .mp4, .m3u8), pick a category, and add 0–3 optional unlock steps.</p>
+    <div class="builder-grid">
+      <form id="create-form" novalidate autocomplete="off">
+        <label class="lbl" for="f-title" style="margin-top:4px">Video Title</label>
+        <input id="f-title" maxlength="120" placeholder="e.g. Full Tutorial — Episode 12">
+
+        <label class="lbl" for="f-cat">Video Category</label>
+        <select id="f-cat"></select>
+        <p class="hint" id="f-cat-hint">Movies &amp; Funny appear on the main homepage feed by default.</p>
+
+        <label class="lbl" for="f-url">Video URL</label>
+        <input id="f-url" type="url" placeholder="https://youtu.be/… or https://site.com/video.mp4">
+        <p class="hint" id="f-detect">Paste a link to auto-detect the video type.</p>
+
+        <label class="lbl" for="f-thumb">Thumbnail URL <small>(optional — YouTube thumbnails are fetched automatically)</small></label>
+        <input id="f-thumb" type="url" placeholder="https://…/thumbnail.jpg">
+
+        <div class="sb" id="sb-create"></div>
+
+        <div class="err" id="f-error" role="alert"></div>
+        <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">
+          <button class="btn" type="button" data-close="m-create">Cancel</button>
+          <button class="btn btn-primary btn-lg" id="f-submit" type="button" style="flex:1"><span data-icon="link"></span> Create Unique Video Link</button>
+        </div>
+      </form>
+      <div class="sticky">
+        <div class="card" style="background:var(--card2)">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>Live Preview</h2><span class="pill pill-ok"><span class="dot live" style="width:6px;height:6px"></span> Realtime</span></div>
+          <div id="preview" style="margin-top:14px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="m-login"><div class="mbg" data-close="m-login"></div>
   <form class="mbox" id="login-form" autocomplete="off">
     <button type="button" class="icon-btn mclose" data-close="m-login" data-icon="x"></button>
@@ -397,6 +473,7 @@ footer button:hover{color:var(--tx)}
     <h2><span data-icon="edit" style="color:var(--acc2)"></span> Edit Video Link</h2>
     <p class="muted" style="font-size:13px" id="e-id"></p>
     <label class="lbl" for="e-title">Video Title</label><input id="e-title" maxlength="120">
+    <label class="lbl" for="e-cat">Video Category</label><select id="e-cat"></select>
     <label class="lbl" for="e-url">Video URL</label><input id="e-url" type="url">
     <label class="lbl" for="e-thumb">Thumbnail URL <small>(optional)</small></label><input id="e-thumb" type="url">
     <div class="sb" id="sb-edit"></div>
@@ -410,30 +487,6 @@ footer button:hover{color:var(--tx)}
     <h2 id="c-title">Confirm</h2>
     <p class="muted" id="c-text" style="margin-top:8px;font-size:14px"></p>
     <div class="mfoot"><button class="btn" id="c-cancel" type="button">Cancel</button><button class="btn btn-danger" id="c-ok" type="button">Confirm</button></div>
-  </div>
-</div>
-
-<div class="modal" id="m-guide"><div class="mbg" data-close="m-guide"></div>
-  <div class="mbox wide guide">
-    <button type="button" class="icon-btn mclose" data-close="m-guide" data-icon="x"></button>
-    <h2><span data-icon="gear" style="color:var(--acc)"></span> Firebase Setup &amp; Firestore Rules</h2>
-    <p class="muted" style="font-size:13.5px">Current mode: <b id="g-mode"></b>. Follow these steps to enable worldwide real-time sync.</p>
-    <ol>
-      <li>Open <code>console.firebase.google.com</code> → <b>Add project</b> (Analytics optional).</li>
-      <li><b>Build → Firestore Database → Create database</b> (choose any region; start in production mode).</li>
-      <li><b>Project settings (gear) → Your apps → Web (&lt;/&gt;)</b> → register the app → copy the <code>firebaseConfig</code> object.</li>
-      <li>Insert it in <b>one</b> of two ways: (a) edit the <code>firebaseConfig</code> constant at the top of the <code>&lt;script type="module"&gt;</code> in <code>index.html</code>, or (b) paste it below and press Save.</li>
-      <li><b>Firestore → Rules</b> → paste the rules below → <b>Publish</b>.</li>
-      <li>Upload <code>index.html</code> to any static host. Done — links appear instantly on every device.</li>
-    </ol>
-    <label class="lbl" for="g-cfg">Paste your firebaseConfig (JSON or JS object)</label>
-    <textarea id="g-cfg" rows="6" placeholder='{ apiKey: "AIza…", authDomain: "your-app.firebaseapp.com", projectId: "your-app", storageBucket: "…", messagingSenderId: "…", appId: "…" }'></textarea>
-    <div class="err" id="g-err"></div>
-    <div class="mfoot" style="margin-top:8px"><button class="btn btn-danger" id="g-reset" type="button">Reset to default config</button><button class="btn btn-primary" id="g-save" type="button">Save &amp; reload</button></div>
-    <h3>Firestore security rules</h3>
-    <pre id="g-rules"></pre>
-    <button class="btn btn-sm" id="g-copy" type="button" style="margin-top:8px" data-icon="copy"> Copy rules</button>
-    <div class="warn">Because this app has no Firebase Auth login for visitors, the admin check runs in the browser. These rules keep the data model valid (max 3 steps, sane sizes) but cannot cryptographically restrict admin-only writes. For stricter production security, add Firebase Auth (e.g. email/password for the admin) and restrict <code>update/delete</code> to <code>request.auth.token.email == '<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="443725202d302c2537717d042329252d286a272b29">[email&#160;protected]</a>'</code>, using atomic counter updates via a rule that only allows <code>views</code>/<code>unlocks</code> to change for public users.</div>
   </div>
 </div>
 
@@ -453,29 +506,6 @@ const firebaseConfig = {
   measurementId: "G-SJ9NTVEXL1"
 };
 
-const FIRESTORE_RULES = `rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-
-    match /videos/{videoId} {
-      allow read: if true;
-      allow create: if request.resource.data.title is string
-                    && request.resource.data.title.size() > 0
-                    && request.resource.data.title.size() <= 120
-                    && request.resource.data.steps is list
-                    && request.resource.data.steps.size() <= 3
-                    && request.resource.data.creatorToken is string;
-      allow update: if (request.resource.data.steps is list
-                    && request.resource.data.steps.size() <= 3);
-      allow delete: if true;
-    }
-
-    match /users/{userId} {
-      allow read, write: if true;
-    }
-  }
-}`;
-
 /* ---------------------------- CONSTANTS ---------------------------- */
 const MAX_STEPS = 3;
 const ADMIN_EMAIL = 'sadithas59@gmail.com';
@@ -488,6 +518,18 @@ const STEP_TYPES = {
   join:      { name:'Join Group / Channel',    label:'Join Group',          ph:'https://t.me/yourgroup',             icon:'users' },
   follow:    { name:'Follow Profile',          label:'Follow Profile',      ph:'https://instagram.com/yourprofile',  icon:'userplus' },
   custom:    { name:'Custom Action',           label:'Complete Action',     ph:'https://…',                          icon:'star' }
+};
+const CATEGORIES = {
+  movies: { name:'Movies',           icon:'film',    home:true },
+  funny:  { name:'Funny',            icon:'smile',   home:true },
+  music:  { name:'Music',            icon:'music',   home:false },
+  gaming: { name:'Gaming',           icon:'gamepad', home:false },
+  viral:  { name:'Viral & Clips',    icon:'flame',   home:false },
+  anime:  { name:'Anime',            icon:'star',    home:false },
+  sports: { name:'Sports',           icon:'trophy',  home:false },
+  tech:   { name:'Tech & Tutorials', icon:'tv',      home:false },
+  adult:  { name:'Adult (18+)',      icon:'alert',   home:false, adult:true },
+  other:  { name:'Other',            icon:'grid',    home:false }
 };
 
 /* ------------------------------ UTILS ------------------------------ */
@@ -548,7 +590,16 @@ const ICONS = {
   thumb:'<path d="M7 10v12M15 5.9 14 10h5.8a2 2 0 0 1 1.9 2.5l-1.4 7a2 2 0 0 1-2 1.5H7V10l4.1-7.2A2 2 0 0 1 15 4z"/>',
   star:'<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3L8 14.2 3 9.3l6.9-1z"/>',
   hourglass:'<path d="M5 22h14M5 2h14M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V22M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4A2 2 0 0 0 17 6.2V2"/>',
-  info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>'
+  info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+  smile:'<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>',
+  music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+  gamepad:'<rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/>',
+  flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z"/>',
+  tv:'<rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/>',
+  alert:'<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
+  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'
 };
 const icon = (n, s = 16) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ''}</svg>`;
 const injectIcons = (root = document) => $$('[data-icon]', root).forEach(el => { if (!el.dataset.done) { el.dataset.done = 1; el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon, el.classList.contains('big') ? 30 : 16)); } });
@@ -564,12 +615,15 @@ async function copyText(txt) {
 }
 const openModal = id => { $('#' + id).classList.add('open'); };
 const closeModal = id => { $('#' + id).classList.remove('open'); };
-function confirmBox(title, text, ok = 'Confirm') {
+function confirmBox(title, text, ok = 'Confirm', btnCls = 'btn-danger') {
   return new Promise(res => {
-    $('#c-title').textContent = title; $('#c-text').textContent = text; $('#c-ok').textContent = ok;
+    $('#c-title').textContent = title; $('#c-text').textContent = text;
+    const okBtn = $('#c-ok');
+    okBtn.textContent = ok;
+    okBtn.className = 'btn ' + btnCls;
     openModal('m-confirm');
-    const done = v => { closeModal('m-confirm'); $('#c-ok').onclick = $('#c-cancel').onclick = null; res(v); };
-    $('#c-ok').onclick = () => done(true); $('#c-cancel').onclick = () => done(false);
+    const done = v => { closeModal('m-confirm'); okBtn.onclick = $('#c-cancel').onclick = null; res(v); };
+    okBtn.onclick = () => done(true); $('#c-cancel').onclick = () => done(false);
   });
 }
 
@@ -608,7 +662,7 @@ function parseVideo(u) {
 let lastErrAt = 0;
 function backendError(e) {
   if (Date.now() - lastErrAt < 8000) return; lastErrAt = Date.now();
-  toast('Firestore error: ' + (e.code || e.message) + '. Check your config & rules (Setup).', 'error');
+  toast('Connection error: ' + (e.code || e.message), 'error');
 }
 
 function localBackend() {
@@ -868,8 +922,6 @@ async function firebaseBackend(cfg) {
 }
 
 function getConfig() {
-  const saved = LS.get('vls_fbconfig_override', null);
-  if (saved && saved.apiKey && saved.projectId) return saved;
   if (firebaseConfig.apiKey && !/^YOUR_/.test(firebaseConfig.apiKey) && !/^YOUR_/.test(firebaseConfig.projectId)) return firebaseConfig;
   return null;
 }
@@ -882,11 +934,85 @@ const deviceId = (() => {
   if (!d) { d = 'dev_' + rid(10); try { localStorage.setItem('vls_device', d); } catch {} }
   return d;
 })();
-const state = { videos: [], loaded: false, users: [], me: null, admin: SS.get('vls_admin') === '1', view: 'home', unsubV: null, unsubU: null, search: '' };
+const state = { videos: [], loaded: false, users: [], me: null, admin: SS.get('vls_admin') === '1', view: 'home', unsubV: null, unsubU: null, search: '', query: '', cat: 'home', adminCat: 'all' };
 const myLinks = () => LS.get('vls_mylinks', []);
 const isVisible = v => !v.disabled && !v.ownerBlocked;
 const thumbFor = v => (v.thumbUrl && isHttp(v.thumbUrl)) ? v.thumbUrl : ytThumb(v.videoUrl);
 const stepsText = n => n ? `Locked behind ${n} Step${n > 1 ? 's' : ''}` : 'Instant Watch (0 Steps)';
+const catOf = v => (v && CATEGORIES[v.category]) ? v.category : 'funny';
+const catMeta = k => CATEGORIES[k] || CATEGORIES.other;
+const catOptionsHtml = (sel = 'movies') => Object.entries(CATEGORIES).map(([k, c]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${esc(c.name)}</option>`).join('');
+const CAT_ALIASES = {
+  movies: 'movie film cinema',
+  funny: 'comedy humor laugh meme',
+  music: 'song audio mv concert',
+  gaming: 'game gameplay stream esports',
+  viral: 'clips trending shorts',
+  anime: 'animation manga',
+  sports: 'sport football cricket match',
+  tech: 'technology tutorial howto coding',
+  adult: '18+ nsfw xxx mature',
+  other: 'misc general'
+};
+function matchesSearch(v, raw) {
+  const q = String(raw || '').trim().toLowerCase();
+  if (!q) return true;
+  const ck = catOf(v), cm = catMeta(ck);
+  const hay = `${v.title || ''} ${ck} ${cm.name} ${CAT_ALIASES[ck] || ''} ${v.id || ''}`.toLowerCase();
+  return q.split(/\s+/).every(tok => hay.includes(tok));
+}
+function syncSearchInputs(val, skipEl = null) {
+  const fs = $('#feed-search'), ns = $('#nav-search');
+  if (fs && fs !== skipEl) fs.value = val;
+  if (ns && ns !== skipEl) ns.value = val;
+  const has = !!String(val || '').trim();
+  if ($('#feed-search-clear')) $('#feed-search-clear').hidden = !has;
+  if ($('#nav-search-clear')) $('#nav-search-clear').hidden = !has;
+}
+function setQuery(val, skipEl = null) {
+  state.query = String(val || '');
+  syncSearchInputs(state.query, skipEl);
+  if (state.query.trim() && state.view !== 'home') {
+    try { history.pushState(null, '', baseUrl()); } catch {}
+    showHome();
+  }
+  renderFeed();
+}
+function openCreate() {
+  $('#f-error').textContent = '';
+  updatePreview();
+  openModal('m-create');
+  setTimeout(() => $('#f-title')?.focus(), 50);
+}
+async function ensureAdultOk() {
+  if (SS.get('vls_18ok') === '1' || state.admin) return true;
+  const ok = await confirmBox(
+    '18+ Adult Category',
+    'This category contains adult (18+) videos. Confirm that you are at least 18 years old to browse and watch.',
+    'I am 18+ — Continue',
+    'btn-primary'
+  );
+  if (ok) SS.set('vls_18ok', '1');
+  return ok;
+}
+async function selectCategory(cat, scroll = false) {
+  const next = (cat === 'home' || CATEGORIES[cat]) ? cat : 'home';
+  if (next === 'adult' && !(await ensureAdultOk())) {
+    if ($('#feed-cat-select')) $('#feed-cat-select').value = state.cat;
+    return;
+  }
+  state.cat = next;
+  if (state.query) {
+    state.query = '';
+    syncSearchInputs('');
+  }
+  if (state.view !== 'home') {
+    try { history.pushState(null, '', baseUrl()); } catch {}
+    showHome();
+  }
+  renderFeed();
+  if (scroll) $('#feed-sec')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 
 /* ============================ STEP BUILDER ========================== */
 function StepBuilder(root, onChange) {
@@ -973,8 +1099,10 @@ function shareHtml(url, title) {
 /* ============================== HOME VIEW =========================== */
 let sbCreate, bootReady;
 function readCreate() {
+  const cat = $('#f-cat')?.value;
   return {
     title: $('#f-title').value.trim(),
+    category: CATEGORIES[cat] ? cat : 'movies',
     videoUrl: normUrl($('#f-url').value),
     thumbUrl: normUrl($('#f-thumb').value),
     steps: sbCreate ? sbCreate.get() : []
@@ -990,41 +1118,103 @@ function focusInvalidField(d, rootSel = '#create-form', prefix = 'f') {
   }
 }
 function updatePreview() {
-  const d = readCreate(), n = d.steps.length;
+  const d = readCreate(), n = d.steps.length, cm = catMeta(d.category);
   const thumb = (d.thumbUrl && isHttp(d.thumbUrl)) ? d.thumbUrl : ytThumb(d.videoUrl);
   $('#preview').innerHTML = `
     <div class="pv-thumb">${thumb ? `<img src="${esc(thumb)}" alt="" onerror="this.remove()">` : `<div class="pv-ph">${icon('film', 44)}</div>`}
-      <span class="badge ${n ? 'badge-lock' : 'badge-open'}">${icon(n ? 'lock' : 'unlock', 12)} ${stepsText(n)}</span></div>
+      <span class="badge ${n ? 'badge-lock' : 'badge-open'}">${icon(n ? 'lock' : 'unlock', 12)} ${stepsText(n)}</span>
+      <span class="badge badge-cat ${cm.adult ? 'is-adult' : ''}">${icon(cm.icon, 12)} ${esc(cm.name)}</span></div>
     <div class="pv-body"><h3>${esc(d.title || 'Your video title appears here')}</h3>
       ${n ? `<ul class="chk">${d.steps.map(s => `<li>${icon(STEP_TYPES[s.type].icon, 15)}<span>${esc(s.label || STEP_TYPES[s.type].label)}</span></li>`).join('')}</ul>`
           : `<p class="muted">No steps required — visitors can watch right away.</p>`}
       <button class="btn ${n ? 'btn-locked' : 'btn-primary'} btn-block" type="button" disabled>${n ? `${icon('lock')} Complete all ${n} step${n > 1 ? 's' : ''} to unlock` : `${icon('play')} Watch Full Video`}</button></div>`;
+  const hint = $('#f-cat-hint');
+  if (hint) {
+    hint.textContent = cm.home
+      ? `${cm.name} videos are shown directly on the main homepage feed.`
+      : `${cm.name} videos stay off the default homepage — visitors select “${cm.name}” in the category bar to browse and watch.`;
+  }
   const p = parseVideo(d.videoUrl);
   $('#f-detect').textContent = !d.videoUrl ? 'Paste a link to auto-detect the video type.' : (!isHttp(d.videoUrl) ? 'Enter a valid video URL (e.g. https://youtu.be/…)' : (p.kind === 'external' ? 'Unknown host — visitors will get a button that opens the link in a new tab.' : `Detected: ${p.label} — will play in an embedded player.`));
 }
+function vcardHtml(v) {
+  const n = (v.steps || []).length, th = thumbFor(v), url = linkFor(v.id), ck = catOf(v), cm = catMeta(ck);
+  return `<article class="vcard">
+    <a class="thumb" href="${esc(url)}" data-vid="${esc(v.id)}">${th ? `<img loading="lazy" src="${esc(th)}" alt="" onerror="this.remove()">` : `<div class="pv-ph">${icon('film', 40)}</div>`}
+      <span class="badge ${n ? 'badge-lock' : 'badge-open'}">${icon(n ? 'lock' : 'unlock', 12)} ${stepsText(n)}</span>
+      <span class="badge badge-cat ${cm.adult ? 'is-adult' : ''}">${icon(cm.icon, 12)} ${esc(cm.name)}</span></a>
+    <h3>${esc(v.title)}</h3>
+    <div class="meta"><span>${icon(cm.icon, 13)} ${esc(cm.name)}</span><span>${icon('eye', 14)} ${fmt(v.views)}</span><span>${icon('unlock', 14)} ${fmt(v.unlocks)}</span><span>${icon('hourglass', 14)} ${ago(v.createdAt)}</span></div>
+    <div class="vlink" title="${esc(url)}">?v=${esc(v.id)}</div>
+    <div class="vactions"><a class="btn btn-primary btn-sm" href="${esc(url)}" data-vid="${esc(v.id)}">${icon('play', 14)} Watch Full Video</a>
+      <button class="icon-btn" type="button" data-copy="${esc(url)}" title="Copy link">${icon('copy', 15)}</button></div></article>`;
+}
+function renderCatControls(visible) {
+  const counts = {};
+  for (const k of Object.keys(CATEGORIES)) counts[k] = 0;
+  let homeCount = 0;
+  for (const v of visible) {
+    const ck = catOf(v);
+    counts[ck] = (counts[ck] || 0) + 1;
+    if (CATEGORIES[ck]?.home) homeCount++;
+  }
+  const searching = !!state.query.trim();
+  const bar = $('#cat-bar');
+  if (bar) {
+    const homeOn = !searching && state.cat === 'home';
+    const homeChip = `<button type="button" class="cat-chip ${homeOn ? 'on' : ''}" data-cat="home" role="tab" aria-selected="${homeOn}">${icon('film', 14)} Homepage (Movies &amp; Funny) <span class="cat-cnt">${homeCount}</span></button>`;
+    const chips = Object.entries(CATEGORIES).map(([k, c]) => {
+      const on = !searching && state.cat === k;
+      return `<button type="button" class="cat-chip ${c.adult ? 'adult-chip' : ''} ${on ? 'on' : ''}" data-cat="${k}" role="tab" aria-selected="${on}">${icon(c.icon, 14)} ${esc(c.name)} <span class="cat-cnt">${counts[k] || 0}</span></button>`;
+    }).join('');
+    bar.innerHTML = homeChip + chips;
+  }
+  const sel = $('#feed-cat-select');
+  if (sel) {
+    sel.innerHTML = `<option value="home" ${state.cat === 'home' ? 'selected' : ''}>Homepage: Funny &amp; Movies (${homeCount})</option>` +
+      Object.entries(CATEGORIES).map(([k, c]) => `<option value="${k}" ${state.cat === k ? 'selected' : ''}>${esc(c.name)} (${counts[k] || 0})</option>`).join('');
+    sel.value = state.cat;
+  }
+}
 function renderFeed() {
-  const list = state.videos.filter(isVisible);
+  const visible = state.videos.filter(isVisible);
+  renderCatControls(visible);
+  const q = state.query.trim();
+  if (q) {
+    // Global search discovers ALL public videos across all categories, including Adult (18+)
+    const list = visible.filter(v => matchesSearch(v, q));
+    $('#feed-title').textContent = `Search results for “${q}”`;
+    $('#feed-sub').innerHTML = `Searching all categories (including Adult 18+) • <button type="button" class="link-btn" data-clear-q="1">Clear search</button>`;
+    $('#feed-count').textContent = `${list.length} video${list.length === 1 ? '' : 's'}`;
+    if (!state.loaded) return;
+    $('#feed').innerHTML = list.length
+      ? list.map(vcardHtml).join('')
+      : `<div class="empty">No videos matched “<b>${esc(q)}</b>” in any category. <button type="button" class="link-btn" data-clear-q="1">Clear search</button></div>`;
+    return;
+  }
+  const isHome = state.cat === 'home';
+  const list = isHome
+    ? visible.filter(v => catMeta(catOf(v)).home)
+    : visible.filter(v => catOf(v) === state.cat);
+  const cm = isHome ? null : catMeta(state.cat);
+  $('#feed-title').textContent = isHome ? 'Featured: Funny & Movies' : `${cm.name} Videos`;
+  $('#feed-sub').textContent = isHome
+    ? 'Showing Funny & Movies on homepage — select any category below or use Search to find any video.'
+    : `Browsing ${cm.name} — choose “Homepage (Movies & Funny)” or search above anytime.`;
   $('#feed-count').textContent = `${list.length} video${list.length === 1 ? '' : 's'}`;
   if (!state.loaded) return;
-  $('#feed').innerHTML = list.length ? list.map(v => {
-    const n = (v.steps || []).length, th = thumbFor(v), url = linkFor(v.id);
-    return `<article class="vcard">
-      <a class="thumb" href="${esc(url)}" data-vid="${esc(v.id)}">${th ? `<img loading="lazy" src="${esc(th)}" alt="" onerror="this.remove()">` : `<div class="pv-ph">${icon('film', 40)}</div>`}
-        <span class="badge ${n ? 'badge-lock' : 'badge-open'}">${icon(n ? 'lock' : 'unlock', 12)} ${stepsText(n)}</span></a>
-      <h3>${esc(v.title)}</h3>
-      <div class="meta"><span>${icon('eye', 14)} ${fmt(v.views)}</span><span>${icon('unlock', 14)} ${fmt(v.unlocks)}</span><span>${icon('hourglass', 14)} ${ago(v.createdAt)}</span></div>
-      <div class="vlink" title="${esc(url)}">?v=${esc(v.id)}</div>
-      <div class="vactions"><a class="btn btn-primary btn-sm" href="${esc(url)}" data-vid="${esc(v.id)}">${icon('play', 14)} Watch Full Video</a>
-        <button class="icon-btn" type="button" data-copy="${esc(url)}" title="Copy link">${icon('copy', 15)}</button></div></article>`;
-  }).join('') : `<div class="empty">No public videos yet — be the first to create one above!</div>`;
+  const emptyMsg = isHome
+    ? `No Funny or Movies videos yet — <button type="button" class="link-btn" data-open-create="1">create a video link</button> or select another category!`
+    : `No videos in ${esc(cm.name)} yet — <button type="button" class="link-btn" data-open-create="1">create a video link</button> or pick another category.`;
+  $('#feed').innerHTML = list.length ? list.map(vcardHtml).join('') : `<div class="empty">${emptyMsg}</div>`;
 }
 function renderMine() {
   const mine = myLinks().map(m => ({ m, v: state.videos.find(x => x.id === m.id) })).filter(x => x.v);
   $('#mine-sec').hidden = !mine.length;
   $('#mine').innerHTML = mine.map(({ v }) => {
-    const url = linkFor(v.id), n = (v.steps || []).length;
+    const url = linkFor(v.id), n = (v.steps || []).length, ck = catOf(v), cm = catMeta(ck);
     return `<div class="myrow"><div class="mi"><b>${esc(v.title)}</b>
-      <div class="meta" style="margin-top:4px"><span>${icon('eye', 14)} ${fmt(v.views)}</span><span>${icon('unlock', 14)} ${fmt(v.unlocks)}</span><span>${n} step${n === 1 ? '' : 's'}</span>
+      <div class="meta" style="margin-top:4px"><span class="pill ${cm.adult ? 'pill-adult' : ''}">${icon(cm.icon, 12)} ${esc(cm.name)}</span><span>${icon('eye', 14)} ${fmt(v.views)}</span><span>${icon('unlock', 14)} ${fmt(v.unlocks)}</span><span>${n} step${n === 1 ? '' : 's'}</span>
       ${!isVisible(v) ? `<span class="pill pill-bad">${v.ownerBlocked ? 'Blocked by admin' : 'Disabled'}</span>` : ''}</div></div>
       <div class="ma"><button class="btn btn-sm" type="button" data-copy="${esc(url)}">${icon('copy', 14)} Copy</button>
       <a class="btn btn-sm" href="${esc(url)}" data-vid="${esc(v.id)}">${icon('external', 14)} Open</a>
@@ -1054,15 +1244,20 @@ async function createLink(e) {
     for (let i = 0; i < 8 && !id; i++) { const c = 'vid_' + rid(8); if (!(await db.videoExists(c))) id = c; }
     if (!id) throw new Error('Could not allocate a unique ID. Please try again.');
     const token = rid(24), now = Date.now();
-    const docData = { id, title: d.title, videoUrl: d.videoUrl, thumbUrl: d.thumbUrl, steps: d.steps, views: 0, unlocks: 0, disabled: false, ownerBlocked: false, ownerId: deviceId, creatorToken: token, createdAt: now, updatedAt: now };
+    const docData = { id, title: d.title, category: d.category, videoUrl: d.videoUrl, thumbUrl: d.thumbUrl, steps: d.steps, views: 0, unlocks: 0, disabled: false, ownerBlocked: false, ownerId: deviceId, creatorToken: token, createdAt: now, updatedAt: now };
     await db.createVideo(id, docData);
     state.videos = [docData, ...state.videos.filter(x => x.id !== id)];
     state.loaded = true;
-    db.track('link_created', { video_id: id, step_count: d.steps.length });
+    db.track('link_created', { video_id: id, category: d.category, step_count: d.steps.length });
     db.mergeUser(deviceId, { deviceId, lastActive: now, status: u?.status || 'active', createdAt: u?.createdAt || now }, { linkCount: 1 }).catch(() => {});
     const ml = myLinks(); ml.unshift({ id, token, createdAt: now }); LS.set('vls_mylinks', ml.slice(0, 200));
-    showResult(id, d.title); toast('Unique video link created!');
     $('#f-title').value = $('#f-url').value = $('#f-thumb').value = ''; sbCreate.set([]); updatePreview();
+    closeModal('m-create');
+    if (state.view !== 'home') {
+      try { history.pushState(null, '', baseUrl()); } catch {}
+      showHome();
+    }
+    showResult(id, d.title); toast(`Unique video link created in ${catMeta(d.category).name}!`);
     renderFeed(); renderMine(); renderAdmin();
   } catch (ex) {
     console.error(ex);
@@ -1077,14 +1272,15 @@ let sbEdit, editingId = null;
 function openEdit(id) {
   const v = state.videos.find(x => x.id === id); if (!v) return toast('Video not found', 'error');
   editingId = id; $('#e-id').textContent = 'ID: ' + id;
-  $('#e-title').value = v.title || ''; $('#e-url').value = v.videoUrl || ''; $('#e-thumb').value = v.thumbUrl || '';
+  $('#e-title').value = v.title || ''; $('#e-cat').value = catOf(v); $('#e-url').value = v.videoUrl || ''; $('#e-thumb').value = v.thumbUrl || '';
   sbEdit.set(v.steps || []); $('#e-err').textContent = ''; openModal('m-edit');
 }
 async function saveEdit(e) {
   if (e) e.preventDefault();
   if (!db && bootReady) await bootReady;
   const v = state.videos.find(x => x.id === editingId); if (!v) return;
-  const d = { title: $('#e-title').value.trim(), videoUrl: normUrl($('#e-url').value), thumbUrl: normUrl($('#e-thumb').value), steps: sbEdit.get() };
+  const cat = $('#e-cat')?.value;
+  const d = { title: $('#e-title').value.trim(), category: CATEGORIES[cat] ? cat : catOf(v), videoUrl: normUrl($('#e-url').value), thumbUrl: normUrl($('#e-thumb').value), steps: sbEdit.get() };
   const msg = validateVideo(d); if (msg) { $('#e-err').textContent = msg; focusInvalidField(d, '#edit-form', 'e'); return; }
   const own = myLinks().some(m => m.id === v.id && m.token === v.creatorToken);
   if (!state.admin && !own) { $('#e-err').textContent = 'You are not allowed to edit this link.'; return; }
@@ -1099,18 +1295,19 @@ async function saveEdit(e) {
 }
 
 /* ============================== WATCH VIEW ========================== */
-const W = { id: null, unsub: null, video: null, done: new Set(), verifying: {}, timer: null, viewed: false, counted: false, open: false, sig: '' };
+const W = { id: null, unsub: null, video: null, done: new Set(), verifying: {}, timer: null, viewed: false, counted: false, open: false, sig: '', asking18: false };
 const skey = (s, i) => `${i}|${s.url}`;
 function persistProg() { LS.set('vls_prog_' + W.id, { done: [...W.done], counted: W.counted }); }
-function teardownWatch() { if (W.unsub) { W.unsub(); W.unsub = null; } clearInterval(W.timer); W.timer = null; W.id = null; $('#w-stage').innerHTML = ''; }
+function teardownWatch() { if (W.unsub) { W.unsub(); W.unsub = null; } clearInterval(W.timer); W.timer = null; W.id = null; W.asking18 = false; $('#w-stage').innerHTML = ''; }
 async function openWatch(id) {
   teardownWatch(); setView('watch');
-  Object.assign(W, { id, video: null, verifying: {}, viewed: false, open: false, sig: '' });
+  Object.assign(W, { id, video: null, verifying: {}, viewed: false, open: false, sig: '', asking18: false });
   const p = LS.get('vls_prog_' + id, { done: [], counted: false }); W.done = new Set(p.done || []); W.counted = !!p.counted;
   $('#watch-loading').hidden = false; $('#watch-main').hidden = true; $('#watch-gone').hidden = true;
   const cached = state.videos.find(x => x.id === id);
   if (cached) onWatchData(cached);
   if (!db && bootReady) await bootReady;
+  if (db) ensureVideos();
   if (W.id === id && db) W.unsub = db.subscribeVideo(id, onWatchData);
 }
 function showGone(t, p) {
@@ -1118,25 +1315,48 @@ function showGone(t, p) {
   $('#gone-t').textContent = t; $('#gone-p').textContent = p; W.sig = ''; W.open = false; $('#w-stage').innerHTML = '';
   document.title = 'Link unavailable — VaultLink';
 }
-function onWatchData(v) {
+async function onWatchData(v) {
   if (!W.id) return;
+  const curId = W.id;
   W.video = v;
   if (!v) return showGone('This link is unavailable', 'The video link you opened has been removed or never existed.');
   if (!isVisible(v)) return showGone('This link has been disabled', 'An administrator has disabled this link. Please contact the person who shared it.');
+  if (catOf(v) === 'adult' && SS.get('vls_18ok') !== '1' && !state.admin) {
+    if (W.asking18) return;
+    W.asking18 = true;
+    const ok = await ensureAdultOk();
+    W.asking18 = false;
+    if (W.id !== curId) return;
+    if (!ok) { goHome(); return; }
+  }
   $('#watch-loading').hidden = true; $('#watch-gone').hidden = true; $('#watch-main').hidden = false;
-  if (!W.viewed) { W.viewed = true; db.incVideo(W.id, 'views').catch(() => {}); db.track('video_view', { video_id: W.id }); }
+  if (!W.viewed) { W.viewed = true; db.incVideo(W.id, 'views').catch(() => {}); db.track('video_view', { video_id: W.id, category: catOf(v) }); }
   document.title = v.title + ' — VaultLink';
   renderWatch();
 }
+function renderWatchMore() {
+  const v = W.video, sec = $('#w-more-sec');
+  if (!v || !sec) return;
+  const ck = catOf(v), cm = catMeta(ck);
+  const more = state.videos.filter(x => isVisible(x) && x.id !== v.id && catOf(x) === ck).slice(0, 4);
+  sec.hidden = false;
+  $('#w-more-title').textContent = `More in ${cm.name}`;
+  const btn = $('#w-browse-cat');
+  btn.dataset.catGo = ck;
+  btn.innerHTML = `${icon(cm.icon, 14)} Browse all ${esc(cm.name)} videos`;
+  $('#w-more').innerHTML = more.length ? more.map(vcardHtml).join('') : `<div class="empty">No other videos in ${esc(cm.name)} yet — browse all categories on the homepage!</div>`;
+}
 function renderWatch() {
   const v = W.video; if (!v) return;
-  const steps = (v.steps || []).slice(0, MAX_STEPS), n = steps.length;
+  const steps = (v.steps || []).slice(0, MAX_STEPS), n = steps.length, ck = catOf(v), cm = catMeta(ck);
   const doneN = steps.filter((s, i) => W.done.has(skey(s, i))).length;
   const all = doneN === n;
   if (!all) W.open = false;
   $('#w-title').textContent = v.title;
-  $('#w-stats').innerHTML = `<span class="pill">${icon('eye', 13)} ${fmt(v.views)} views</span><span class="pill">${icon('unlock', 13)} ${fmt(v.unlocks)} unlocks</span>
+  $('#w-stats').innerHTML = `<button type="button" class="pill pill-cat ${cm.adult ? 'pill-adult' : ''}" data-cat-go="${esc(ck)}" title="Browse ${esc(cm.name)} videos">${icon(cm.icon, 13)} ${esc(cm.name)}</button>
+    <span class="pill">${icon('eye', 13)} ${fmt(v.views)} views</span><span class="pill">${icon('unlock', 13)} ${fmt(v.unlocks)} unlocks</span>
     <span class="pill ${n ? 'pill-warn' : 'pill-ok'}">${icon(n ? 'lock' : 'unlock', 13)} ${stepsText(n)}</span><span class="pill">${esc(parseVideo(v.videoUrl).label)}</span>`;
+  renderWatchMore();
   $('#w-steps-h').textContent = n ? 'Unlock steps' : 'No steps required';
   $('#w-prog-pill').textContent = n ? `${doneN} / ${n} completed` : 'Ready';
   $('#w-bar').style.width = (n ? doneN / n * 100 : 100) + '%';
@@ -1223,11 +1443,16 @@ function renderAdmin() {
     ['Blocked / Disabled Links', fmt(blocked), 'hidden from public']];
   $('#a-stats').innerHTML = cards.map(c => `<div class="stat"><small>${c[0]}</small><b>${c[1]}</b><em>${c[2]}</em></div>`).join('');
   const q = state.search.toLowerCase();
-  const list = vs.filter(v => !q || [v.title, v.id, v.videoUrl, v.ownerId].some(x => String(x || '').toLowerCase().includes(q)));
+  const list = vs.filter(v => {
+    const ck = catOf(v), cm = catMeta(ck);
+    if (state.adminCat !== 'all' && ck !== state.adminCat) return false;
+    return !q || [v.title, v.id, v.videoUrl, v.ownerId, ck, cm.name].some(x => String(x || '').toLowerCase().includes(q));
+  });
   $('#a-links').innerHTML = list.length ? list.map(v => {
-    const th = thumbFor(v), url = linkFor(v.id), n = (v.steps || []).length;
+    const th = thumbFor(v), url = linkFor(v.id), n = (v.steps || []).length, ck = catOf(v), cm = catMeta(ck);
     const stat = v.disabled ? '<span class="pill pill-bad">Disabled</span>' : v.ownerBlocked ? '<span class="pill pill-bad">Owner suspended</span>' : '<span class="pill pill-ok">Active</span>';
     return `<tr><td><div class="vt"><div class="th">${th ? `<img src="${esc(th)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</div><div><b title="${esc(v.title)}">${esc(v.title)}</b><small>${esc(v.id)}</small></div></div></td>
+      <td><span class="pill ${cm.adult ? 'pill-adult' : ''}">${icon(cm.icon, 12)} ${esc(cm.name)}</span></td>
       <td><a href="${esc(url)}" target="_blank" rel="noopener"><code class="mono">?v=${esc(v.id)}</code></a></td>
       <td>${n} / ${MAX_STEPS}</td><td>${fmt(v.views)}</td><td>${fmt(v.unlocks)}</td>
       <td><code class="mono" title="${esc(v.ownerId)}">${esc(String(v.ownerId || '—').slice(-8))}</code></td><td>${stat}</td>
@@ -1236,7 +1461,7 @@ function renderAdmin() {
         <button class="icon-btn" data-act="a-toggle" data-id="${esc(v.id)}" title="${v.disabled ? 'Enable' : 'Disable'}">${icon(v.disabled ? 'restore' : 'ban', 15)}</button>
         <button class="icon-btn" data-copy="${esc(url)}" title="Copy link">${icon('copy', 15)}</button>
         <button class="icon-btn" data-act="a-del" data-id="${esc(v.id)}" title="Delete" style="color:#fda4af">${icon('trash', 15)}</button></div></td></tr>`;
-  }).join('') : `<tr><td colspan="8" style="text-align:center;color:var(--mut);padding:30px">No links found.</td></tr>`;
+  }).join('') : `<tr><td colspan="9" style="text-align:center;color:var(--mut);padding:30px">No links found.</td></tr>`;
   $('#a-users').innerHTML = us.length ? us.map(u => {
     const s = u.status || 'active', live = vs.filter(v => v.ownerId === u.id).length;
     const pill = s === 'active' ? 'pill-ok' : 'pill-bad';
@@ -1290,7 +1515,11 @@ function setView(v) {
 }
 function ensureVideos() {
   if (state.unsubV) return;
-  state.unsubV = db.subscribeVideos(list => { state.videos = list; state.loaded = true; renderFeed(); renderMine(); renderAdmin(); });
+  state.unsubV = db.subscribeVideos(list => {
+    state.videos = list; state.loaded = true;
+    renderFeed(); renderMine(); renderAdmin();
+    if (state.view === 'watch' && W.video) renderWatchMore();
+  });
 }
 function ensureUsers() {
   if (state.unsubU) return;
@@ -1331,32 +1560,25 @@ function submitLogin(e) {
 /* ================================ BOOT ============================== */
 async function boot() {
   $('#yr').textContent = new Date().getFullYear();
-  $('#g-rules').textContent = FIRESTORE_RULES;
+  $('#f-cat').innerHTML = catOptionsHtml('movies');
+  $('#e-cat').innerHTML = catOptionsHtml('movies');
+  $('#a-cat').innerHTML = `<option value="all">All Categories</option>` + catOptionsHtml('');
+  $('#a-cat').value = 'all';
   sbCreate = StepBuilder($('#sb-create'), updatePreview);
   sbEdit = StepBuilder($('#sb-edit'));
   injectIcons();
   updatePreview();
+  renderFeed();
 
-  let fallbackMsg = '';
   const cfg = getConfig();
   if (cfg) {
     try { db = await firebaseBackend(cfg); }
-    catch (e) {
-      console.error(e);
-      const isSandboxed = location.protocol === 'about:' || location.origin === 'null' && !/^file:/i.test(location.protocol);
-      fallbackMsg = isSandboxed
-        ? 'Offline file preview mode: links work locally here. Open the "VaultLink Website" Live Preview (or deploy index.html) for live Firebase Firestore sync.'
-        : 'Firebase failed to connect (' + (e.message || 'network error') + '). Running in local mode.';
-      db = localBackend();
-    }
+    catch (e) { console.error(e); db = localBackend(); }
   } else db = localBackend();
 
   const live = db.mode === 'firebase';
-  $('#sync-dot').classList.toggle('live', live); $('#sync-txt').textContent = live ? 'Live sync (Firestore)' : 'Local demo mode';
-  $('#a-mode').textContent = live ? `Firebase Firestore (${cfg.projectId})` : 'this browser (local demo)';
-  $('#g-mode').textContent = live ? `Firebase Firestore — ${cfg.projectId} (live)` : 'Local demo (this browser only)';
-  if (cfg) $('#g-cfg').value = JSON.stringify(cfg, null, 2);
-  if (!live) { $('#banner').hidden = false; $('#banner-t').textContent = fallbackMsg || 'Demo mode: data is stored in this browser only. Add your Firebase config to sync worldwide in real time.'; }
+  $('#sync-dot').classList.toggle('live', live); $('#sync-txt').textContent = live ? 'Live sync' : 'Offline mode';
+  $('#a-mode').textContent = live ? `Firebase Firestore (${cfg.projectId})` : 'this browser (local)';
 
   // Route immediately without blocking on background user tracking
   route();
@@ -1379,6 +1601,17 @@ $('#create-form').addEventListener('submit', createLink);
 $('#f-submit').addEventListener('click', createLink);
 $('#create-form').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); createLink(); } });
 ['#f-title', '#f-url', '#f-thumb'].forEach(s => $(s).addEventListener('input', updatePreview));
+$('#f-cat').addEventListener('change', updatePreview);
+$('#hero-create').addEventListener('click', openCreate);
+$('#nav-create').addEventListener('click', openCreate);
+$('#r-another').addEventListener('click', openCreate);
+$('#r-close').addEventListener('click', () => { $('#result').hidden = true; });
+$('#feed-search').addEventListener('input', e => setQuery(e.target.value, e.target));
+$('#nav-search').addEventListener('input', e => setQuery(e.target.value, e.target));
+$('#feed-search-clear').addEventListener('click', () => { setQuery(''); $('#feed-search').focus(); });
+$('#nav-search-clear').addEventListener('click', () => { setQuery(''); $('#nav-search').focus(); });
+$('#cat-bar').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (b) selectCategory(b.dataset.cat); });
+$('#feed-cat-select').addEventListener('change', e => selectCategory(e.target.value));
 $('#edit-form').addEventListener('submit', saveEdit);
 $('#e-save').addEventListener('click', saveEdit);
 $('#edit-form').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); saveEdit(); } });
@@ -1388,7 +1621,6 @@ $('#nav-admin').addEventListener('click', adminEntry);
 $('#ft-admin').addEventListener('click', adminEntry);
 $('#nav-logout').addEventListener('click', adminLogout);
 $('#a-logout').addEventListener('click', adminLogout);
-['#nav-guide', '#ft-guide', '#banner-btn'].forEach(s => $(s).addEventListener('click', () => openModal('m-guide')));
 $('#w-watch').addEventListener('click', watchClick);
 window.addEventListener('popstate', route);
 
@@ -1422,12 +1654,16 @@ $('#mine').addEventListener('click', async e => {
 $('#a-links').addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) adminAction(b.dataset.act, b.dataset.id); });
 $('#a-users').addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) adminAction(b.dataset.act, b.dataset.id); });
 $('#a-search').addEventListener('input', e => { state.search = e.target.value; renderAdmin(); });
+$('#a-cat').addEventListener('change', e => { state.adminCat = e.target.value; renderAdmin(); });
 $$('.tab').forEach(t => t.addEventListener('click', () => {
   $$('.tab').forEach(x => x.classList.toggle('on', x === t));
   $('#tab-links').hidden = t.dataset.tab !== 'links'; $('#tab-users').hidden = t.dataset.tab !== 'users';
 }));
 
 document.addEventListener('click', e => {
+  if (e.target.closest('[data-clear-q]')) { setQuery(''); return; }
+  if (e.target.closest('[data-open-create]')) { openCreate(); return; }
+  const cg = e.target.closest('[data-cat-go]'); if (cg && cg.dataset.catGo) { selectCategory(cg.dataset.catGo, true); return; }
   const vLink = e.target.closest('[data-vid]'); if (vLink && vLink.dataset.vid) { openVideoLink(vLink.dataset.vid, e); return; }
   const c = e.target.closest('[data-copy]'); if (c) { copyText(c.dataset.copy); return; }
   const s = e.target.closest('[data-share]'); if (s) { navigator.share({ title: s.dataset.title, url: s.dataset.share }).catch(() => {}); return; }
@@ -1439,17 +1675,7 @@ document.addEventListener('keydown', e => {
   $$('.modal.open').forEach(m => m.classList.remove('open'));
 });
 
-$('#g-copy').addEventListener('click', () => copyText(FIRESTORE_RULES));
-$('#g-reset').addEventListener('click', () => { LS.rm('vls_fbconfig_override'); LS.rm('vls_fbconfig'); location.reload(); });
-$('#g-save').addEventListener('click', () => {
-  const raw = $('#g-cfg').value.trim(), out = {};
-  try { Object.assign(out, JSON.parse(raw)); }
-  catch { ['apiKey', 'authDomain', 'projectId', 'storageBucket', 'messagingSenderId', 'appId', 'measurementId'].forEach(k => { const m = raw.match(new RegExp('["\']?' + k + '["\']?\\s*:\\s*["\']([^"\']+)["\']')); if (m) out[k] = m[1]; }); }
-  if (!out.apiKey || !out.projectId) { $('#g-err').textContent = 'Could not find apiKey and projectId in the pasted config.'; return; }
-  LS.set('vls_fbconfig_override', out); location.reload();
-});
-
 bootReady = boot();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a626c94a9e8fd7b9',t:'MTc5NjAwOTU2MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a626c94a9e8fd7b9',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6270f8bddb4e83d',t:'MTc5NjAxMjQzOA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6270f8bddb4e83d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
