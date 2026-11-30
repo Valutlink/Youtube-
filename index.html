@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script data-cfasync="false" src="https://4xfreedom.com/1/da6c5b79d51a418f70fc05f73297e7f0"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VaultLink — Share videos behind optional unlock steps</title>
@@ -281,7 +282,7 @@ footer button:hover{color:var(--tx)}
       <div class="sb" id="sb-create"></div>
 
       <div class="err" id="f-error" role="alert"></div>
-      <button class="btn btn-primary btn-lg btn-block" id="f-submit" type="submit" style="margin-top:6px"><span data-icon="link"></span> Create Unique Video Link</button>
+      <button class="btn btn-primary btn-lg btn-block" id="f-submit" type="button" style="margin-top:6px"><span data-icon="link"></span> Create Unique Video Link</button>
     </form>
 
     <div class="sticky">
@@ -345,7 +346,7 @@ footer button:hover{color:var(--tx)}
 <!-- ============ ADMIN ============ -->
 <section id="view-admin" hidden>
   <div class="a-head">
-    <div><h1><span data-icon="shield" style="color:var(--acc)"></span> Admin Control Panel</h1><p class="muted" style="font-size:13.5px;margin-top:4px">Signed in as sadithas59@gmail.com • live data from <span id="a-mode"></span></p></div>
+    <div><h1><span data-icon="shield" style="color:var(--acc)"></span> Admin Control Panel</h1><p class="muted" style="font-size:13.5px;margin-top:4px">Signed in as <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="691a080d001d01081a5c50290e04080005470a0604">[email&#160;protected]</a> • live data from <span id="a-mode"></span></p></div>
     <button class="btn btn-danger" id="a-logout" data-icon="logout"> Logout</button>
   </div>
   <div class="sgrid" id="a-stats"></div>
@@ -386,7 +387,7 @@ footer button:hover{color:var(--tx)}
     <label class="lbl" for="l-pass">Passcode</label>
     <input id="l-pass" type="password" autocomplete="off" placeholder="••••••••">
     <div class="err" id="l-err"></div>
-    <div class="mfoot"><button type="button" class="btn" data-close="m-login">Cancel</button><button class="btn btn-primary" type="submit">Sign in</button></div>
+    <div class="mfoot"><button type="button" class="btn" data-close="m-login">Cancel</button><button class="btn btn-primary" id="l-submit" type="button">Sign in</button></div>
   </form>
 </div>
 
@@ -400,7 +401,7 @@ footer button:hover{color:var(--tx)}
     <label class="lbl" for="e-thumb">Thumbnail URL <small>(optional)</small></label><input id="e-thumb" type="url">
     <div class="sb" id="sb-edit"></div>
     <div class="err" id="e-err"></div>
-    <div class="mfoot"><button type="button" class="btn" data-close="m-edit">Cancel</button><button class="btn btn-primary" type="submit" id="e-save">Save changes</button></div>
+    <div class="mfoot"><button type="button" class="btn" data-close="m-edit">Cancel</button><button class="btn btn-primary" type="button" id="e-save">Save changes</button></div>
   </form>
 </div>
 
@@ -428,20 +429,19 @@ footer button:hover{color:var(--tx)}
     <label class="lbl" for="g-cfg">Paste your firebaseConfig (JSON or JS object)</label>
     <textarea id="g-cfg" rows="6" placeholder='{ apiKey: "AIza…", authDomain: "your-app.firebaseapp.com", projectId: "your-app", storageBucket: "…", messagingSenderId: "…", appId: "…" }'></textarea>
     <div class="err" id="g-err"></div>
-    <div class="mfoot" style="margin-top:8px"><button class="btn btn-danger" id="g-reset" type="button">Reset to local demo</button><button class="btn btn-primary" id="g-save" type="button">Save &amp; reload</button></div>
+    <div class="mfoot" style="margin-top:8px"><button class="btn btn-danger" id="g-reset" type="button">Reset to default config</button><button class="btn btn-primary" id="g-save" type="button">Save &amp; reload</button></div>
     <h3>Firestore security rules</h3>
     <pre id="g-rules"></pre>
     <button class="btn btn-sm" id="g-copy" type="button" style="margin-top:8px" data-icon="copy"> Copy rules</button>
-    <div class="warn">Because this app has no Firebase Auth login for visitors, the admin check runs in the browser. These rules keep the data model valid (max 3 steps, sane sizes) but cannot cryptographically restrict admin-only writes. For stricter production security, add Firebase Auth (e.g. email/password for the admin) and restrict <code>update/delete</code> to <code>request.auth.token.email == 'sadithas59@gmail.com'</code>, using atomic counter updates via a rule that only allows <code>views</code>/<code>unlocks</code> to change for public users.</div>
+    <div class="warn">Because this app has no Firebase Auth login for visitors, the admin check runs in the browser. These rules keep the data model valid (max 3 steps, sane sizes) but cannot cryptographically restrict admin-only writes. For stricter production security, add Firebase Auth (e.g. email/password for the admin) and restrict <code>update/delete</code> to <code>request.auth.token.email == '<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="443725202d302c2537717d042329252d286a272b29">[email&#160;protected]</a>'</code>, using atomic counter updates via a rule that only allows <code>views</code>/<code>unlocks</code> to change for public users.</div>
   </div>
 </div>
 
 <div id="toasts"></div>
 
-<script type="module">
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="module">
 /* =====================================================================
-   FIREBASE CONFIG — paste your own config here (or use the Setup dialog).
-   Leave the YOUR_ placeholders to run in local demo mode.
+   FIREBASE CONFIG — connected to vaultlink-3e523 (Firestore + Analytics).
    ===================================================================== */
 const firebaseConfig = {
   apiKey: "AIzaSyAb5t1hYHHCRphbDi94HQFfo7qo6a9NDEc",
@@ -494,15 +494,33 @@ const STEP_TYPES = {
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const normUrl = u => {
+  const s = String(u || '').trim();
+  if (!s) return '';
+  if (/^https?:\/\//i.test(s)) return s;
+  if (/^[a-z0-9-]+(\.[a-z0-9-]+)+([/?#:].*)?$/i.test(s)) return 'https://' + s;
+  return s;
+};
 const isHttp = u => { try { const x = new URL(u); return x.protocol === 'http:' || x.protocol === 'https:'; } catch { return false; } };
 const fmt = n => Number(n || 0).toLocaleString();
-const baseUrl = () => location.href.split('#')[0].split('?')[0];
+const baseUrl = () => {
+  const clean = location.href.split('#')[0].split('?')[0];
+  if (/^https?:\/\//i.test(clean) || /^file:/i.test(clean)) return clean;
+  return `https://${firebaseConfig.projectId}.web.app/`;
+};
 const linkFor = id => `${baseUrl()}?v=${encodeURIComponent(id)}`;
 const ago = t => { if (!t) return '—'; const s = Math.floor((Date.now() - t) / 1000); if (s < 60) return 'just now'; if (s < 3600) return Math.floor(s/60) + 'm ago'; if (s < 86400) return Math.floor(s/3600) + 'h ago'; return Math.floor(s/86400) + 'd ago'; };
 const rid = n => { const c = 'abcdefghijklmnopqrstuvwxyz0123456789'; const a = new Uint8Array(n); crypto.getRandomValues(a); return [...a].map(x => c[x % 36]).join(''); };
+const memLS = {}, memSS = {};
 const LS = {
-  get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+  get(k, d) { try { const raw = localStorage.getItem(k); if (raw === null) return d; const v = JSON.parse(raw); return v ?? d; } catch { return k in memLS ? memLS[k] : d; } },
+  set(k, v) { memLS[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  rm(k) { delete memLS[k]; try { localStorage.removeItem(k); } catch {} }
+};
+const SS = {
+  get(k) { try { return sessionStorage.getItem(k); } catch { return memSS[k] ?? null; } },
+  set(k, v) { memSS[k] = String(v); try { sessionStorage.setItem(k, String(v)); } catch {} },
+  rm(k) { delete memSS[k]; try { sessionStorage.removeItem(k); } catch {} }
 };
 const ICONS = {
   play:'<path d="M7 4l13 8-13 8z" fill="currentColor"/>',
@@ -588,21 +606,10 @@ function parseVideo(u) {
 
 /* ============================ BACKENDS ============================ */
 let lastErrAt = 0;
-function friendlyErr(e) {
-  const c = (e && e.code) || '', m = (e && e.message) || String(e);
-  if (/permission-denied/.test(c) || /insufficient permissions/i.test(m))
-    return 'Firestore rules are blocking access. Open Firebase Console → Firestore Database → Rules, paste the rules from the Setup guide and click Publish.';
-  if (/unavailable|timeout|offline|deadline/i.test(c + ' ' + m))
-    return 'Cannot reach Firestore. In Firebase Console open Build → Firestore Database and make sure the database is CREATED for this project, then publish the rules (Setup guide). Also check your internet connection.';
-  if (/not-found/.test(c)) return 'Firestore database not found. Create it in Firebase Console → Build → Firestore Database → Create database.';
-  if (/api-key|invalid-argument|failed-precondition/.test(c)) return 'Firestore problem (' + c + '): ' + m;
-  return m;
-}
 function backendError(e) {
   if (Date.now() - lastErrAt < 8000) return; lastErrAt = Date.now();
-  toast(friendlyErr(e), 'error');
+  toast('Firestore error: ' + (e.code || e.message) + '. Check your config & rules (Setup).', 'error');
 }
-const withTimeout = (p, ms = 12000) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(Object.assign(new Error('Request timed out'), { code: 'timeout' })), ms))]);
 
 function localBackend() {
   const K = { v: 'vls_db_videos', u: 'vls_db_users' };
@@ -615,6 +622,7 @@ function localBackend() {
   const list = o => Object.values(o);
   return {
     mode: 'local',
+    track: () => {},
     subscribeVideos: cb => sub(() => cb(list(rd(K.v)).sort((a, b) => b.createdAt - a.createdAt))),
     subscribeVideo: (id, cb) => sub(() => cb(rd(K.v)[id] || null)),
     videoExists: async id => !!rd(K.v)[id],
@@ -632,39 +640,235 @@ function localBackend() {
 }
 
 async function firebaseBackend(cfg) {
-  const V = 'https://www.gstatic.com/firebasejs/10.12.2/';
-  const [A, F] = await Promise.all([import(V + 'firebase-app.js'), import(V + 'firebase-firestore.js')]);
-  const app = A.initializeApp(cfg);
-  let fdb;
-  try { fdb = F.initializeFirestore(app, { experimentalAutoDetectLongPolling: true }); } catch { fdb = F.getFirestore(app); }
-  const vd = id => F.doc(fdb, 'videos', id), ud = id => F.doc(fdb, 'users', id);
-  const err = e => { console.error(e); backendError(e); };
+  const ROOT = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(cfg.projectId)}/databases/(default)`;
+  const BASE = `${ROOT}/documents`;
+  const KEY = encodeURIComponent(cfg.apiKey);
+
+  const fetchT = async (url, opts = {}, ms = 10000) => {
+    const ctl = new AbortController();
+    const tid = setTimeout(() => ctl.abort(new Error('Request timed out')), ms);
+    try {
+      return await fetch(url, { ...opts, credentials: 'omit', signal: ctl.signal });
+    } finally {
+      clearTimeout(tid);
+    }
+  };
+
+  // Verify live Firestore connectivity upfront (fast-fails in offline/sandboxed viewers)
+  const probe = await fetchT(`${BASE}/videos?pageSize=1&key=${KEY}`, {}, 6000);
+  if (!probe.ok) {
+    let detail = `HTTP ${probe.status}`;
+    try { const j = await probe.json(); detail = j?.error?.message || detail; } catch {}
+    throw new Error(detail);
+  }
+
+  // Firestore REST value codecs
+  const toVal = v => {
+    if (v === null || v === undefined) return { nullValue: null };
+    if (typeof v === 'boolean') return { booleanValue: v };
+    if (typeof v === 'number') return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
+    if (typeof v === 'string') return { stringValue: v };
+    if (Array.isArray(v)) return { arrayValue: v.length ? { values: v.map(toVal) } : {} };
+    if (typeof v === 'object') {
+      const fields = {};
+      for (const [k, val] of Object.entries(v)) if (val !== undefined) fields[k] = toVal(val);
+      return { mapValue: { fields } };
+    }
+    return { stringValue: String(v) };
+  };
+  const fromVal = v => {
+    if (!v) return null;
+    if ('stringValue' in v) return v.stringValue;
+    if ('integerValue' in v) return Number(v.integerValue);
+    if ('doubleValue' in v) return Number(v.doubleValue);
+    if ('booleanValue' in v) return Boolean(v.booleanValue);
+    if ('nullValue' in v) return null;
+    if ('arrayValue' in v) return (v.arrayValue.values || []).map(fromVal);
+    if ('mapValue' in v) {
+      const out = {};
+      for (const [k, val] of Object.entries(v.mapValue.fields || {})) out[k] = fromVal(val);
+      return out;
+    }
+    return null;
+  };
+  const fromDoc = doc => {
+    const id = doc.name.split('/').pop();
+    const out = { id };
+    for (const [k, val] of Object.entries(doc.fields || {})) out[k] = fromVal(val);
+    return out;
+  };
+  const restErr = async r => {
+    let msg = `Firestore HTTP ${r.status}`;
+    try { const j = await r.json(); msg = j?.error?.message || msg; } catch {}
+    throw new Error(msg);
+  };
+
+  // Optional Firebase modular SDK (for instant push onSnapshot + Google Analytics)
+  const V = 'https://www.gstatic.com/firebasejs/13.4.0/';
+  let F = null, fdb = null, analytics = null, AN = null;
+  try {
+    const [A, FM] = await Promise.all([import(V + 'firebase-app.js'), import(V + 'firebase-firestore.js')]);
+    const app = A.getApps().length ? A.getApp() : A.initializeApp(cfg);
+    if (/^https?:$/i.test(location.protocol)) {
+      F = FM;
+      try { fdb = F.initializeFirestore(app, { experimentalForceLongPolling: window.self !== window.top, experimentalAutoDetectLongPolling: window.self === window.top }); }
+      catch { fdb = F.getFirestore(app); }
+    }
+    if (cfg.measurementId && /^https?:$/i.test(location.protocol)) {
+      import(V + 'firebase-analytics.js')
+        .then(async m => { if (await m.isSupported()) { AN = m; analytics = m.getAnalytics(app); } })
+        .catch(() => {});
+    }
+  } catch (sdkErr) {
+    console.warn('Firebase SDK stream fallback to REST:', sdkErr);
+  }
+  const track = (ev, params) => { try { if (analytics && AN) AN.logEvent(analytics, ev, params); } catch {} };
+
+  const pokers = new Set();
+  const poke = () => pokers.forEach(fn => { try { fn(); } catch {} });
+
+  const listVideosRest = async () => {
+    const r = await fetchT(`${BASE}:runQuery?key=${KEY}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'videos' }], orderBy: [{ field: { fieldPath: 'createdAt' }, direction: 'DESCENDING' }], limit: 500 } })
+    });
+    if (!r.ok) await restErr(r);
+    const arr = await r.json();
+    return (Array.isArray(arr) ? arr : []).filter(x => x.document).map(x => fromDoc(x.document));
+  };
+  const getDocRest = async (col, id) => {
+    const r = await fetchT(`${BASE}/${col}/${encodeURIComponent(id)}?key=${KEY}`);
+    if (r.status === 404) return null;
+    if (!r.ok) await restErr(r);
+    return fromDoc(await r.json());
+  };
+  const listUsersRest = async () => {
+    const r = await fetchT(`${BASE}/users?pageSize=500&key=${KEY}`);
+    if (!r.ok) await restErr(r);
+    const j = await r.json();
+    return (j.documents || []).map(fromDoc).sort((a, b) => (b.lastActive || 0) - (a.lastActive || 0));
+  };
+
+  const makeSub = (pullFn, attachSnap) => {
+    let alive = true, unsubSnap = null;
+    const pull = () => { if (alive) pullFn().catch(e => console.warn(e)); };
+    pokers.add(pull);
+    pull();
+    if (F && fdb && attachSnap) {
+      try { unsubSnap = attachSnap(); } catch {}
+    }
+    const timer = setInterval(pull, F && fdb ? 12000 : 4500);
+    return () => { alive = false; pokers.delete(pull); clearInterval(timer); if (unsubSnap) try { unsubSnap(); } catch {} };
+  };
+
   const snapList = s => s.docs.map(d => ({ id: d.id, ...d.data() }));
+
   return {
     mode: 'firebase',
-    subscribeVideos: cb => F.onSnapshot(F.query(F.collection(fdb, 'videos'), F.orderBy('createdAt', 'desc'), F.limit(500)), s => cb(snapList(s)), err),
-    subscribeVideo: (id, cb) => F.onSnapshot(vd(id), s => cb(s.exists() ? { id: s.id, ...s.data() } : null), err),
-    videoExists: async id => (await F.getDoc(vd(id))).exists(),
-    createVideo: (id, d) => F.setDoc(vd(id), { ...d, id }),
-    updateVideo: (id, p) => F.updateDoc(vd(id), p),
-    deleteVideo: id => F.deleteDoc(vd(id)),
-    incVideo: (id, f) => F.updateDoc(vd(id), { [f]: F.increment(1) }),
-    updateVideosByOwner: async (ow, p) => {
-      const s = await F.getDocs(F.query(F.collection(fdb, 'videos'), F.where('ownerId', '==', ow)));
-      let b = F.writeBatch(fdb), n = 0;
-      for (const d of s.docs) { b.update(d.ref, p); if (++n % 400 === 0) { await b.commit(); b = F.writeBatch(fdb); } }
-      await b.commit();
+    track,
+    subscribeVideos: cb => makeSub(
+      async () => cb(await listVideosRest()),
+      () => F.onSnapshot(F.query(F.collection(fdb, 'videos'), F.orderBy('createdAt', 'desc'), F.limit(500)), s => cb(snapList(s)), () => {})
+    ),
+    subscribeVideo: (id, cb) => makeSub(
+      async () => cb(await getDocRest('videos', id)),
+      () => F.onSnapshot(F.doc(fdb, 'videos', id), s => cb(s.exists() ? { id: s.id, ...s.data() } : null), () => {})
+    ),
+    videoExists: async id => (await getDocRest('videos', id)) !== null,
+    createVideo: async (id, d) => {
+      const payload = { ...d, id };
+      const r = await fetchT(`${BASE}/videos?documentId=${encodeURIComponent(id)}&key=${KEY}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fields: toVal(payload).mapValue.fields })
+      });
+      if (!r.ok) await restErr(r);
+      poke();
     },
-    subscribeUsers: cb => F.onSnapshot(F.collection(fdb, 'users'), s => cb(snapList(s).sort((a, b) => (b.lastActive || 0) - (a.lastActive || 0))), err),
-    subscribeUser: (id, cb) => F.onSnapshot(ud(id), s => cb(s.exists() ? { id: s.id, ...s.data() } : null), err),
-    getUser: async id => { const s = await F.getDoc(ud(id)); return s.exists() ? { id: s.id, ...s.data() } : null; },
-    mergeUser: (id, d, incs) => { const p = { ...d, id }; for (const k in (incs || {})) p[k] = F.increment(incs[k]); return F.setDoc(ud(id), p, { merge: true }); },
-    deleteUser: id => F.deleteDoc(ud(id))
+    updateVideo: async (id, p) => {
+      const keys = Object.keys(p);
+      if (!keys.length) return;
+      const mask = keys.map(k => `updateMask.fieldPaths=${encodeURIComponent(k)}`).join('&');
+      const r = await fetchT(`${BASE}/videos/${encodeURIComponent(id)}?key=${KEY}&currentDocument.exists=true&${mask}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fields: toVal(p).mapValue.fields })
+      });
+      if (!r.ok) await restErr(r);
+      poke();
+    },
+    deleteVideo: async id => {
+      const r = await fetchT(`${BASE}/videos/${encodeURIComponent(id)}?key=${KEY}`, { method: 'DELETE' });
+      if (!r.ok && r.status !== 404) await restErr(r);
+      poke();
+    },
+    incVideo: async (id, f) => {
+      const docName = `projects/${cfg.projectId}/databases/(default)/documents/videos/${id}`;
+      const r = await fetchT(`${ROOT}/documents:commit?key=${KEY}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ writes: [{ transform: { document: docName, fieldTransforms: [{ fieldPath: f, increment: { integerValue: '1' } }] }, currentDocument: { exists: true } }] })
+      });
+      if (!r.ok) await restErr(r);
+      poke();
+    },
+    updateVideosByOwner: async (ow, p) => {
+      const keys = Object.keys(p);
+      if (!keys.length) return;
+      const r = await fetchT(`${BASE}:runQuery?key=${KEY}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'videos' }], where: { fieldFilter: { field: { fieldPath: 'ownerId' }, op: 'EQUAL', value: { stringValue: ow } } } } })
+      });
+      if (!r.ok) await restErr(r);
+      const docs = (await r.json()).filter(x => x.document).map(x => x.document.name);
+      if (!docs.length) return;
+      const fields = toVal(p).mapValue.fields;
+      for (let i = 0; i < docs.length; i += 400) {
+        const writes = docs.slice(i, i + 400).map(name => ({ update: { name, fields }, updateMask: { fieldPaths: keys } }));
+        const cr = await fetchT(`${ROOT}/documents:commit?key=${KEY}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ writes })
+        });
+        if (!cr.ok) await restErr(cr);
+      }
+      poke();
+    },
+    subscribeUsers: cb => makeSub(
+      async () => cb(await listUsersRest()),
+      () => F.onSnapshot(F.collection(fdb, 'users'), s => cb(snapList(s).sort((a, b) => (b.lastActive || 0) - (a.lastActive || 0))), () => {})
+    ),
+    subscribeUser: (id, cb) => makeSub(
+      async () => cb(await getDocRest('users', id)),
+      () => F.onSnapshot(F.doc(fdb, 'users', id), s => cb(s.exists() ? { id: s.id, ...s.data() } : null), () => {})
+    ),
+    getUser: id => getDocRest('users', id),
+    mergeUser: async (id, d, incs) => {
+      const uFields = { ...d, id };
+      const docName = `projects/${cfg.projectId}/databases/(default)/documents/users/${id}`;
+      const writes = [{ update: { name: docName, fields: toVal(uFields).mapValue.fields }, updateMask: { fieldPaths: Object.keys(uFields) } }];
+      const transforms = Object.entries(incs || {}).map(([k, v]) => ({ fieldPath: k, increment: { integerValue: String(v) } }));
+      if (transforms.length) writes.push({ transform: { document: docName, fieldTransforms: transforms } });
+      const r = await fetchT(`${ROOT}/documents:commit?key=${KEY}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ writes })
+      });
+      if (!r.ok) await restErr(r);
+      poke();
+    },
+    deleteUser: async id => {
+      const r = await fetchT(`${BASE}/users/${encodeURIComponent(id)}?key=${KEY}`, { method: 'DELETE' });
+      if (!r.ok && r.status !== 404) await restErr(r);
+      poke();
+    }
   };
 }
 
 function getConfig() {
-  const saved = LS.get('vls_fbconfig', null);
+  const saved = LS.get('vls_fbconfig_override', null);
   if (saved && saved.apiKey && saved.projectId) return saved;
   if (firebaseConfig.apiKey && !/^YOUR_/.test(firebaseConfig.apiKey) && !/^YOUR_/.test(firebaseConfig.projectId)) return firebaseConfig;
   return null;
@@ -672,8 +876,13 @@ function getConfig() {
 
 /* =============================== STATE ============================== */
 let db;
-const deviceId = (() => { let d = localStorage.getItem('vls_device'); if (!d) { d = 'dev_' + rid(10); localStorage.setItem('vls_device', d); } return d; })();
-const state = { videos: [], loaded: false, users: [], me: null, admin: sessionStorage.getItem('vls_admin') === '1', view: 'home', unsubV: null, unsubU: null, search: '' };
+const deviceId = (() => {
+  let d = null;
+  try { d = localStorage.getItem('vls_device'); } catch {}
+  if (!d) { d = 'dev_' + rid(10); try { localStorage.setItem('vls_device', d); } catch {} }
+  return d;
+})();
+const state = { videos: [], loaded: false, users: [], me: null, admin: SS.get('vls_admin') === '1', view: 'home', unsubV: null, unsubU: null, search: '' };
 const myLinks = () => LS.get('vls_mylinks', []);
 const isVisible = v => !v.disabled && !v.ownerBlocked;
 const thumbFor = v => (v.thumbUrl && isHttp(v.thumbUrl)) ? v.thumbUrl : ytThumb(v.videoUrl);
@@ -683,7 +892,7 @@ const stepsText = n => n ? `Locked behind ${n} Step${n > 1 ? 's' : ''}` : 'Insta
 function StepBuilder(root, onChange) {
   let steps = [];
   const api = {
-    get: () => steps.slice(0, MAX_STEPS).map(s => ({ type: s.type, label: s.label.trim(), url: s.url.trim() })),
+    get: () => steps.slice(0, MAX_STEPS).map(s => ({ type: s.type, label: s.label.trim(), url: normUrl(s.url) })),
     set(a) { steps = (a || []).slice(0, MAX_STEPS).map(s => ({ type: STEP_TYPES[s.type] ? s.type : 'custom', label: s.label || '', url: s.url || '' })); render(); }
   };
   const row = (s, i) => `<div class="sb-row">
@@ -762,9 +971,23 @@ function shareHtml(url, title) {
 }
 
 /* ============================== HOME VIEW =========================== */
-let sbCreate;
+let sbCreate, bootReady;
 function readCreate() {
-  return { title: $('#f-title').value.trim(), videoUrl: $('#f-url').value.trim(), thumbUrl: $('#f-thumb').value.trim(), steps: sbCreate.get() };
+  return {
+    title: $('#f-title').value.trim(),
+    videoUrl: normUrl($('#f-url').value),
+    thumbUrl: normUrl($('#f-thumb').value),
+    steps: sbCreate ? sbCreate.get() : []
+  };
+}
+function focusInvalidField(d, rootSel = '#create-form', prefix = 'f') {
+  if (!d.title || d.title.length > 120) { $(`#${prefix}-title`)?.focus(); return; }
+  if (!isHttp(d.videoUrl)) { $(`#${prefix}-url`)?.focus(); return; }
+  if (d.thumbUrl && !isHttp(d.thumbUrl)) { $(`#${prefix}-thumb`)?.focus(); return; }
+  for (let i = 0; i < d.steps.length; i++) {
+    if (!d.steps[i].label) { $(`${rootSel} [data-f="label"][data-i="${i}"]`)?.focus(); return; }
+    if (!isHttp(d.steps[i].url)) { $(`${rootSel} [data-f="url"][data-i="${i}"]`)?.focus(); return; }
+  }
 }
 function updatePreview() {
   const d = readCreate(), n = d.steps.length;
@@ -777,7 +1000,7 @@ function updatePreview() {
           : `<p class="muted">No steps required — visitors can watch right away.</p>`}
       <button class="btn ${n ? 'btn-locked' : 'btn-primary'} btn-block" type="button" disabled>${n ? `${icon('lock')} Complete all ${n} step${n > 1 ? 's' : ''} to unlock` : `${icon('play')} Watch Full Video`}</button></div>`;
   const p = parseVideo(d.videoUrl);
-  $('#f-detect').textContent = !d.videoUrl ? 'Paste a link to auto-detect the video type.' : (!isHttp(d.videoUrl) ? 'Enter a full URL starting with https://' : (p.kind === 'external' ? 'Unknown host — visitors will get a button that opens the link in a new tab.' : `Detected: ${p.label} — will play in an embedded player.`));
+  $('#f-detect').textContent = !d.videoUrl ? 'Paste a link to auto-detect the video type.' : (!isHttp(d.videoUrl) ? 'Enter a valid video URL (e.g. https://youtu.be/…)' : (p.kind === 'external' ? 'Unknown host — visitors will get a button that opens the link in a new tab.' : `Detected: ${p.label} — will play in an embedded player.`));
 }
 function renderFeed() {
   const list = state.videos.filter(isVisible);
@@ -786,13 +1009,13 @@ function renderFeed() {
   $('#feed').innerHTML = list.length ? list.map(v => {
     const n = (v.steps || []).length, th = thumbFor(v), url = linkFor(v.id);
     return `<article class="vcard">
-      <a class="thumb" href="${esc(url)}">${th ? `<img loading="lazy" src="${esc(th)}" alt="" onerror="this.remove()">` : `<div class="pv-ph">${icon('film', 40)}</div>`}
+      <a class="thumb" href="${esc(url)}" data-vid="${esc(v.id)}">${th ? `<img loading="lazy" src="${esc(th)}" alt="" onerror="this.remove()">` : `<div class="pv-ph">${icon('film', 40)}</div>`}
         <span class="badge ${n ? 'badge-lock' : 'badge-open'}">${icon(n ? 'lock' : 'unlock', 12)} ${stepsText(n)}</span></a>
       <h3>${esc(v.title)}</h3>
       <div class="meta"><span>${icon('eye', 14)} ${fmt(v.views)}</span><span>${icon('unlock', 14)} ${fmt(v.unlocks)}</span><span>${icon('hourglass', 14)} ${ago(v.createdAt)}</span></div>
       <div class="vlink" title="${esc(url)}">?v=${esc(v.id)}</div>
-      <div class="vactions"><a class="btn btn-primary btn-sm" href="${esc(url)}">${icon('play', 14)} Watch Full Video</a>
-        <button class="icon-btn" data-copy="${esc(url)}" title="Copy link">${icon('copy', 15)}</button></div></article>`;
+      <div class="vactions"><a class="btn btn-primary btn-sm" href="${esc(url)}" data-vid="${esc(v.id)}">${icon('play', 14)} Watch Full Video</a>
+        <button class="icon-btn" type="button" data-copy="${esc(url)}" title="Copy link">${icon('copy', 15)}</button></div></article>`;
   }).join('') : `<div class="empty">No public videos yet — be the first to create one above!</div>`;
 }
 function renderMine() {
@@ -803,40 +1026,50 @@ function renderMine() {
     return `<div class="myrow"><div class="mi"><b>${esc(v.title)}</b>
       <div class="meta" style="margin-top:4px"><span>${icon('eye', 14)} ${fmt(v.views)}</span><span>${icon('unlock', 14)} ${fmt(v.unlocks)}</span><span>${n} step${n === 1 ? '' : 's'}</span>
       ${!isVisible(v) ? `<span class="pill pill-bad">${v.ownerBlocked ? 'Blocked by admin' : 'Disabled'}</span>` : ''}</div></div>
-      <div class="ma"><button class="btn btn-sm" data-copy="${esc(url)}">${icon('copy', 14)} Copy</button>
-      <a class="btn btn-sm" href="${esc(url)}">${icon('external', 14)} Open</a>
-      <button class="btn btn-sm" data-act="my-edit" data-id="${esc(v.id)}">${icon('edit', 14)} Edit</button>
-      <button class="btn btn-sm btn-danger" data-act="my-del" data-id="${esc(v.id)}">${icon('trash', 14)} Delete</button></div></div>`;
+      <div class="ma"><button class="btn btn-sm" type="button" data-copy="${esc(url)}">${icon('copy', 14)} Copy</button>
+      <a class="btn btn-sm" href="${esc(url)}" data-vid="${esc(v.id)}">${icon('external', 14)} Open</a>
+      <button class="btn btn-sm" type="button" data-act="my-edit" data-id="${esc(v.id)}">${icon('edit', 14)} Edit</button>
+      <button class="btn btn-sm btn-danger" type="button" data-act="my-del" data-id="${esc(v.id)}">${icon('trash', 14)} Delete</button></div></div>`;
   }).join('');
 }
 function showResult(id, title) {
   const url = linkFor(id);
-  $('#r-link').value = url; $('#r-open').href = url; $('#r-shares').innerHTML = shareHtml(url, title);
+  $('#r-link').value = url; $('#r-open').href = url; $('#r-open').dataset.vid = id; $('#r-shares').innerHTML = shareHtml(url, title);
   $('#r-copy').onclick = () => copyText(url);
   $('#result').hidden = false; $('#result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 async function createLink(e) {
-  e.preventDefault();
+  if (e) e.preventDefault();
   const err = $('#f-error'); err.textContent = '';
   const d = readCreate(); const msg = validateVideo(d);
-  if (msg) { err.textContent = msg; return; }
-  const btn = $('#f-submit'); btn.disabled = true; const old = btn.innerHTML; btn.innerHTML = '<span class="spin"></span> Publishing…';
+  if (msg) { err.textContent = msg; focusInvalidField(d, '#create-form', 'f'); toast(msg, 'error'); return; }
+  const btn = $('#f-submit'); if (btn.disabled) return;
+  btn.disabled = true; const old = btn.innerHTML; btn.innerHTML = '<span class="spin"></span> Publishing…';
   try {
-    let u = null;
-    try { u = await withTimeout(db.getUser(deviceId), 10000); } catch (ex) { if (/permission|timeout|unavailable|offline/i.test((ex.code || '') + ex.message)) throw ex; }
+    if (!db && bootReady) await bootReady;
+    if (!db) db = localBackend();
+    const u = await db.getUser(deviceId).catch(() => null);
     if (u && (u.status || 'active') !== 'active') throw new Error(`Your device has been ${u.status} by an admin — you cannot create new links.`);
     let id = null;
-    for (let i = 0; i < 8 && !id; i++) { const c = 'vid_' + rid(8); if (!(await withTimeout(db.videoExists(c), 10000))) id = c; }
+    for (let i = 0; i < 8 && !id; i++) { const c = 'vid_' + rid(8); if (!(await db.videoExists(c))) id = c; }
     if (!id) throw new Error('Could not allocate a unique ID. Please try again.');
     const token = rid(24), now = Date.now();
-    await withTimeout(db.createVideo(id, { title: d.title, videoUrl: d.videoUrl, thumbUrl: d.thumbUrl, steps: d.steps, views: 0, unlocks: 0, disabled: false, ownerBlocked: false, ownerId: deviceId, creatorToken: token, createdAt: now, updatedAt: now }), 15000);
-    withTimeout(db.mergeUser(deviceId, { deviceId, lastActive: now, status: u?.status || 'active', createdAt: u?.createdAt || now }, { linkCount: 1 }), 15000).catch(() => {});
+    const docData = { id, title: d.title, videoUrl: d.videoUrl, thumbUrl: d.thumbUrl, steps: d.steps, views: 0, unlocks: 0, disabled: false, ownerBlocked: false, ownerId: deviceId, creatorToken: token, createdAt: now, updatedAt: now };
+    await db.createVideo(id, docData);
+    state.videos = [docData, ...state.videos.filter(x => x.id !== id)];
+    state.loaded = true;
+    db.track('link_created', { video_id: id, step_count: d.steps.length });
+    db.mergeUser(deviceId, { deviceId, lastActive: now, status: u?.status || 'active', createdAt: u?.createdAt || now }, { linkCount: 1 }).catch(() => {});
     const ml = myLinks(); ml.unshift({ id, token, createdAt: now }); LS.set('vls_mylinks', ml.slice(0, 200));
     showResult(id, d.title); toast('Unique video link created!');
     $('#f-title').value = $('#f-url').value = $('#f-thumb').value = ''; sbCreate.set([]); updatePreview();
-    renderMine();
-  } catch (ex) { console.error(ex); err.textContent = friendlyErr(ex) || 'Something went wrong.'; }
-  finally { btn.disabled = false; btn.innerHTML = old; }
+    renderFeed(); renderMine(); renderAdmin();
+  } catch (ex) {
+    console.error(ex);
+    const emsg = ex.message || 'Something went wrong while creating the link.';
+    err.textContent = emsg;
+    toast(emsg, 'error');
+  } finally { btn.disabled = false; btn.innerHTML = old; }
 }
 
 /* ======================== EDIT MODAL (creator/admin) ================ */
@@ -848,15 +1081,21 @@ function openEdit(id) {
   sbEdit.set(v.steps || []); $('#e-err').textContent = ''; openModal('m-edit');
 }
 async function saveEdit(e) {
-  e.preventDefault();
+  if (e) e.preventDefault();
+  if (!db && bootReady) await bootReady;
   const v = state.videos.find(x => x.id === editingId); if (!v) return;
-  const d = { title: $('#e-title').value.trim(), videoUrl: $('#e-url').value.trim(), thumbUrl: $('#e-thumb').value.trim(), steps: sbEdit.get() };
-  const msg = validateVideo(d); if (msg) { $('#e-err').textContent = msg; return; }
+  const d = { title: $('#e-title').value.trim(), videoUrl: normUrl($('#e-url').value), thumbUrl: normUrl($('#e-thumb').value), steps: sbEdit.get() };
+  const msg = validateVideo(d); if (msg) { $('#e-err').textContent = msg; focusInvalidField(d, '#edit-form', 'e'); return; }
   const own = myLinks().some(m => m.id === v.id && m.token === v.creatorToken);
   if (!state.admin && !own) { $('#e-err').textContent = 'You are not allowed to edit this link.'; return; }
-  const b = $('#e-save'); b.disabled = true;
-  try { await db.updateVideo(editingId, { ...d, updatedAt: Date.now() }); toast('Link updated'); closeModal('m-edit'); }
-  catch (ex) { $('#e-err').textContent = ex.message; } finally { b.disabled = false; }
+  const b = $('#e-save'); if (b.disabled) return; b.disabled = true;
+  try {
+    const patch = { ...d, updatedAt: Date.now() };
+    await db.updateVideo(editingId, patch);
+    state.videos = state.videos.map(x => x.id === editingId ? { ...x, ...patch } : x);
+    renderFeed(); renderMine(); renderAdmin();
+    toast('Link updated'); closeModal('m-edit');
+  } catch (ex) { $('#e-err').textContent = ex.message; } finally { b.disabled = false; }
 }
 
 /* ============================== WATCH VIEW ========================== */
@@ -864,12 +1103,15 @@ const W = { id: null, unsub: null, video: null, done: new Set(), verifying: {}, 
 const skey = (s, i) => `${i}|${s.url}`;
 function persistProg() { LS.set('vls_prog_' + W.id, { done: [...W.done], counted: W.counted }); }
 function teardownWatch() { if (W.unsub) { W.unsub(); W.unsub = null; } clearInterval(W.timer); W.timer = null; W.id = null; $('#w-stage').innerHTML = ''; }
-function openWatch(id) {
+async function openWatch(id) {
   teardownWatch(); setView('watch');
   Object.assign(W, { id, video: null, verifying: {}, viewed: false, open: false, sig: '' });
   const p = LS.get('vls_prog_' + id, { done: [], counted: false }); W.done = new Set(p.done || []); W.counted = !!p.counted;
   $('#watch-loading').hidden = false; $('#watch-main').hidden = true; $('#watch-gone').hidden = true;
-  W.unsub = db.subscribeVideo(id, onWatchData);
+  const cached = state.videos.find(x => x.id === id);
+  if (cached) onWatchData(cached);
+  if (!db && bootReady) await bootReady;
+  if (W.id === id && db) W.unsub = db.subscribeVideo(id, onWatchData);
 }
 function showGone(t, p) {
   $('#watch-loading').hidden = true; $('#watch-main').hidden = true; $('#watch-gone').hidden = false;
@@ -882,7 +1124,7 @@ function onWatchData(v) {
   if (!v) return showGone('This link is unavailable', 'The video link you opened has been removed or never existed.');
   if (!isVisible(v)) return showGone('This link has been disabled', 'An administrator has disabled this link. Please contact the person who shared it.');
   $('#watch-loading').hidden = true; $('#watch-gone').hidden = true; $('#watch-main').hidden = false;
-  if (!W.viewed) { W.viewed = true; db.incVideo(W.id, 'views').catch(() => {}); }
+  if (!W.viewed) { W.viewed = true; db.incVideo(W.id, 'views').catch(() => {}); db.track('video_view', { video_id: W.id }); }
   document.title = v.title + ' — VaultLink';
   renderWatch();
 }
@@ -947,6 +1189,7 @@ function renderStage(all) {
 function markCounted(announce) {
   if (W.counted) return; W.counted = true; persistProg();
   db.incVideo(W.id, 'unlocks').catch(() => {});
+  db.track('video_unlock', { video_id: W.id });
   if (announce) toast('All steps complete — video unlocked! 🎉');
 }
 function ensureTimer() {
@@ -1015,8 +1258,22 @@ async function setUserStatus(id, status) {
 async function adminAction(act, id) {
   try {
     if (act === 'a-edit') return openEdit(id);
-    if (act === 'a-toggle') { const v = state.videos.find(x => x.id === id); await db.updateVideo(id, { disabled: !v.disabled }); toast(v.disabled ? 'Link enabled' : 'Link disabled'); }
-    else if (act === 'a-del') { if (await confirmBox('Delete this link?', 'It will be removed from Firestore immediately and stop working on all devices.', 'Delete')) { await db.deleteVideo(id); toast('Link deleted'); } }
+    if (act === 'a-toggle') {
+      const v = state.videos.find(x => x.id === id); if (!v) return;
+      const next = !v.disabled;
+      await db.updateVideo(id, { disabled: next });
+      state.videos = state.videos.map(x => x.id === id ? { ...x, disabled: next } : x);
+      renderFeed(); renderMine(); renderAdmin();
+      toast(v.disabled ? 'Link enabled' : 'Link disabled');
+    }
+    else if (act === 'a-del') {
+      if (await confirmBox('Delete this link?', 'It will be removed from Firestore immediately and stop working on all devices.', 'Delete')) {
+        await db.deleteVideo(id);
+        state.videos = state.videos.filter(x => x.id !== id);
+        renderFeed(); renderMine(); renderAdmin();
+        toast('Link deleted');
+      }
+    }
     else if (act === 'u-suspended' || act === 'u-banned') { const s = act.slice(2); if (await confirmBox(`${s === 'banned' ? 'Ban' : 'Suspend'} this user?`, 'They will not be able to create links and all their links will be blocked.', s === 'banned' ? 'Ban user' : 'Suspend')) await setUserStatus(id, s); }
     else if (act === 'u-active') await setUserStatus(id, 'active');
     else if (act === 'u-del') { if (await confirmBox('Delete user record?', 'This removes the tracking record and resets their status (their links are unblocked).', 'Delete')) { await db.updateVideosByOwner(id, { ownerBlocked: false }); await db.deleteUser(id); toast('User record deleted'); } }
@@ -1041,7 +1298,7 @@ function ensureUsers() {
 }
 function showHome() { setView('home'); ensureVideos(); }
 function showAdmin() {
-  if (location.search) history.pushState(null, '', baseUrl());
+  if (location.search) { try { history.pushState(null, '', baseUrl()); } catch {} }
   setView('admin'); ensureVideos(); ensureUsers(); renderAdmin();
 }
 function route() {
@@ -1050,55 +1307,81 @@ function route() {
   else if (state.admin && state.view === 'admin') showAdmin();
   else showHome();
 }
-function goHome(e) { e && e.preventDefault(); history.pushState(null, '', baseUrl()); showHome(); }
+function goHome(e) { e && e.preventDefault(); try { history.pushState(null, '', baseUrl()); } catch {} showHome(); }
 function updateNav() {
   $('#nav-admin-t').textContent = state.admin ? 'Admin Panel' : 'Admin';
   $('#nav-logout').hidden = !state.admin;
   $('#ft-admin').lastChild.textContent = state.admin ? ' Admin Panel' : ' Admin';
 }
 function adminEntry() { if (state.admin) showAdmin(); else { $('#l-err').textContent = ''; $('#l-pass').value = ''; openModal('m-login'); setTimeout(() => $('#l-email').focus(), 50); } }
-function adminLogout() { state.admin = false; sessionStorage.removeItem('vls_admin'); toast('Logged out'); goHome(); }
+function openVideoLink(id, e) {
+  if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (typeof e.button === 'number' && e.button !== 0))) return;
+  if (e) e.preventDefault();
+  try { history.pushState(null, '', `?v=${encodeURIComponent(id)}`); } catch {}
+  openWatch(id);
+}
+function adminLogout() { state.admin = false; SS.rm('vls_admin'); toast('Logged out'); goHome(); }
+function submitLogin(e) {
+  if (e) e.preventDefault();
+  if ($('#l-email').value.trim() === ADMIN_EMAIL && $('#l-pass').value === ADMIN_PASS) {
+    state.admin = true; SS.set('vls_admin', '1'); closeModal('m-login'); toast('Welcome, admin'); showAdmin();
+  } else { $('#l-err').textContent = 'Invalid admin name or passcode.'; $('#login-form').classList.remove('shake'); void $('#login-form').offsetWidth; $('#login-form').classList.add('shake'); }
+}
 
 /* ================================ BOOT ============================== */
 async function boot() {
   $('#yr').textContent = new Date().getFullYear();
   $('#g-rules').textContent = FIRESTORE_RULES;
-  injectIcons();
-  let fallbackMsg = '';
-  const cfg = getConfig();
-  if (cfg) { try { db = await firebaseBackend(cfg); } catch (e) { console.error(e); fallbackMsg = 'Firebase failed to load (' + e.message + '). Running in local mode.'; db = localBackend(); } }
-  else db = localBackend();
-  const live = db.mode === 'firebase';
-  $('#sync-dot').classList.toggle('live', live); $('#sync-txt').textContent = live ? 'Live sync (Firestore)' : 'Local demo mode';
-  $('#a-mode').textContent = live ? 'Firebase Firestore' : 'this browser (local demo)'; $('#g-mode').textContent = live ? 'Firebase Firestore (live)' : 'Local demo (this browser only)';
-  if (!live) { $('#banner').hidden = false; $('#banner-t').textContent = fallbackMsg || 'Demo mode: data is stored in this browser only. Add your Firebase config to sync worldwide in real time.'; }
-
   sbCreate = StepBuilder($('#sb-create'), updatePreview);
   sbEdit = StepBuilder($('#sb-edit'));
-  injectIcons(); updatePreview();
+  injectIcons();
+  updatePreview();
 
-  setInterval(() => { if (state.view === 'admin') renderAdmin(); }, 30000);
+  let fallbackMsg = '';
+  const cfg = getConfig();
+  if (cfg) {
+    try { db = await firebaseBackend(cfg); }
+    catch (e) {
+      console.error(e);
+      const isSandboxed = location.protocol === 'about:' || location.origin === 'null' && !/^file:/i.test(location.protocol);
+      fallbackMsg = isSandboxed
+        ? 'Offline file preview mode: links work locally here. Open the "VaultLink Website" Live Preview (or deploy index.html) for live Firebase Firestore sync.'
+        : 'Firebase failed to connect (' + (e.message || 'network error') + '). Running in local mode.';
+      db = localBackend();
+    }
+  } else db = localBackend();
+
+  const live = db.mode === 'firebase';
+  $('#sync-dot').classList.toggle('live', live); $('#sync-txt').textContent = live ? 'Live sync (Firestore)' : 'Local demo mode';
+  $('#a-mode').textContent = live ? `Firebase Firestore (${cfg.projectId})` : 'this browser (local demo)';
+  $('#g-mode').textContent = live ? `Firebase Firestore — ${cfg.projectId} (live)` : 'Local demo (this browser only)';
+  if (cfg) $('#g-cfg').value = JSON.stringify(cfg, null, 2);
+  if (!live) { $('#banner').hidden = false; $('#banner-t').textContent = fallbackMsg || 'Demo mode: data is stored in this browser only. Add your Firebase config to sync worldwide in real time.'; }
+
+  // Route immediately without blocking on background user tracking
   route();
 
-  // user tracking (non-blocking so the UI never waits on the network)
+  // Background user tracking
   (async () => {
     try {
-      const now = Date.now(); const u = await withTimeout(db.getUser(deviceId), 10000);
+      const now = Date.now(); const u = await db.getUser(deviceId);
       if (!u) await db.mergeUser(deviceId, { deviceId, status: 'active', createdAt: now, lastActive: now, agent: navigator.userAgent.slice(0, 80) }, { linkCount: 0 });
       else await db.mergeUser(deviceId, { deviceId, lastActive: now }, null);
       db.subscribeUser(deviceId, u => { state.me = u; });
       setInterval(() => db.mergeUser(deviceId, { deviceId, lastActive: Date.now() }, null).catch(() => {}), 60000);
-    } catch (e) {
-      console.error(e);
-      if (live) { $('#banner').hidden = false; $('#banner-t').textContent = friendlyErr(e); $('#sync-dot').classList.remove('live'); $('#sync-txt').textContent = 'Firestore not reachable'; }
-    }
+    } catch (e) { console.warn('User tracking skipped:', e); }
   })();
+  setInterval(() => { if (state.view === 'admin') renderAdmin(); }, 30000);
 }
 
 /* ============================== EVENTS ============================== */
 $('#create-form').addEventListener('submit', createLink);
+$('#f-submit').addEventListener('click', createLink);
+$('#create-form').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); createLink(); } });
 ['#f-title', '#f-url', '#f-thumb'].forEach(s => $(s).addEventListener('input', updatePreview));
 $('#edit-form').addEventListener('submit', saveEdit);
+$('#e-save').addEventListener('click', saveEdit);
+$('#edit-form').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); saveEdit(); } });
 $('#nav-logo').addEventListener('click', goHome);
 $('#gone-home').addEventListener('click', goHome);
 $('#nav-admin').addEventListener('click', adminEntry);
@@ -1109,12 +1392,9 @@ $('#a-logout').addEventListener('click', adminLogout);
 $('#w-watch').addEventListener('click', watchClick);
 window.addEventListener('popstate', route);
 
-$('#login-form').addEventListener('submit', e => {
-  e.preventDefault();
-  if ($('#l-email').value.trim() === ADMIN_EMAIL && $('#l-pass').value === ADMIN_PASS) {
-    state.admin = true; sessionStorage.setItem('vls_admin', '1'); closeModal('m-login'); toast('Welcome, admin'); showAdmin();
-  } else { $('#l-err').textContent = 'Invalid admin name or passcode.'; $('#login-form').classList.remove('shake'); void $('#login-form').offsetWidth; $('#login-form').classList.add('shake'); }
-});
+$('#login-form').addEventListener('submit', submitLogin);
+$('#l-submit').addEventListener('click', submitLogin);
+$('#login-form').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); submitLogin(); } });
 $('#w-steps').addEventListener('click', e => {
   const b = e.target.closest('[data-i]'); if (!b || !W.video) return;
   const i = +b.dataset.i, s = (W.video.steps || [])[i]; if (!s) return;
@@ -1130,7 +1410,12 @@ $('#mine').addEventListener('click', async e => {
     const v = state.videos.find(x => x.id === id), m = myLinks().find(x => x.id === id);
     if (!v || !m || m.token !== v.creatorToken) return toast('Not allowed', 'error');
     if (await confirmBox('Delete your link?', 'This permanently removes the link on all devices.', 'Delete')) {
-      try { await db.deleteVideo(id); LS.set('vls_mylinks', myLinks().filter(x => x.id !== id)); toast('Link deleted'); renderMine(); } catch (ex) { toast(ex.message, 'error'); }
+      try {
+        await db.deleteVideo(id);
+        state.videos = state.videos.filter(x => x.id !== id);
+        LS.set('vls_mylinks', myLinks().filter(x => x.id !== id));
+        toast('Link deleted'); renderFeed(); renderMine(); renderAdmin();
+      } catch (ex) { toast(ex.message, 'error'); }
     }
   }
 });
@@ -1143,6 +1428,7 @@ $$('.tab').forEach(t => t.addEventListener('click', () => {
 }));
 
 document.addEventListener('click', e => {
+  const vLink = e.target.closest('[data-vid]'); if (vLink && vLink.dataset.vid) { openVideoLink(vLink.dataset.vid, e); return; }
   const c = e.target.closest('[data-copy]'); if (c) { copyText(c.dataset.copy); return; }
   const s = e.target.closest('[data-share]'); if (s) { navigator.share({ title: s.dataset.title, url: s.dataset.share }).catch(() => {}); return; }
   const x = e.target.closest('[data-close]'); if (x) closeModal(x.dataset.close);
@@ -1154,16 +1440,16 @@ document.addEventListener('keydown', e => {
 });
 
 $('#g-copy').addEventListener('click', () => copyText(FIRESTORE_RULES));
-$('#g-reset').addEventListener('click', () => { localStorage.removeItem('vls_fbconfig'); location.reload(); });
+$('#g-reset').addEventListener('click', () => { LS.rm('vls_fbconfig_override'); LS.rm('vls_fbconfig'); location.reload(); });
 $('#g-save').addEventListener('click', () => {
   const raw = $('#g-cfg').value.trim(), out = {};
   try { Object.assign(out, JSON.parse(raw)); }
   catch { ['apiKey', 'authDomain', 'projectId', 'storageBucket', 'messagingSenderId', 'appId', 'measurementId'].forEach(k => { const m = raw.match(new RegExp('["\']?' + k + '["\']?\\s*:\\s*["\']([^"\']+)["\']')); if (m) out[k] = m[1]; }); }
   if (!out.apiKey || !out.projectId) { $('#g-err').textContent = 'Could not find apiKey and projectId in the pasted config.'; return; }
-  LS.set('vls_fbconfig', out); location.reload();
+  LS.set('vls_fbconfig_override', out); location.reload();
 });
 
-boot();
+bootReady = boot();
 </script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a626c94a9e8fd7b9',t:'MTc5NjAwOTU2MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a626c94a9e8fd7b9',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
