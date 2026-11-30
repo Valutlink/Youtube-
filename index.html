@@ -290,7 +290,34 @@ footer button:hover{color:var(--tx)}
 .vcard h3 a{color:inherit;text-decoration:none;display:block}
 .vcard h3 a:hover{color:var(--acc)}
 .watch-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-@media(max-width:560px){.hide-sm{display:none}.card{padding:16px}.nav-r .btn{padding:8px 11px}}
+
+/* UPLOAD, LIVE STREAM & BUILT-IN PLAYER */
+.mode-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#0c0c12;border:1px solid var(--bd2);border-radius:12px;padding:5px;margin:14px 0 4px}
+.mode-tab{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 8px;border-radius:9px;border:0;background:transparent;color:var(--mut);font-size:13px;font-weight:700;cursor:pointer;transition:.16s;text-align:center}
+.mode-tab:hover{color:var(--tx);background:rgba(255,255,255,.04)}
+.mode-tab.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04130e}
+.mode-tab.live-tab.on{background:linear-gradient(135deg,var(--red),#e11d48);color:#fff}
+.up-zone{margin-top:10px;border:2px dashed rgba(16,185,129,.45);border-radius:14px;padding:20px 16px;text-align:center;background:rgba(16,185,129,.04);transition:.18s;cursor:pointer;position:relative}
+.up-zone:hover,.up-zone.drag{border-color:var(--acc);background:rgba(16,185,129,.09)}
+.up-zone input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.up-prog{margin-top:10px;background:var(--card2);border:1px solid var(--bd2);border-radius:12px;padding:12px;display:grid;gap:8px}
+.up-prog-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px}
+.up-prog-bar{height:8px;border-radius:99px;background:#09090d;overflow:hidden;border:1px solid var(--bd)}
+.up-prog-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .15s}
+.live-setup{margin-top:10px;border:1px solid rgba(244,63,94,.35);background:rgba(244,63,94,.05);border-radius:14px;padding:14px;display:grid;gap:10px}
+.live-pv{position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;border:1px solid var(--bd)}
+.live-pv video{width:100%;height:100%;object-fit:contain;background:#000}
+.badge-live{left:10px;bottom:10px;top:auto;background:rgba(244,63,94,.95);color:#fff;box-shadow:0 4px 14px rgba(244,63,94,.45);letter-spacing:.03em}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#fff;display:inline-block;animation:pulse 1.1s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.82)}}
+.btn-live{background:linear-gradient(135deg,var(--red),#e11d48);color:#fff;border-color:transparent;font-weight:700}
+.btn-live:hover{filter:brightness(1.08)}
+.player-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;padding:8px 10px;border-radius:11px;background:var(--card2);border:1px solid var(--bd);font-size:12.5px}
+.player-bar .p-grp{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.player-bar select{width:auto;padding:5px 26px 5px 9px;font-size:12px;border-radius:8px;background-color:var(--card)}
+.watch-grid.theater{grid-template-columns:minmax(0,1fr)}
+.studio-bar{margin-bottom:14px;padding:12px 16px;border-radius:14px;border:1px solid rgba(244,63,94,.45);background:linear-gradient(90deg,rgba(244,63,94,.14),rgba(18,18,24,.95));display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:560px){.hide-sm{display:none}.card{padding:16px}.nav-r .btn{padding:8px 11px}.mode-tabs{grid-template-columns:1fr}}
 </style>
 <script data-cfasync="false" src="https://4xfreedom.com/1/da6c5b79d51a418f70fc05f73297e7f0"></script>
 </head>
@@ -307,7 +334,8 @@ footer button:hover{color:var(--tx)}
       </div>
     </div>
     <div class="nav-r">
-      <button class="btn btn-primary btn-sm" id="nav-create" type="button" data-icon="plus"><span>Create Video Link</span></button>
+      <button class="btn btn-live btn-sm" id="nav-golive" type="button"><span class="live-dot"></span><span class="hide-sm">Go Live</span></button>
+      <button class="btn btn-primary btn-sm" id="nav-create" type="button" data-icon="upload"><span>Upload / Create</span></button>
       <span class="sync hide-sm" id="sync-pill"><span class="dot" id="sync-dot"></span><span id="sync-txt">Connecting…</span></span>
       <button class="btn btn-sm" id="nav-admin" type="button" data-icon="shield"><span id="nav-admin-t" class="hide-sm">Admin</span></button>
       <button class="btn btn-sm btn-danger" id="nav-logout" type="button" data-icon="logout" hidden><span class="hide-sm">Logout</span></button>
@@ -321,16 +349,17 @@ footer button:hover{color:var(--tx)}
 <!-- ============ HOME ============ -->
 <section id="view-home">
   <div class="hero">
-    <span class="tag"><span data-icon="play"></span> Watch &amp; Share Videos • Instant Streaming</span>
-    <h1>Discover &amp; Watch <span>Videos Anywhere</span></h1>
-    <p>Search across every category on VaultLink, watch Funny &amp; Movies on the homepage, or create your own shareable video link in seconds.</p>
+    <span class="tag"><span data-icon="play"></span> Upload Videos &amp; Live Stream • 100% Free Built-In Player</span>
+    <h1>Upload, Live Stream &amp; Watch <span>Videos Anywhere</span></h1>
+    <p>Upload videos directly from your phone or PC, broadcast real-time live streams in 18+ &amp; any category, and stream everything right inside VaultLink.</p>
     <div class="hero-bar">
       <div class="sbox">
         <span class="s-ic" data-icon="search"></span>
-        <input id="feed-search" type="search" autocomplete="off" placeholder="Search all videos (Movies, Funny, Adult, Music, Gaming…)" aria-label="Search all videos">
+        <input id="feed-search" type="search" autocomplete="off" placeholder="Search all videos (Movies, Funny, Adult 18+, Live, Music…)" aria-label="Search all videos">
         <button type="button" class="s-clr" id="feed-search-clear" hidden aria-label="Clear search" data-icon="x"></button>
       </div>
-      <button class="btn btn-primary btn-lg" id="hero-create" type="button" data-icon="plus">Create a Video Link</button>
+      <button class="btn btn-primary btn-lg" id="hero-create" type="button" data-icon="upload">Upload Video / Link</button>
+      <button class="btn btn-live btn-lg" id="hero-golive" type="button"><span class="live-dot"></span> Go Live Now</button>
     </div>
   </div>
 
@@ -383,11 +412,44 @@ footer button:hover{color:var(--tx)}
   <div id="watch-main" hidden>
     <div class="watch-top">
       <a class="btn btn-sm" href="./" id="w-back-home" data-icon="film"> Browse All Videos</a>
-      <button class="btn btn-primary btn-sm" type="button" data-open-create="1" data-icon="plus">Create a Video Link</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-live btn-sm" type="button" data-open-live="1"><span class="live-dot"></span> Go Live</button>
+        <button class="btn btn-primary btn-sm" type="button" data-open-create="1" data-icon="upload">Upload Video</button>
+      </div>
     </div>
-    <div class="watch-grid">
+    <div class="studio-bar" id="studio-bar" hidden>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span class="pill" style="background:var(--red);color:#fff;border-color:transparent;font-weight:700"><span class="live-dot"></span> LIVE BROADCASTING</span>
+        <span id="studio-info" style="font-size:13px;color:var(--tx)">0 viewers connected • Streaming in real time</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn btn-sm" id="st-flip">Switch Camera</button>
+        <button type="button" class="btn btn-sm" id="st-screen">Share Screen</button>
+        <button type="button" class="btn btn-sm" id="st-mute">Mute Mic</button>
+        <button type="button" class="btn btn-danger btn-sm" id="st-stop">End Live Stream</button>
+      </div>
+    </div>
+    <div class="watch-grid" id="watch-grid">
       <div class="card">
         <div class="stage" id="w-stage"></div>
+        <div class="player-bar" id="player-bar" hidden>
+          <div class="p-grp">
+            <span class="pill pill-ok" id="p-mode-badge">HD Stream</span>
+          </div>
+          <div class="p-grp">
+            <select id="p-speed" aria-label="Playback speed" title="Playback speed">
+              <option value="0.5">0.5× Speed</option>
+              <option value="0.75">0.75× Speed</option>
+              <option value="1" selected>1× Normal</option>
+              <option value="1.25">1.25× Speed</option>
+              <option value="1.5">1.5× Speed</option>
+              <option value="2">2× Fast</option>
+            </select>
+            <button type="button" class="btn btn-sm" id="p-pip" title="Picture in Picture">PiP</button>
+            <button type="button" class="btn btn-sm" id="p-theater" title="Wide Theater Mode">Wide</button>
+            <button type="button" class="btn btn-sm" id="p-full" title="Fullscreen">Fullscreen</button>
+          </div>
+        </div>
         <h1 class="watch-title" id="w-title"></h1>
         <div class="stats" id="w-stats"></div>
       </div>
@@ -416,7 +478,7 @@ footer button:hover{color:var(--tx)}
 <!-- ============ ADMIN ============ -->
 <section id="view-admin" hidden>
   <div class="a-head">
-    <div><h1><span data-icon="shield" style="color:var(--acc)"></span> Admin Control Panel</h1><p class="muted" style="font-size:13.5px;margin-top:4px">Signed in as <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e09381848994888193d5d9a0878d81898cce838f8d">[email&#160;protected]</a> • live data from <span id="a-mode"></span></p></div>
+    <div><h1><span data-icon="shield" style="color:var(--acc)"></span> Admin Control Panel</h1><p class="muted" style="font-size:13.5px;margin-top:4px">Signed in as <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ef9c8e8b869b878e9cdad6af88828e8683c18c8082">[email&#160;protected]</a> • live data from <span id="a-mode"></span></p></div>
     <button class="btn btn-danger" id="a-logout" data-icon="logout"> Logout</button>
   </div>
   <div class="sgrid" id="a-stats"></div>
@@ -452,30 +514,82 @@ footer button:hover{color:var(--tx)}
 <div class="modal" id="m-create"><div class="mbg" data-close="m-create"></div>
   <div class="mbox xwide">
     <button type="button" class="icon-btn mclose" data-close="m-create" data-icon="x" aria-label="Close"></button>
-    <h2><span data-icon="link" style="color:var(--acc)"></span> Create a video link</h2>
-    <p class="muted" style="font-size:13.5px;margin-bottom:14px">Paste a video link (YouTube, Shorts, Vimeo, Dailymotion, Google Drive, .mp4, .m3u8), pick a category, and add 0–3 optional unlock steps.</p>
+    <h2><span data-icon="upload" style="color:var(--acc)"></span> Upload Video, Paste Link or Go Live</h2>
+    <p class="muted" style="font-size:13.5px;margin-bottom:10px">100% Free built-in video hosting &amp; real-time streaming — works for 18+ Adult, Movies, Funny &amp; every category.</p>
     <div class="builder-grid">
       <form id="create-form" novalidate autocomplete="off">
-        <label class="lbl" for="f-title" style="margin-top:4px">Video Title</label>
-        <input id="f-title" maxlength="120" placeholder="e.g. Full Tutorial — Episode 12">
+        <label class="lbl" for="f-title" style="margin-top:4px">Video / Stream Title</label>
+        <input id="f-title" maxlength="120" placeholder="e.g. Exclusive Full HD Clip — Episode 12">
 
-        <label class="lbl" for="f-cat">Video Category</label>
+        <label class="lbl" for="f-cat">Video Category (including Adult 18+)</label>
         <select id="f-cat"></select>
         <p class="hint" id="f-cat-hint">Movies &amp; Funny appear on the main homepage feed by default.</p>
 
-        <label class="lbl" for="f-url">Video URL</label>
-        <input id="f-url" type="url" placeholder="https://youtu.be/… or https://site.com/video.mp4">
-        <p class="hint" id="f-detect">Paste a link to auto-detect the video type.</p>
+        <div class="mode-tabs" id="src-tabs" role="tablist">
+          <button type="button" class="mode-tab on" data-mode="upload"><span data-icon="upload"></span> Upload Video</button>
+          <button type="button" class="mode-tab" data-mode="url"><span data-icon="link"></span> Paste Link / Embed</button>
+          <button type="button" class="mode-tab live-tab" data-mode="live"><span class="live-dot"></span> Go Live Now</button>
+        </div>
 
-        <label class="lbl" for="f-thumb">Thumbnail URL <small>(optional — YouTube thumbnails are fetched automatically)</small></label>
-        <input id="f-thumb" type="url" placeholder="https://…/thumbnail.jpg">
+        <div id="pane-upload">
+          <div class="up-zone" id="up-zone">
+            <input id="f-file" type="file" accept="video/*,.mp4,.mov,.webm,.mkv,.m4v,.ogg">
+            <div style="color:var(--acc);margin-bottom:6px" data-icon="upload" class="big"></div>
+            <b id="up-title" style="display:block;font-size:15px">Tap or drag &amp; drop a video file to upload</b>
+            <span class="muted" style="font-size:12.5px">MP4, MOV, WebM, MKV up to 2 GB • Free instant HD streaming inside your site</span>
+          </div>
+          <div class="up-prog" id="up-prog" hidden>
+            <div class="up-prog-top">
+              <span id="up-status">Uploading video…</span>
+              <div style="display:flex;align-items:center;gap:8px">
+                <b id="up-pct">0%</b>
+                <button type="button" class="btn btn-sm btn-danger" id="up-cancel" style="padding:3px 8px;font-size:11.5px">Cancel</button>
+              </div>
+            </div>
+            <div class="up-prog-bar"><i id="up-bar"></i></div>
+          </div>
+        </div>
+
+        <div id="pane-url" hidden>
+          <label class="lbl" for="f-url">Video / Stream URL or Embed Code</label>
+          <input id="f-url" type="url" placeholder="https://… (.mp4, .m3u8 live, YouTube, Drive, Vimeo, 18+ embed…)">
+          <p class="hint" id="f-detect">Paste a link or &lt;iframe&gt; embed code to play inside the website.</p>
+        </div>
+
+        <div id="pane-live" class="live-setup" hidden>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <b><span class="live-dot" style="background:var(--red)"></span> Real-Time Live Broadcast ($0 P2P WebRTC)</b>
+            <span class="pill pill-adult" id="live-status-pill">Preview Off</span>
+          </div>
+          <p class="muted" style="font-size:12.5px">Stream your Camera or Screen + Audio live in real time to viewers right inside VaultLink (great for 18+ cams, movies, or gaming).</p>
+          <div class="live-pv" id="live-pv-wrap" hidden>
+            <video id="live-pv-vid" autoplay muted playsinline></video>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-sm btn-primary" id="live-cam-btn" data-icon="play">Preview Camera</button>
+            <button type="button" class="btn btn-sm" id="live-scr-btn" data-icon="tv">Share Screen / Tab</button>
+            <button type="button" class="btn btn-sm" id="live-flip-btn" hidden>Switch Camera</button>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut);cursor:pointer">
+            <input type="checkbox" id="live-save-vod" checked style="width:16px;height:16px;accent-color:var(--acc)">
+            Automatically record &amp; upload replay when live stream ends (free VOD)
+          </label>
+        </div>
+
+        <label class="lbl" for="f-thumb">Thumbnail <small>(auto-captured on upload/live, or upload/paste custom image)</small></label>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input id="f-thumb" type="url" placeholder="Auto-generated or https://…/thumbnail.jpg" style="flex:1">
+          <label class="btn btn-sm" style="cursor:pointer;white-space:nowrap;margin:0">
+            <input id="f-thumb-file" type="file" accept="image/*" hidden>Upload Image
+          </label>
+        </div>
 
         <div class="sb" id="sb-create"></div>
 
         <div class="err" id="f-error" role="alert"></div>
         <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">
           <button class="btn" type="button" data-close="m-create">Cancel</button>
-          <button class="btn btn-primary btn-lg" id="f-submit" type="button" style="flex:1"><span data-icon="link"></span> Create Unique Video Link</button>
+          <button class="btn btn-primary btn-lg" id="f-submit" type="button" style="flex:1"><span data-icon="upload"></span> <span id="f-submit-txt">Publish &amp; Stream Video</span></button>
         </div>
       </form>
       <div class="sticky">
@@ -509,7 +623,13 @@ footer button:hover{color:var(--tx)}
     <p class="muted" style="font-size:13px" id="e-id"></p>
     <label class="lbl" for="e-title">Video Title</label><input id="e-title" maxlength="120">
     <label class="lbl" for="e-cat">Video Category</label><select id="e-cat"></select>
-    <label class="lbl" for="e-url">Video URL</label><input id="e-url" type="url">
+    <label class="lbl" for="e-url">Video URL</label>
+    <div style="display:flex;gap:8px;align-items:center">
+      <input id="e-url" type="url" style="flex:1">
+      <label class="btn btn-sm" style="cursor:pointer;white-space:nowrap;margin:0">
+        <input id="e-file" type="file" accept="video/*,.mp4,.mov,.webm,.mkv,.m4v,.ogg" hidden><span id="e-up-lbl">Upload New Video</span>
+      </label>
+    </div>
     <label class="lbl" for="e-thumb">Thumbnail URL <small>(optional)</small></label><input id="e-thumb" type="url">
     <div class="sb" id="sb-edit"></div>
     <div class="err" id="e-err"></div>
@@ -584,13 +704,21 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const normUrl = u => {
-  const s = String(u || '').trim();
+  let s = String(u || '').trim();
   if (!s) return '';
-  if (/^https?:\/\//i.test(s)) return s;
+  if (/^<iframe\b/i.test(s)) {
+    const m = s.match(/\bsrc\s*=\s*["']([^"']+)["']/i);
+    if (m) s = m[1].trim();
+  }
+  if (/^\/\//.test(s)) return 'https:' + s;
+  if (/^(https?:\/\/|webrtc:\/\/live_|data:image\/)/i.test(s)) return s;
   if (/^[a-z0-9-]+(\.[a-z0-9-]+)+([/?#:].*)?$/i.test(s)) return 'https://' + s;
   return s;
 };
 const isHttp = u => { try { const x = new URL(u); return x.protocol === 'http:' || x.protocol === 'https:'; } catch { return false; } };
+const isMediaUrl = u => isHttp(u) || /^webrtc:\/\/live_[a-z0-9_]+$/i.test(String(u || ''));
+const isThumbUrl = u => !u || isHttp(u) || (/^data:image\//i.test(u) && u.length < 180000);
+const isLiveVideo = v => !!(v && v.isLive && /^webrtc:\/\/live_/i.test(v.videoUrl || '') && (Date.now() - (v.livePing || v.updatedAt || 0) < 120000));
 const fmt = n => Number(n || 0).toLocaleString();
 const isWebProto = () => location.protocol === 'http:' || location.protocol === 'https:';
 const rootPath = () => {
@@ -713,7 +841,8 @@ const ICONS = {
   tv:'<rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/>',
   alert:'<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
   grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
-  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'
+  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>'
 };
 const icon = (n, s = 16) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ''}</svg>`;
 const injectIcons = (root = document) => $$('[data-icon]', root).forEach(el => { if (!el.dataset.done) { el.dataset.done = 1; el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon, el.classList.contains('big') ? 30 : 16)); } });
@@ -755,21 +884,213 @@ function ytId(u) {
 }
 const ytThumb = u => { const id = ytId(u); return id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : ''; };
 function parseVideo(u) {
-  if (!isHttp(u)) return { kind: 'external', label: 'Link' };
-  const yt = ytId(u);
-  if (yt) return { kind: 'iframe', label: /shorts\//.test(u) ? 'YouTube Shorts' : 'YouTube', src: `https://www.youtube.com/embed/${yt}?autoplay=1&rel=0&modestbranding=1` };
+  const s = String(u || '').trim();
   let m;
-  if ((m = u.match(/drive\.google\.com\/file\/d\/([\w-]+)/)) || (m = u.match(/drive\.google\.com\/(?:open|uc)\?(?:.*&)?id=([\w-]+)/)))
+  if ((m = s.match(/^webrtc:\/\/live_([a-z0-9_]+)$/i))) {
+    return { kind: 'webrtc', label: '🔴 Live Stream', streamId: m[1] };
+  }
+  if (!isHttp(s)) return { kind: 'external', label: 'Link' };
+  const yt = ytId(s);
+  if (yt) return { kind: 'iframe', label: /shorts\//.test(s) ? 'YouTube Shorts' : 'YouTube', src: `https://www.youtube.com/embed/${yt}?autoplay=1&rel=0&modestbranding=1` };
+  if ((m = s.match(/videy\.co\/v\/?\?(?:.*&)?id=([\w-]+)/i))) {
+    const vid = m[1], ext = vid.endsWith('2') ? 'mov' : 'mp4';
+    return { kind: 'file', label: 'Uploaded HD Stream', src: `https://cdn.videy.co/${vid}.${ext}` };
+  }
+  if ((m = s.match(/drive\.google\.com\/file\/d\/([\w-]+)/)) || (m = s.match(/drive\.google\.com\/(?:open|uc)\?(?:.*&)?id=([\w-]+)/)))
     return { kind: 'iframe', label: 'Google Drive', src: `https://drive.google.com/file/d/${m[1]}/preview` };
-  if ((m = u.match(/vimeo\.com\/(?:.*\/)?(\d{5,})/))) return { kind: 'iframe', label: 'Vimeo', src: `https://player.vimeo.com/video/${m[1]}?autoplay=1` };
-  if ((m = u.match(/dailymotion\.com\/(?:video|embed\/video)\/([a-z0-9]+)/i)) || (m = u.match(/dai\.ly\/([a-z0-9]+)/i)))
+  if ((m = s.match(/vimeo\.com\/(?:.*\/)?(\d{5,})/))) return { kind: 'iframe', label: 'Vimeo', src: `https://player.vimeo.com/video/${m[1]}?autoplay=1` };
+  if ((m = s.match(/dailymotion\.com\/(?:video|embed\/video)\/([a-z0-9]+)/i)) || (m = s.match(/dai\.ly\/([a-z0-9]+)/i)))
     return { kind: 'iframe', label: 'Dailymotion', src: `https://www.dailymotion.com/embed/video/${m[1]}?autoplay=1` };
+  if ((m = s.match(/pornhub\.com\/view_video\.php\?(?:.*&)?viewkey=([\w-]+)/i)) || (m = s.match(/pornhub\.com\/embed\/([\w-]+)/i)))
+    return { kind: 'iframe', label: 'Embedded Player', src: `https://www.pornhub.com/embed/${m[1]}` };
+  if ((m = s.match(/xvideos\.com\/embedframe\/(\d+)/i)) || (m = s.match(/xvideos\.com\/video\.?(\d+)\//i)))
+    return { kind: 'iframe', label: 'Embedded Player', src: `https://www.xvideos.com/embedframe/${m[1]}` };
+  if ((m = s.match(/spankbang\.com\/([a-z0-9]+)\/(?:video|embed)/i)))
+    return { kind: 'iframe', label: 'Embedded Player', src: `https://spankbang.com/${m[1]}/embed/` };
+  if ((m = s.match(/redgifs\.com\/(?:watch|ifr)\/([\w-]+)/i)))
+    return { kind: 'iframe', label: 'RedGIFs HD', src: `https://www.redgifs.com/ifr/${m[1]}` };
+  if ((m = s.match(/xhamster\.com\/embed\/([\w-]+)/i)))
+    return { kind: 'iframe', label: 'Embedded Player', src: `https://xhamster.com/embed/${m[1]}` };
   try {
-    const p = new URL(u).pathname.toLowerCase();
-    if (/\.m3u8$/.test(p)) return { kind: 'file', label: 'HLS (.m3u8)', src: u, hls: true };
-    if (/\.(mp4|webm|ogg|mov|m4v)$/.test(p)) return { kind: 'file', label: 'Direct video file', src: u };
+    const urlObj = new URL(s);
+    const p = urlObj.pathname.toLowerCase();
+    const h = urlObj.hostname.toLowerCase();
+    if (/\.m3u8$/.test(p)) return { kind: 'file', label: 'Live / HLS Stream (.m3u8)', src: s, hls: true };
+    if (/\.(mp4|webm|ogg|ogv|mov|m4v|mkv)$/.test(p) || h === 'cdn.videy.co' || h === 'assets.dofiles.net') {
+      return { kind: 'file', label: (h === 'cdn.videy.co' || h === 'assets.dofiles.net') ? 'Uploaded HD Stream' : 'Direct Video Stream', src: s };
+    }
+    if (/\/(embed|embedframe|videoembed|player|e)\//i.test(p) || /video_ext\.php/i.test(p) || /(streamtape|dood|d000d|ds2play|filemoon|voe\.sx|mixdrop|vidhide|lulustream|luluvdo|rumble\.com\/embed)/.test(h + p)) {
+      return { kind: 'iframe', label: 'Embedded Stream', src: s };
+    }
   } catch {}
   return { kind: 'external', label: 'External link' };
+}
+
+/* ============= FREE $0 CLOUD VIDEO UPLOAD & AUTO-THUMBNAIL ============= */
+const fmtBytes = b => {
+  if (!b || b < 1024) return (b || 0) + ' B';
+  if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
+  if (b < 1073741824) return (b / 1048576).toFixed(1) + ' MB';
+  return (b / 1073741824).toFixed(2) + ' GB';
+};
+
+async function uploadViaDofilesR2(blob, filename, mime, onProg, setAbort) {
+  let aborted = false;
+  let activeXhr = null;
+  if (setAbort) setAbort(() => { aborted = true; if (activeXhr) try { activeXhr.abort(); } catch {} });
+
+  const initRes = await fetch('https://upload-api.dofiles.net', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      files: [{ name: filename, type: mime || 'video/mp4', size: blob.size }],
+      share_type: 'link',
+      email_recipients: [],
+      title: filename.slice(0, 80),
+      description: '',
+      password: '',
+      auto_expires: 0
+    })
+  });
+  const o = await initRes.json();
+  if (!o || !o.status || !o.uploads?.[0]) throw new Error(o?.error || 'Could not initialize cloud video upload.');
+  const u = o.uploads[0];
+  const partSize = o.part_size || 67108864;
+  const etags = [];
+  let sent = 0;
+
+  for (let i = 0; i < u.parts.length; i++) {
+    if (aborted) throw new Error('Upload cancelled.');
+    const chunk = blob.slice(i * partSize, (i + 1) * partSize);
+    const etag = await new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      activeXhr = xhr;
+      xhr.open('PUT', u.parts[i]);
+      xhr.upload.onprogress = ev => {
+        if (ev.lengthComputable && onProg) onProg(sent + ev.loaded, blob.size);
+      };
+      xhr.onload = () => (xhr.status >= 200 && xhr.status < 300) ? resolve(xhr.getResponseHeader('ETag') || '') : reject(new Error(`Chunk upload failed (${xhr.status})`));
+      xhr.onerror = () => reject(new Error('Network error while uploading video chunk.'));
+      xhr.onabort = () => reject(new Error('Upload cancelled.'));
+      xhr.send(chunk);
+    });
+    etags.push(etag);
+    sent += chunk.size;
+  }
+  activeXhr = null;
+  if (aborted) throw new Error('Upload cancelled.');
+
+  const xml = `<CompleteMultipartUpload>${etags.map((et, idx) => `<Part><PartNumber>${idx + 1}</PartNumber><ETag>${et}</ETag></Part>`).join('')}</CompleteMultipartUpload>`;
+  const compRes = await fetch(u.complete, { method: 'POST', body: xml });
+  if (!compRes.ok || (await compRes.text()).includes('<Error')) throw new Error('Failed to finalize multipart video stream.');
+
+  const finRes = await fetch('https://api.dofiles.net/api/complete', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: o.name })
+  }).then(r => r.json());
+  if (!finRes?.status) throw new Error(finRes?.error || 'Could not complete cloud upload.');
+
+  return 'https://assets.dofiles.net/' + u.key.split('/').map(encodeURIComponent).join('/');
+}
+
+function uploadViaVidey(file, endpoint, onProg, setAbort) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    if (setAbort) setAbort(() => { try { xhr.abort(); } catch {} });
+    const fd = new FormData();
+    fd.append('file', file, file.name || 'video.mp4');
+    xhr.open('POST', endpoint);
+    xhr.responseType = 'json';
+    xhr.upload.onprogress = ev => {
+      if (ev.lengthComputable && onProg) onProg(ev.loaded, ev.total);
+    };
+    xhr.onload = () => {
+      const res = xhr.response || (() => { try { return JSON.parse(xhr.responseText); } catch { return null; } })();
+      if (xhr.status === 200 && res && res.id) {
+        const ext = String(res.id).endsWith('2') ? 'mov' : 'mp4';
+        resolve(`https://cdn.videy.co/${res.id}.${ext}`);
+      } else {
+        reject(new Error(`Videy status ${xhr.status}`));
+      }
+    };
+    xhr.onerror = () => reject(new Error('Network error during upload'));
+    xhr.onabort = () => reject(new Error('Upload cancelled.'));
+    xhr.send(fd);
+  });
+}
+
+async function uploadVideoFree(file, onProg, setAbort) {
+  if (!file) throw new Error('No video file selected.');
+  if (file.size > 2147483648) throw new Error('Maximum free video file size is 2 GB.');
+  const ext = (file.name.split('.').pop() || '').toLowerCase();
+  const isMp4OrMov = file.type === 'video/mp4' || file.type === 'video/quicktime' || ext === 'mp4' || ext === 'mov';
+
+  if (isMp4OrMov && file.size <= 95 * 1024 * 1024) {
+    try {
+      return await uploadViaVidey(file, `https://jtu.videy.co/api/upload?visitorId=${encodeURIComponent(rid(10))}`, onProg, setAbort);
+    } catch (e) {
+      if (/cancelled/i.test(e.message)) throw e;
+      try {
+        return await uploadViaVidey(file, 'https://videy.co/api/upload', onProg, setAbort);
+      } catch (e2) {
+        if (/cancelled/i.test(e2.message)) throw e2;
+      }
+    }
+  }
+  const safeName = /\.(mp4|mov|webm|mkv|m4v|ogg)$/i.test(file.name || '') ? file.name : ((file.name || 'video') + '.mp4');
+  return uploadViaDofilesR2(file, safeName, file.type || 'video/mp4', onProg, setAbort);
+}
+
+async function captureFrameDataAndBlob(videoElOrFile) {
+  return new Promise(resolve => {
+    let cleanup = () => {};
+    const snap = vid => {
+      try {
+        const w = vid.videoWidth || 640, h = vid.videoHeight || 360;
+        const scale = Math.min(1, 640 / Math.max(1, w));
+        const cw = Math.max(160, Math.round(w * scale)), ch = Math.max(90, Math.round(h * scale));
+        const c = document.createElement('canvas');
+        c.width = cw; c.height = ch;
+        c.getContext('2d').drawImage(vid, 0, 0, cw, ch);
+        const fallbackDataUrl = (() => {
+          const sc = document.createElement('canvas'); sc.width = 240; sc.height = 135;
+          sc.getContext('2d').drawImage(vid, 0, 0, 240, 135);
+          return sc.toDataURL('image/jpeg', 0.62);
+        })();
+        c.toBlob(blob => { cleanup(); resolve({ blob, dataUrl: fallbackDataUrl }); }, 'image/jpeg', 0.8);
+      } catch {
+        cleanup(); resolve(null);
+      }
+    };
+    if (videoElOrFile instanceof HTMLVideoElement) {
+      if (videoElOrFile.readyState >= 2) return snap(videoElOrFile);
+      return resolve(null);
+    }
+    try {
+      const objUrl = URL.createObjectURL(videoElOrFile);
+      const vid = document.createElement('video');
+      vid.muted = true; vid.playsInline = true; vid.preload = 'metadata';
+      const timer = setTimeout(() => { cleanup(); resolve(null); }, 7000);
+      cleanup = () => { clearTimeout(timer); try { vid.removeAttribute('src'); vid.load(); URL.revokeObjectURL(objUrl); } catch {} };
+      vid.onloadedmetadata = () => {
+        const dur = Number.isFinite(vid.duration) && vid.duration > 0 ? vid.duration : 2;
+        vid.currentTime = Math.min(1.5, Math.max(0.1, dur * 0.2));
+      };
+      vid.onseeked = () => snap(vid);
+      vid.onerror = () => { cleanup(); resolve(null); };
+      vid.src = objUrl;
+    } catch { resolve(null); }
+  });
+}
+
+async function uploadThumbFree(blobOrFile, fallbackDataUrl = '') {
+  try {
+    const url = await uploadViaDofilesR2(blobOrFile, 'thumb_' + rid(6) + '.jpg', blobOrFile.type || 'image/jpeg');
+    return url;
+  } catch {
+    return fallbackDataUrl || '';
+  }
 }
 
 /* ============================ BACKENDS ============================ */
@@ -799,11 +1120,14 @@ function localBackend() {
     deleteVideo: async id => { const o = rd(K.v); delete o[id]; wr(K.v, o); },
     incVideo: async (id, f) => { const o = rd(K.v); if (!o[id]) return; o[id][f] = (o[id][f] || 0) + 1; wr(K.v, o); },
     updateVideosByOwner: async (ow, p) => { const o = rd(K.v); for (const k in o) if (o[k].ownerId === ow) o[k] = { ...o[k], ...p }; wr(K.v, o); },
-    subscribeUsers: cb => sub(() => cb(list(rd(K.u)).sort((a, b) => (b.lastActive || 0) - (a.lastActive || 0)))),
+    subscribeUsers: cb => sub(() => cb(list(rd(K.u)).filter(u => !String(u.id || '').startsWith('rtc_')).sort((a, b) => (b.lastActive || 0) - (a.lastActive || 0)))),
     subscribeUser: (id, cb) => sub(() => cb(rd(K.u)[id] || null)),
     getUser: async id => rd(K.u)[id] || null,
     mergeUser: async (id, d, incs) => { const o = rd(K.u); const u = { ...(o[id] || {}), ...d, id }; for (const k in (incs || {})) u[k] = (u[k] || 0) + incs[k]; o[id] = u; wr(K.u, o); },
-    deleteUser: async id => { const o = rd(K.u); delete o[id]; wr(K.u, o); }
+    deleteUser: async id => { const o = rd(K.u); delete o[id]; wr(K.u, o); },
+    putSignal: async (id, d) => { const o = rd(K.u); o[id] = { ...(o[id] || {}), ...d, id }; wr(K.u, o); },
+    subscribeSignal: (id, cb) => sub(() => cb(rd(K.u)[id] || null)),
+    subscribeStreamSignals: (streamId, cb) => sub(() => cb(list(rd(K.u)).filter(x => x && x.rtcStream === streamId)))
   };
 }
 
@@ -940,10 +1264,20 @@ function firebaseBackend(cfg) {
     const r = await fetchT(`${BASE}/users?pageSize=500&key=${KEY}`);
     if (!r.ok) await restErr(r);
     const j = await r.json();
-    return (j.documents || []).map(fromDoc).sort((a, b) => (b.lastActive || 0) - (a.lastActive || 0));
+    return (j.documents || []).map(fromDoc).filter(u => !String(u.id || '').startsWith('rtc_')).sort((a, b) => (b.lastActive || 0) - (a.lastActive || 0));
+  };
+  const listStreamSignalsRest = async streamId => {
+    const r = await fetchT(`${BASE}:runQuery?key=${KEY}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'users' }], where: { fieldFilter: { field: { fieldPath: 'rtcStream' }, op: 'EQUAL', value: { stringValue: streamId } } } } })
+    });
+    if (!r.ok) await restErr(r);
+    const arr = await r.json();
+    return (Array.isArray(arr) ? arr : []).filter(x => x.document).map(x => fromDoc(x.document));
   };
 
-  const makeSub = (pullFn, attachSnap, onFailFallback) => {
+  const makeSub = (pullFn, attachSnap, onFailFallback, pollMs = 8000) => {
     let alive = true, unsubSnap = null;
     const pull = () => {
       if (!alive) return;
@@ -960,7 +1294,7 @@ function firebaseBackend(cfg) {
     };
     if (F && fdb) tryAttach();
     else snapUpgraders.add(tryAttach);
-    const timer = setInterval(pull, 8000);
+    const timer = setInterval(pull, pollMs);
     return () => {
       alive = false;
       pokers.delete(pull);
@@ -1058,7 +1392,7 @@ function firebaseBackend(cfg) {
     },
     subscribeUsers: cb => makeSub(
       async () => cb(await listUsersRest()),
-      () => F.onSnapshot(F.collection(fdb, 'users'), s => cb(snapList(s).sort((a, b) => (b.lastActive || 0) - (a.lastActive || 0))), () => {})
+      () => F.onSnapshot(F.collection(fdb, 'users'), s => cb(snapList(s).filter(u => !String(u.id || '').startsWith('rtc_')).sort((a, b) => (b.lastActive || 0) - (a.lastActive || 0))), () => {})
     ),
     subscribeUser: (id, cb) => makeSub(
       async () => cb(await getDocRest('users', id)),
@@ -1083,7 +1417,30 @@ function firebaseBackend(cfg) {
       const r = await fetchT(`${BASE}/users/${encodeURIComponent(id)}?key=${KEY}`, { method: 'DELETE' });
       if (!r.ok && r.status !== 404) await restErr(r);
       poke();
-    }
+    },
+    putSignal: async (id, d) => {
+      const uFields = { ...d, id, updatedAt: Date.now() };
+      const docName = `projects/${cfg.projectId}/databases/(default)/documents/users/${id}`;
+      const writes = [{ update: { name: docName, fields: toVal(uFields).mapValue.fields }, updateMask: { fieldPaths: Object.keys(uFields) } }];
+      const r = await fetchT(`${ROOT}/documents:commit?key=${KEY}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ writes })
+      });
+      if (!r.ok) await restErr(r);
+    },
+    subscribeSignal: (id, cb) => makeSub(
+      async () => cb(await getDocRest('users', id)),
+      () => F.onSnapshot(F.doc(fdb, 'users', id), s => cb(s.exists() ? { id: s.id, ...s.data() } : null), () => {}),
+      null,
+      1500
+    ),
+    subscribeStreamSignals: (streamId, cb) => makeSub(
+      async () => cb(await listStreamSignalsRest(streamId)),
+      () => F.onSnapshot(F.query(F.collection(fdb, 'users'), F.where('rtcStream', '==', streamId)), s => cb(snapList(s)), () => {}),
+      null,
+      1500
+    )
   };
 }
 
@@ -1103,7 +1460,7 @@ const deviceId = (() => {
 const state = { videos: [], loaded: false, users: [], me: null, admin: SS.get('vls_admin') === '1', view: 'home', unsubV: null, unsubU: null, search: '', query: '', cat: 'home', adminCat: 'all' };
 const myLinks = () => LS.get('vls_mylinks', []);
 const isVisible = v => !v.disabled && !v.ownerBlocked;
-const thumbFor = v => (v.thumbUrl && isHttp(v.thumbUrl)) ? v.thumbUrl : ytThumb(v.videoUrl);
+const thumbFor = v => (v.thumbUrl && isThumbUrl(v.thumbUrl)) ? v.thumbUrl : ytThumb(v.videoUrl);
 const stepsText = n => n ? `Locked behind ${n} Step${n > 1 ? 's' : ''}` : 'Instant Watch (0 Steps)';
 const catOf = v => (v && CATEGORIES[v.category]) ? v.category : 'funny';
 const catMeta = k => CATEGORIES[k] || CATEGORIES.other;
@@ -1124,7 +1481,7 @@ function matchesSearch(v, raw) {
   const q = String(raw || '').trim().toLowerCase();
   if (!q) return true;
   const ck = catOf(v), cm = catMeta(ck);
-  const hay = `${v.title || ''} ${ck} ${cm.name} ${CAT_ALIASES[ck] || ''} ${v.id || ''}`.toLowerCase();
+  const hay = `${v.title || ''} ${ck} ${cm.name} ${CAT_ALIASES[ck] || ''} ${isLiveVideo(v) ? 'live stream broadcast' : ''} ${v.id || ''}`.toLowerCase();
   return q.split(/\s+/).every(tok => hay.includes(tok));
 }
 function syncSearchInputs(val, skipEl = null) {
@@ -1144,9 +1501,110 @@ function setQuery(val, skipEl = null) {
   }
   renderFeed();
 }
-function openCreate() {
-  $('#f-error').textContent = '';
+
+let createMode = 'upload';
+const UP = { busy: false, promise: null, abort: null, url: '', localThumb: '', fileName: '' };
+const ICE_SERVERS = [
+  { urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }
+];
+const LIVE = {
+  pvStream: null,
+  facing: 'user',
+  active: false,
+  videoId: null,
+  streamId: null,
+  stream: null,
+  peers: new Map(),
+  unsubSig: null,
+  pingTimer: null,
+  recorder: null,
+  chunks: [],
+  saveVod: true,
+  muted: false
+};
+
+function stopPreviewStream() {
+  if (LIVE.pvStream && !LIVE.active) {
+    LIVE.pvStream.getTracks().forEach(t => { try { t.stop(); } catch {} });
+    LIVE.pvStream = null;
+  }
+  const v = $('#live-pv-vid');
+  if (v) v.srcObject = null;
+  if ($('#live-pv-wrap')) $('#live-pv-wrap').hidden = true;
+  if ($('#live-flip-btn')) $('#live-flip-btn').hidden = true;
+  if ($('#live-status-pill')) $('#live-status-pill').textContent = 'Preview Off';
+}
+
+async function startLivePreview(kind = 'camera') {
+  try {
+    if (!navigator.mediaDevices) throw new Error('Camera / Screen streaming requires HTTPS or localhost.');
+    stopPreviewStream();
+    let stream;
+    if (kind === 'screen') {
+      if (!navigator.mediaDevices.getDisplayMedia) throw new Error('Screen sharing is not supported on this browser — use Camera instead.');
+      stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: { ideal: 30 } }, audio: true });
+      try {
+        const mic = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+        if (!stream.getAudioTracks().length && mic.getAudioTracks().length) stream.addTrack(mic.getAudioTracks()[0]);
+        else mic.getTracks().forEach(t => t.stop());
+      } catch {}
+    } else {
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: LIVE.facing, width: { ideal: 1280 }, height: { ideal: 720 } },
+        audio: true
+      });
+    }
+    LIVE.pvStream = stream;
+    const pv = $('#live-pv-vid');
+    if (pv) { pv.srcObject = stream; pv.play().catch(() => {}); }
+    if ($('#live-pv-wrap')) $('#live-pv-wrap').hidden = false;
+    if ($('#live-flip-btn')) $('#live-flip-btn').hidden = (kind !== 'camera');
+    if ($('#live-status-pill')) $('#live-status-pill').textContent = kind === 'screen' ? 'Screen Ready' : 'Camera Ready';
+    setTimeout(async () => {
+      if (pv && pv.readyState >= 2 && !$('#f-thumb').value.trim()) {
+        const snap = await captureFrameDataAndBlob(pv);
+        if (snap) {
+          UP.localThumb = snap.dataUrl;
+          updatePreview();
+          if (snap.blob) {
+            const u = await uploadThumbFree(snap.blob, snap.dataUrl);
+            if (u && !$('#f-thumb').value.trim()) { $('#f-thumb').value = u; updatePreview(); }
+          }
+        }
+      }
+    }, 600);
+    return stream;
+  } catch (e) {
+    toast(e.message || 'Could not access camera or screen.', 'error');
+    return null;
+  }
+}
+
+function setCreateMode(mode) {
+  createMode = ['upload', 'url', 'live'].includes(mode) ? mode : 'upload';
+  $$('#src-tabs .mode-tab').forEach(b => b.classList.toggle('on', b.dataset.mode === createMode));
+  if ($('#pane-upload')) $('#pane-upload').hidden = createMode !== 'upload';
+  if ($('#pane-url')) $('#pane-url').hidden = createMode !== 'url';
+  if ($('#pane-live')) $('#pane-live').hidden = createMode !== 'live';
+  const txt = $('#f-submit-txt');
+  const btn = $('#f-submit');
+  if (txt) {
+    txt.textContent = createMode === 'live' ? 'Start Live Stream Now' : (createMode === 'upload' ? 'Upload & Stream Video' : 'Create Video Stream Link');
+  }
+  if (btn) {
+    btn.classList.toggle('btn-live', createMode === 'live');
+    btn.classList.toggle('btn-primary', createMode !== 'live');
+  }
+  if (createMode !== 'live') stopPreviewStream();
   updatePreview();
+}
+
+function openCreate(mode = 'upload') {
+  $('#f-error').textContent = '';
+  if (state.cat && state.cat !== 'home' && CATEGORIES[state.cat] && $('#f-cat')) {
+    $('#f-cat').value = state.cat;
+  }
+  setCreateMode(typeof mode === 'string' ? mode : 'upload');
   openModal('m-create');
   setTimeout(() => $('#f-title')?.focus(), 50);
 }
@@ -1252,8 +1710,8 @@ function StepBuilder(root, onChange) {
 function validateVideo(d) {
   if (!d.title) return 'Please enter a video title.';
   if (d.title.length > 120) return 'Title must be 120 characters or fewer.';
-  if (!isHttp(d.videoUrl)) return 'Please enter a valid video URL starting with http:// or https://';
-  if (d.thumbUrl && !isHttp(d.thumbUrl)) return 'Thumbnail URL must start with http:// or https://';
+  if (!isMediaUrl(d.videoUrl)) return createMode === 'upload' ? 'Please select and upload a video file first.' : 'Please enter a valid video URL starting with http:// or https://';
+  if (!isThumbUrl(d.thumbUrl)) return 'Thumbnail URL must start with http://, https://, or be an uploaded image.';
   if (d.steps.length > MAX_STEPS) return `A maximum of ${MAX_STEPS} steps is allowed.`;
   for (let i = 0; i < d.steps.length; i++) {
     const s = d.steps[i];
@@ -1280,15 +1738,15 @@ function readCreate() {
   return {
     title: $('#f-title').value.trim(),
     category: CATEGORIES[cat] ? cat : 'movies',
-    videoUrl: normUrl($('#f-url').value),
-    thumbUrl: normUrl($('#f-thumb').value),
+    videoUrl: normUrl($('#f-url').value || UP.url),
+    thumbUrl: normUrl($('#f-thumb').value || UP.localThumb),
     steps: sbCreate ? sbCreate.get() : []
   };
 }
 function focusInvalidField(d, rootSel = '#create-form', prefix = 'f') {
   if (!d.title || d.title.length > 120) { $(`#${prefix}-title`)?.focus(); return; }
-  if (!isHttp(d.videoUrl)) { $(`#${prefix}-url`)?.focus(); return; }
-  if (d.thumbUrl && !isHttp(d.thumbUrl)) { $(`#${prefix}-thumb`)?.focus(); return; }
+  if (!isMediaUrl(d.videoUrl)) { $(`#${prefix}-url`)?.focus(); return; }
+  if (!isThumbUrl(d.thumbUrl)) { $(`#${prefix}-thumb`)?.focus(); return; }
   for (let i = 0; i < d.steps.length; i++) {
     if (!d.steps[i].label) { $(`${rootSel} [data-f="label"][data-i="${i}"]`)?.focus(); return; }
     if (!isHttp(d.steps[i].url)) { $(`${rootSel} [data-f="url"][data-i="${i}"]`)?.focus(); return; }
@@ -1296,15 +1754,16 @@ function focusInvalidField(d, rootSel = '#create-form', prefix = 'f') {
 }
 function updatePreview() {
   const d = readCreate(), n = d.steps.length, cm = catMeta(d.category);
-  const thumb = (d.thumbUrl && isHttp(d.thumbUrl)) ? d.thumbUrl : ytThumb(d.videoUrl);
+  const thumb = (d.thumbUrl && isThumbUrl(d.thumbUrl)) ? d.thumbUrl : ytThumb(d.videoUrl);
+  const liveBadge = createMode === 'live' ? `<span class="badge badge-live"><span class="live-dot"></span> LIVE</span>` : '';
   $('#preview').innerHTML = `
     <div class="pv-thumb">${thumb ? `<img src="${esc(thumb)}" alt="" onerror="this.remove()">` : `<div class="pv-ph">${icon('film', 44)}</div>`}
       <span class="badge ${n ? 'badge-lock' : 'badge-open'}">${icon(n ? 'lock' : 'unlock', 12)} ${stepsText(n)}</span>
-      <span class="badge badge-cat ${cm.adult ? 'is-adult' : ''}">${icon(cm.icon, 12)} ${esc(cm.name)}</span></div>
-    <div class="pv-body"><h3>${esc(d.title || 'Your video title appears here')}</h3>
+      <span class="badge badge-cat ${cm.adult ? 'is-adult' : ''}">${icon(cm.icon, 12)} ${esc(cm.name)}</span>${liveBadge}</div>
+    <div class="pv-body"><h3>${esc(d.title || (createMode === 'live' ? 'Your live stream title appears here' : 'Your video title appears here'))}</h3>
       ${n ? `<ul class="chk">${d.steps.map(s => `<li>${icon(STEP_TYPES[s.type].icon, 15)}<span>${esc(s.label || STEP_TYPES[s.type].label)}</span></li>`).join('')}</ul>`
-          : `<p class="muted">No steps required — visitors can watch right away.</p>`}
-      <button class="btn ${n ? 'btn-locked' : 'btn-primary'} btn-block" type="button" disabled>${n ? `${icon('lock')} Complete all ${n} step${n > 1 ? 's' : ''} to unlock` : `${icon('play')} Watch Full Video`}</button></div>`;
+          : `<p class="muted">No steps required — visitors can stream right away inside VaultLink.</p>`}
+      <button class="btn ${n ? 'btn-locked' : (createMode === 'live' ? 'btn-live' : 'btn-primary')} btn-block" type="button" disabled>${n ? `${icon('lock')} Complete all ${n} step${n > 1 ? 's' : ''} to unlock` : `${icon('play')} ${createMode === 'live' ? 'Watch Live Stream' : 'Watch Full Video'}`}</button></div>`;
   const hint = $('#f-cat-hint');
   if (hint) {
     hint.textContent = cm.home
@@ -1312,18 +1771,19 @@ function updatePreview() {
       : `${cm.name} videos get their own shareable hashtag link at #${cm.slug} (hidden from the default homepage).`;
   }
   const p = parseVideo(d.videoUrl);
-  $('#f-detect').textContent = !d.videoUrl ? 'Paste a link to auto-detect the video type.' : (!isHttp(d.videoUrl) ? 'Enter a valid video URL (e.g. https://youtu.be/…)' : (p.kind === 'external' ? 'Unknown host — visitors will get a button that opens the link in a new tab.' : `Detected: ${p.label} — will play in an embedded player.`));
+  $('#f-detect').textContent = !d.videoUrl ? 'Paste a link or <iframe> embed code to auto-detect the player.' : (!isMediaUrl(d.videoUrl) ? 'Enter a valid video URL (e.g. https://…/video.mp4 or https://youtu.be/…)' : (p.kind === 'external' ? 'External host — opens in a new tab if embedding is blocked.' : `Detected: ${p.label} — streams directly inside your website player.`));
 }
 function vcardHtml(v) {
-  const n = (v.steps || []).length, th = thumbFor(v), url = linkFor(v.id), ck = catOf(v), cm = catMeta(ck);
+  const n = (v.steps || []).length, th = thumbFor(v), url = linkFor(v.id), ck = catOf(v), cm = catMeta(ck), live = isLiveVideo(v);
   return `<article class="vcard">
     <a class="thumb" href="${esc(url)}" data-vid="${esc(v.id)}">${th ? `<img loading="lazy" src="${esc(th)}" alt="" onerror="this.remove()">` : `<div class="pv-ph">${icon('film', 40)}</div>`}
       <span class="badge ${n ? 'badge-lock' : 'badge-open'}">${icon(n ? 'lock' : 'unlock', 12)} ${stepsText(n)}</span>
-      <span class="badge badge-cat ${cm.adult ? 'is-adult' : ''}">${icon(cm.icon, 12)} ${esc(cm.name)}</span></a>
+      <span class="badge badge-cat ${cm.adult ? 'is-adult' : ''}">${icon(cm.icon, 12)} ${esc(cm.name)}</span>
+      ${live ? `<span class="badge badge-live"><span class="live-dot"></span> LIVE NOW</span>` : ''}</a>
     <h3><a href="${esc(url)}" data-vid="${esc(v.id)}">${esc(v.title)}</a></h3>
-    <div class="meta"><span>${icon(cm.icon, 13)} ${esc(cm.name)}</span><span>${icon('eye', 14)} ${fmt(v.views)}</span><span>${icon('unlock', 14)} ${fmt(v.unlocks)}</span><span>${icon('hourglass', 14)} ${ago(v.createdAt)}</span></div>
+    <div class="meta"><span>${icon(cm.icon, 13)} ${esc(cm.name)}</span><span>${icon('eye', 14)} ${fmt(v.views)}</span><span>${icon('unlock', 14)} ${fmt(v.unlocks)}</span><span>${icon('hourglass', 14)} ${live ? 'Live now' : ago(v.createdAt)}</span></div>
     <div class="vlink" title="${esc(url)}">?v=${esc(v.id)}</div>
-    <div class="vactions"><a class="btn btn-primary btn-sm" href="${esc(url)}" data-vid="${esc(v.id)}">${icon('play', 14)} Watch Full Video</a>
+    <div class="vactions"><a class="btn ${live ? 'btn-live' : 'btn-primary'} btn-sm" href="${esc(url)}" data-vid="${esc(v.id)}">${live ? `<span class="live-dot"></span> Watch Live` : `${icon('play', 14)} Watch Full Video`}</a>
       <button class="icon-btn" type="button" data-copy="${esc(url)}" title="Copy link">${icon('copy', 15)}</button></div></article>`;
 }
 function renderCatControls(visible) {
@@ -1419,14 +1879,290 @@ function showResult(id, title) {
 function saveVideoCache() {
   LS.set('vls_cache_videos', state.videos.slice(0, 150));
 }
+function resetUploadBox() {
+  if (UP.abort) { try { UP.abort(); } catch {} }
+  Object.assign(UP, { busy: false, promise: null, abort: null, url: '', localThumb: '', fileName: '' });
+  if ($('#f-file')) $('#f-file').value = '';
+  if ($('#up-prog')) $('#up-prog').hidden = true;
+  if ($('#up-bar')) $('#up-bar').style.width = '0%';
+  if ($('#up-pct')) $('#up-pct').textContent = '0%';
+  if ($('#up-title')) $('#up-title').textContent = 'Tap or drag & drop a video file to upload';
+}
+
+function startFileUpload(file) {
+  if (!file) return;
+  if (UP.abort) { try { UP.abort(); } catch {} }
+  $('#f-error').textContent = '';
+  if (!$('#f-title').value.trim()) {
+    const cleanName = (file.name || '').replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim().slice(0, 120);
+    if (cleanName) $('#f-title').value = cleanName;
+  }
+  UP.fileName = file.name || 'video.mp4';
+  UP.url = '';
+  $('#f-url').value = '';
+  $('#up-title').textContent = `${UP.fileName} (${fmtBytes(file.size)})`;
+  $('#up-prog').hidden = false;
+  $('#up-status').textContent = `Uploading ${fmtBytes(file.size)}…`;
+  $('#up-pct').textContent = '0%';
+  $('#up-bar').style.width = '0%';
+  UP.busy = true;
+
+  // Auto-generate video poster thumbnail in parallel
+  captureFrameDataAndBlob(file).then(async snap => {
+    if (!snap) return;
+    UP.localThumb = snap.dataUrl;
+    updatePreview();
+    if (snap.blob && !$('#f-thumb').value.trim()) {
+      const cdnThumb = await uploadThumbFree(snap.blob, snap.dataUrl);
+      if (cdnThumb && !$('#f-thumb').value.trim()) {
+        $('#f-thumb').value = cdnThumb;
+        updatePreview();
+      }
+    }
+  });
+
+  const t0 = Date.now();
+  UP.promise = uploadVideoFree(
+    file,
+    (loaded, total) => {
+      const pct = total ? Math.min(99, Math.round((loaded / total) * 100)) : 0;
+      const elapsed = Math.max(0.2, (Date.now() - t0) / 1000);
+      const speed = fmtBytes(loaded / elapsed) + '/s';
+      $('#up-pct').textContent = pct + '%';
+      $('#up-bar').style.width = pct + '%';
+      $('#up-status').textContent = `Uploading ${fmtBytes(loaded)} / ${fmtBytes(total)} (${speed})`;
+    },
+    abortFn => { UP.abort = abortFn; }
+  ).then(streamUrl => {
+    UP.busy = false;
+    UP.url = streamUrl;
+    $('#f-url').value = streamUrl;
+    $('#up-pct').textContent = '100%';
+    $('#up-bar').style.width = '100%';
+    $('#up-status').textContent = '✓ Uploaded! Ready to stream inside your website.';
+    updatePreview();
+    toast('Video uploaded & ready to stream!');
+    return streamUrl;
+  }).catch(err => {
+    UP.busy = false;
+    UP.promise = null;
+    if (/cancelled/i.test(err.message || '')) {
+      $('#up-prog').hidden = true;
+      $('#up-title').textContent = 'Tap or drag & drop a video file to upload';
+    } else {
+      $('#up-status').textContent = '✕ ' + (err.message || 'Upload failed');
+      toast(err.message || 'Upload failed', 'error');
+    }
+    throw err;
+  });
+}
+
+function updateStudioBar() {
+  const bar = $('#studio-bar');
+  if (!bar) return;
+  const show = LIVE.active && state.view === 'watch' && W.id === LIVE.videoId;
+  bar.hidden = !show;
+  if (!show) return;
+  let connected = 0;
+  LIVE.peers.forEach(p => { if (['connected', 'completed', 'connecting'].includes(p.pc.connectionState)) connected++; });
+  $('#studio-info').textContent = `${connected} viewer${connected === 1 ? '' : 's'} watching live • Streaming in real time`;
+  $('#st-mute').textContent = LIVE.muted ? 'Unmute Mic' : 'Mute Mic';
+}
+
+async function replaceBroadcastStream(newStream) {
+  if (!newStream || !LIVE.active) return;
+  const newVid = newStream.getVideoTracks()[0];
+  const newAud = newStream.getAudioTracks()[0];
+  LIVE.peers.forEach(({ pc }) => {
+    pc.getSenders().forEach(sender => {
+      if (sender.track?.kind === 'video' && newVid) sender.replaceTrack(newVid).catch(() => {});
+      if (sender.track?.kind === 'audio' && newAud) sender.replaceTrack(newAud).catch(() => {});
+    });
+  });
+  if (LIVE.stream) LIVE.stream.getTracks().forEach(t => { if (t !== newVid && t !== newAud) try { t.stop(); } catch {} });
+  LIVE.stream = newStream;
+  const stVid = $('#stage-vid');
+  if (stVid) { stVid.srcObject = newStream; stVid.muted = true; stVid.play().catch(() => {}); }
+}
+
+function startBroadcasterStudio(videoId, streamId, stream, saveVod) {
+  LIVE.active = true;
+  LIVE.videoId = videoId;
+  LIVE.streamId = streamId;
+  LIVE.stream = stream;
+  LIVE.pvStream = null;
+  LIVE.saveVod = !!saveVod;
+  LIVE.muted = false;
+  LIVE.chunks = [];
+  LIVE.peers.clear();
+
+  if (LIVE.saveVod && typeof MediaRecorder !== 'undefined') {
+    try {
+      const mime = ['video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'].find(m => MediaRecorder.isTypeSupported?.(m)) || '';
+      const rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+      rec.ondataavailable = ev => { if (ev.data && ev.data.size > 0) LIVE.chunks.push(ev.data); };
+      rec.start(2000);
+      LIVE.recorder = rec;
+    } catch { LIVE.recorder = null; }
+  }
+
+  LIVE.pingTimer = setInterval(() => {
+    if (!LIVE.active) return;
+    db.updateVideo(videoId, { isLive: true, livePing: Date.now(), updatedAt: Date.now() }).catch(() => {});
+  }, 28000);
+
+  LIVE.unsubSig = db.subscribeStreamSignals(streamId, sigs => {
+    if (!LIVE.active) return;
+    sigs.forEach(async sig => {
+      if (!sig || !sig.offer) return;
+      let entry = LIVE.peers.get(sig.id);
+      if (!entry) {
+        const pc = new RTCPeerConnection({ iceServers: ICE_SERVERS });
+        const hostIce = [];
+        let addedCallerCount = 0;
+        let iceFlush = null;
+        entry = { pc, hostIce, getAdded: () => addedCallerCount, setAdded: n => { addedCallerCount = n; } };
+        LIVE.peers.set(sig.id, entry);
+
+        stream.getTracks().forEach(t => pc.addTrack(t, stream));
+        pc.onicecandidate = ev => {
+          if (ev.candidate) {
+            hostIce.push(JSON.stringify(ev.candidate));
+            clearTimeout(iceFlush);
+            iceFlush = setTimeout(() => {
+              db.putSignal(sig.id, { rtcStream: streamId, hostIce: [...hostIce] }).catch(() => {});
+            }, 220);
+          }
+        };
+        pc.onconnectionstatechange = () => {
+          updateStudioBar();
+          if (['failed', 'closed', 'disconnected'].includes(pc.connectionState)) {
+            setTimeout(() => {
+              if (['failed', 'closed'].includes(pc.connectionState)) {
+                try { pc.close(); } catch {}
+                LIVE.peers.delete(sig.id);
+                updateStudioBar();
+              }
+            }, 5000);
+          }
+        };
+        try {
+          await pc.setRemoteDescription(new RTCSessionDescription(JSON.parse(sig.offer)));
+          const cands = Array.isArray(sig.callerIce) ? sig.callerIce : [];
+          for (let i = 0; i < cands.length; i++) {
+            try { await pc.addIceCandidate(new RTCIceCandidate(JSON.parse(cands[i]))); } catch {}
+          }
+          entry.setAdded(cands.length);
+          const ans = await pc.createAnswer();
+          await pc.setLocalDescription(ans);
+          await db.putSignal(sig.id, { rtcStream: streamId, answer: JSON.stringify(pc.localDescription), hostIce: [...hostIce] });
+          updateStudioBar();
+        } catch (err) {
+          console.warn('WebRTC host answer error:', err);
+        }
+      } else {
+        const cands = Array.isArray(sig.callerIce) ? sig.callerIce : [];
+        for (let i = entry.getAdded(); i < cands.length; i++) {
+          try { await entry.pc.addIceCandidate(new RTCIceCandidate(JSON.parse(cands[i]))); } catch {}
+        }
+        entry.setAdded(cands.length);
+      }
+    });
+  });
+  updateStudioBar();
+}
+
+async function endBroadcasterStudio() {
+  if (!LIVE.active) return;
+  const videoId = LIVE.videoId;
+  LIVE.active = false;
+  clearInterval(LIVE.pingTimer); LIVE.pingTimer = null;
+  if (LIVE.unsubSig) { try { LIVE.unsubSig(); } catch {} LIVE.unsubSig = null; }
+  for (const [sigId, { pc }] of LIVE.peers.entries()) {
+    try { pc.close(); } catch {}
+    db.deleteUser(sigId).catch(() => {});
+  }
+  LIVE.peers.clear();
+
+  let recBlob = null;
+  if (LIVE.recorder && LIVE.recorder.state !== 'inactive') {
+    await new Promise(res => {
+      LIVE.recorder.onstop = () => res();
+      try { LIVE.recorder.stop(); } catch { res(); }
+    });
+    if (LIVE.chunks.length) {
+      recBlob = new Blob(LIVE.chunks, { type: LIVE.recorder.mimeType || 'video/webm' });
+    }
+  }
+  LIVE.recorder = null; LIVE.chunks = [];
+  if (LIVE.stream) { LIVE.stream.getTracks().forEach(t => { try { t.stop(); } catch {} }); LIVE.stream = null; }
+  updateStudioBar();
+
+  try {
+    await db.updateVideo(videoId, { isLive: false, livePing: 0, updatedAt: Date.now() });
+    state.videos = state.videos.map(x => x.id === videoId ? { ...x, isLive: false, livePing: 0 } : x);
+    saveVideoCache();
+  } catch {}
+
+  if (LIVE.saveVod && recBlob && recBlob.size > 2048) {
+    toast('Uploading live stream replay so viewers can keep watching…');
+    try {
+      const ext = (recBlob.type || '').includes('mp4') ? 'mp4' : 'webm';
+      const file = new File([recBlob], `live_replay_${videoId}.${ext}`, { type: recBlob.type || 'video/webm' });
+      const vodUrl = await uploadVideoFree(file);
+      await db.updateVideo(videoId, { videoUrl: vodUrl, isLive: false, updatedAt: Date.now() });
+      state.videos = state.videos.map(x => x.id === videoId ? { ...x, videoUrl: vodUrl, isLive: false } : x);
+      if (W.video && W.video.id === videoId) { W.video.videoUrl = vodUrl; W.video.isLive = false; W.sig = ''; renderWatch(); }
+      saveVideoCache();
+      toast('Live stream ended — full HD replay is now live on your site!');
+    } catch (e) {
+      toast('Live stream ended.', 'ok');
+    }
+  } else {
+    if (W.video && W.video.id === videoId) { W.video.isLive = false; W.sig = ''; renderWatch(); }
+    toast('Live stream ended.');
+  }
+  renderFeed(); renderMine(); renderAdmin();
+}
+
 async function createLink(e) {
   if (e) e.preventDefault();
   const err = $('#f-error'); err.textContent = '';
-  const d = readCreate(); const msg = validateVideo(d);
-  if (msg) { err.textContent = msg; focusInvalidField(d, '#create-form', 'f'); toast(msg, 'error'); return; }
   const btn = $('#f-submit'); if (btn.disabled) return;
-  btn.disabled = true; const old = btn.innerHTML; btn.innerHTML = '<span class="spin"></span> Publishing…';
+  const old = btn.innerHTML;
+
   try {
+    if (createMode === 'upload' && UP.busy && UP.promise) {
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spin"></span> Finishing video upload…';
+      await UP.promise;
+    }
+
+    let liveStream = null, streamId = null;
+    if (createMode === 'live') {
+      if (LIVE.active) throw new Error('You already have an active live stream running — end it first before starting another.');
+      liveStream = LIVE.pvStream || await startLivePreview('camera');
+      if (!liveStream) throw new Error('Allow camera or screen access to start live streaming.');
+      streamId = rid(10);
+      $('#f-url').value = 'webrtc://live_' + streamId;
+      if (!$('#f-thumb').value.trim() && $('#live-pv-vid')?.readyState >= 2) {
+        const snap = await captureFrameDataAndBlob($('#live-pv-vid'));
+        if (snap) {
+          UP.localThumb = snap.dataUrl;
+          if (snap.blob) {
+            const u = await uploadThumbFree(snap.blob, snap.dataUrl);
+            if (u) $('#f-thumb').value = u;
+          }
+        }
+      }
+    }
+
+    const d = readCreate();
+    const msg = validateVideo(d);
+    if (msg) { err.textContent = msg; focusInvalidField(d, '#create-form', 'f'); toast(msg, 'error'); return; }
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spin"></span> Publishing…';
     if (!db && bootReady) await bootReady;
     if (!db) db = localBackend();
     const candidate = 'vid_' + rid(8);
@@ -1439,25 +2175,42 @@ async function createLink(e) {
     for (let i = 0; i < 6 && !id; i++) { const c = 'vid_' + rid(8); if (!(await db.videoExists(c))) id = c; }
     if (!id) throw new Error('Could not allocate a unique ID. Please try again.');
     const token = rid(24), now = Date.now();
-    const docData = { id, title: d.title, category: d.category, videoUrl: d.videoUrl, thumbUrl: d.thumbUrl, steps: d.steps, views: 0, unlocks: 0, disabled: false, ownerBlocked: false, ownerId: deviceId, creatorToken: token, createdAt: now, updatedAt: now };
+    const isGoingLive = createMode === 'live' && !!liveStream;
+    const docData = {
+      id, title: d.title, category: d.category, videoUrl: d.videoUrl, thumbUrl: d.thumbUrl,
+      steps: d.steps, views: 0, unlocks: 0, disabled: false, ownerBlocked: false,
+      isLive: isGoingLive, livePing: isGoingLive ? now : 0,
+      ownerId: deviceId, creatorToken: token, createdAt: now, updatedAt: now
+    };
     await db.createVideo(id, docData);
     state.videos = [docData, ...state.videos.filter(x => x.id !== id)];
     state.loaded = true;
     saveVideoCache();
-    db.track('link_created', { video_id: id, category: d.category, step_count: d.steps.length });
+    db.track('link_created', { video_id: id, category: d.category, step_count: d.steps.length, mode: createMode });
     db.mergeUser(deviceId, { deviceId, lastActive: now, status: u?.status || 'active', createdAt: u?.createdAt || now }, { linkCount: 1 }).catch(() => {});
     const ml = myLinks(); ml.unshift({ id, token, createdAt: now }); LS.set('vls_mylinks', ml.slice(0, 200));
-    $('#f-title').value = $('#f-url').value = $('#f-thumb').value = ''; sbCreate.set([]); updatePreview();
+    $('#f-title').value = $('#f-url').value = $('#f-thumb').value = '';
+    resetUploadBox();
+    sbCreate.set([]); updatePreview();
     closeModal('m-create');
-    if (state.view !== 'home') {
-      try { history.pushState(null, '', baseUrl()); } catch {}
-      showHome();
+
+    if (isGoingLive) {
+      startBroadcasterStudio(id, streamId, liveStream, $('#live-save-vod')?.checked !== false);
+      try { history.pushState(null, '', `${rootPath()}?v=${encodeURIComponent(id)}`); } catch {}
+      await openWatch(id);
+      W.open = true; W.sig = ''; renderWatch();
+      toast(`🔴 You are LIVE in ${catMeta(d.category).name}! Share your link so viewers can watch.`);
+    } else {
+      if (state.view !== 'home') {
+        try { history.pushState(null, '', baseUrl()); } catch {}
+        showHome();
+      }
+      showResult(id, d.title); toast(`Video published & streaming in ${catMeta(d.category).name}!`);
     }
-    showResult(id, d.title); toast(`Unique video link created in ${catMeta(d.category).name}!`);
     renderFeed(); renderMine(); renderAdmin();
   } catch (ex) {
     console.error(ex);
-    const emsg = ex.message || 'Something went wrong while creating the link.';
+    const emsg = ex.message || 'Something went wrong while publishing the video.';
     err.textContent = emsg;
     toast(emsg, 'error');
   } finally { btn.disabled = false; btn.innerHTML = old; }
@@ -1492,13 +2245,21 @@ async function saveEdit(e) {
 }
 
 /* ============================== WATCH VIEW ========================== */
-const W = { id: null, unsub: null, video: null, done: new Set(), verifying: {}, timer: null, viewed: false, counted: false, open: false, sig: '', asking18: false };
+const W = { id: null, unsub: null, video: null, done: new Set(), verifying: {}, timer: null, viewed: false, counted: false, open: false, autoOpened: false, sig: '', asking18: false, rtcCleanup: null };
 const skey = (s, i) => `${i}|${s.url}`;
 function persistProg() { LS.set('vls_prog_' + W.id, { done: [...W.done], counted: W.counted }); }
-function teardownWatch() { if (W.unsub) { W.unsub(); W.unsub = null; } clearInterval(W.timer); W.timer = null; W.id = null; W.asking18 = false; $('#w-stage').innerHTML = ''; }
+function stopViewerRtc() { if (W.rtcCleanup) { try { W.rtcCleanup(); } catch {} W.rtcCleanup = null; } }
+function teardownWatch() {
+  stopViewerRtc();
+  if (W.unsub) { W.unsub(); W.unsub = null; }
+  clearInterval(W.timer); W.timer = null; W.id = null; W.asking18 = false;
+  $('#w-stage').innerHTML = '';
+  if ($('#player-bar')) $('#player-bar').hidden = true;
+  updateStudioBar();
+}
 async function openWatch(id) {
   teardownWatch(); setView('watch');
-  Object.assign(W, { id, video: null, verifying: {}, viewed: false, open: false, sig: '', asking18: false });
+  Object.assign(W, { id, video: null, verifying: {}, viewed: false, open: false, autoOpened: false, sig: '', asking18: false });
   const p = LS.get('vls_prog_' + id, { done: [], counted: false }); W.done = new Set(p.done || []); W.counted = !!p.counted;
   $('#watch-loading').hidden = false; $('#watch-main').hidden = true; $('#watch-gone').hidden = true;
   const cached = state.videos.find(x => x.id === id);
@@ -1508,8 +2269,10 @@ async function openWatch(id) {
   if (W.id === id && db) W.unsub = db.subscribeVideo(id, onWatchData);
 }
 function showGone(t, p) {
+  stopViewerRtc();
   $('#watch-loading').hidden = true; $('#watch-main').hidden = true; $('#watch-gone').hidden = false;
   $('#gone-t').textContent = t; $('#gone-p').textContent = p; W.sig = ''; W.open = false; $('#w-stage').innerHTML = '';
+  if ($('#player-bar')) $('#player-bar').hidden = true;
   document.title = 'Link unavailable — VaultLink';
 }
 async function onWatchData(v) {
@@ -1545,17 +2308,20 @@ function renderWatchMore() {
 }
 function renderWatch() {
   const v = W.video; if (!v) return;
+  updateStudioBar();
   const steps = (v.steps || []).slice(0, MAX_STEPS), n = steps.length, ck = catOf(v), cm = catMeta(ck);
   const doneN = steps.filter((s, i) => W.done.has(skey(s, i))).length;
   const all = doneN === n;
   if (!all) W.open = false;
+  else if (n === 0 && !W.autoOpened) { W.autoOpened = true; W.open = true; if (!W.counted) markCounted(false); }
   $('#w-title').textContent = v.title;
+  const pvInfo = parseVideo(v.videoUrl);
   $('#w-stats').innerHTML = `<button type="button" class="pill pill-cat ${cm.adult ? 'pill-adult' : ''}" data-cat-go="${esc(ck)}" title="Browse ${esc(cm.name)} videos">${icon(cm.icon, 13)} ${esc(cm.name)}</button>
     <span class="pill">${icon('eye', 13)} ${fmt(v.views)} views</span><span class="pill">${icon('unlock', 13)} ${fmt(v.unlocks)} unlocks</span>
-    <span class="pill ${n ? 'pill-warn' : 'pill-ok'}">${icon(n ? 'lock' : 'unlock', 13)} ${stepsText(n)}</span><span class="pill">${esc(parseVideo(v.videoUrl).label)}</span>`;
+    <span class="pill ${n ? 'pill-warn' : 'pill-ok'}">${icon(n ? 'lock' : 'unlock', 13)} ${stepsText(n)}</span><span class="pill">${esc(pvInfo.label)}</span>`;
   renderWatchMore();
-  $('#w-steps-h').textContent = n ? 'Unlock steps' : 'No steps required';
-  $('#w-prog-pill').textContent = n ? `${doneN} / ${n} completed` : 'Ready';
+  $('#w-steps-h').textContent = n ? 'Unlock steps' : 'Instant Stream';
+  $('#w-prog-pill').textContent = n ? `${doneN} / ${n} completed` : 'Streaming';
   $('#w-bar').style.width = (n ? doneN / n * 100 : 100) + '%';
   const now = Date.now();
   $('#w-steps').innerHTML = n ? steps.map((s, i) => {
@@ -1564,42 +2330,156 @@ function renderWatch() {
     const sub = done ? '✓ Completed' : ver ? `Verifying… ${Math.max(1, Math.ceil((ver - now) / 1000))}s` : `${t.name} • tap to open`;
     return `<button type="button" class="step ${cls}" data-i="${i}" ${done ? 'aria-disabled="true"' : ''}><span class="si">${icon(done ? 'check' : ver ? 'hourglass' : t.icon, 18)}</span>
       <span class="st"><b>${i + 1}. ${esc(s.label)}</b><small>${esc(sub)}</small></span>${done ? '' : icon('external', 15)}</button>`;
-  }).join('') : `<div class="sb-empty" style="margin:0">${icon('unlock')} This video has no unlock steps. Press “Watch Full Video”.</div>`;
+  }).join('') : `<div class="sb-empty" style="margin:0">${icon('unlock')} Direct in-site streaming enabled — playing right in your browser.</div>`;
   const wb = $('#w-watch');
-  if (all) { wb.className = 'btn btn-primary btn-block btn-lg'; wb.innerHTML = `${icon('play')} ${W.open ? 'Now Playing' : 'Watch Full Video'}`; }
+  if (all) { wb.className = 'btn btn-primary btn-block btn-lg'; wb.innerHTML = `${icon('play')} ${W.open ? 'Now Streaming in Player' : 'Watch Full Video'}`; }
   else { wb.className = 'btn btn-locked btn-block btn-lg'; const left = n - doneN; wb.innerHTML = `${icon('lock')} Complete all ${n} step${n > 1 ? 's' : ''} to unlock${left < n ? ` (${left} left)` : ''}`; }
   if (all && n > 0 && !W.counted) markCounted(true);
-  const ob = $('#w-open'); ob.hidden = !W.open; if (W.open) ob.href = isHttp(v.videoUrl) ? v.videoUrl : '#';
+  const ob = $('#w-open'); ob.hidden = !(W.open && isHttp(v.videoUrl)); if (W.open && isHttp(v.videoUrl)) ob.href = v.videoUrl;
   $('#w-shares').innerHTML = shareHtml(linkFor(v.id), v.title);
-  const sig = W.open ? 'open|' + v.videoUrl : `closed|${all}|${thumbFor(v)}|${n}`;
+  const sig = W.open ? `open|${v.videoUrl}|${!!v.isLive}` : `closed|${all}|${thumbFor(v)}|${n}`;
   if (sig !== W.sig) { W.sig = sig; renderStage(all); }
 }
+
+async function connectLiveViewer(streamId, vidEl, statusOverlay) {
+  stopViewerRtc();
+  const viewerId = rid(8);
+  const sigId = `rtc_${streamId}_${viewerId}`;
+  const pc = new RTCPeerConnection({ iceServers: ICE_SERVERS });
+  const callerIce = [];
+  let addedHostCount = 0, answered = false, closed = false, iceFlush = null;
+
+  pc.addTransceiver('video', { direction: 'recvonly' });
+  pc.addTransceiver('audio', { direction: 'recvonly' });
+
+  pc.ontrack = ev => {
+    const stream = ev.streams?.[0] || new MediaStream([ev.track]);
+    if (vidEl.srcObject !== stream) {
+      vidEl.srcObject = stream;
+      vidEl.play().catch(() => {});
+    }
+    if (statusOverlay) statusOverlay.remove();
+  };
+
+  pc.onicecandidate = ev => {
+    if (ev.candidate && !closed) {
+      callerIce.push(JSON.stringify(ev.candidate));
+      clearTimeout(iceFlush);
+      iceFlush = setTimeout(() => {
+        if (!closed) db.putSignal(sigId, { rtcStream: streamId, callerIce: [...callerIce] }).catch(() => {});
+      }, 220);
+    }
+  };
+
+  pc.onconnectionstatechange = () => {
+    if (statusOverlay && pc.connectionState === 'connected') statusOverlay.remove();
+    if (statusOverlay && pc.connectionState === 'failed') {
+      statusOverlay.innerHTML = `<div class="big">${icon('alert', 28)}</div><b>Stream disconnected</b><span class="muted" style="font-size:13px">The broadcaster may have ended the stream or switched networks.</span>`;
+    }
+  };
+
+  const offer = await pc.createOffer();
+  await pc.setLocalDescription(offer);
+  await db.putSignal(sigId, { rtcStream: streamId, viewerId, offer: JSON.stringify(pc.localDescription), callerIce: [] });
+
+  const unsub = db.subscribeSignal(sigId, async doc => {
+    if (closed || !doc) return;
+    if (doc.answer && !answered) {
+      answered = true;
+      try { await pc.setRemoteDescription(new RTCSessionDescription(JSON.parse(doc.answer))); } catch {}
+    }
+    const hc = Array.isArray(doc.hostIce) ? doc.hostIce : [];
+    if (answered) {
+      for (let i = addedHostCount; i < hc.length; i++) {
+        try { await pc.addIceCandidate(new RTCIceCandidate(JSON.parse(hc[i]))); } catch {}
+      }
+      addedHostCount = hc.length;
+    }
+  });
+
+  W.rtcCleanup = () => {
+    closed = true;
+    clearTimeout(iceFlush);
+    try { unsub(); } catch {}
+    try { pc.close(); } catch {}
+    db.deleteUser(sigId).catch(() => {});
+  };
+}
+
 function renderStage(all) {
-  const v = W.video, st = $('#w-stage'), n = (v.steps || []).length;
+  stopViewerRtc();
+  const v = W.video, st = $('#w-stage'), n = (v.steps || []).length, pbar = $('#player-bar');
+  const th = thumbFor(v);
   if (!W.open) {
-    const th = thumbFor(v);
+    if (pbar) pbar.hidden = true;
     st.innerHTML = `<div class="poster">${th ? `<img src="${esc(th)}" alt="" onerror="this.remove()">` : ''}</div><div class="ov">
       ${all ? `<button type="button" class="big play" id="stage-play" aria-label="Watch Full Video">${icon('play', 30)}</button><b style="font-size:17px">${n ? 'Unlocked! Press play to watch' : 'Ready to watch'}</b>`
             : `<div class="big lock">${icon('lock', 30)}</div><b style="font-size:17px">Locked</b><span class="muted" style="font-size:13.5px">Complete ${n} step${n > 1 ? 's' : ''} on the right to unlock</span>`}</div>`;
     return;
   }
   const p = parseVideo(v.videoUrl);
+  const spSel = $('#p-speed'), pipBtn = $('#p-pip'), modeBadge = $('#p-mode-badge');
+
+  if (p.kind === 'webrtc') {
+    if (LIVE.active && LIVE.videoId === v.id && LIVE.stream) {
+      st.innerHTML = `<video id="stage-vid" controls autoplay muted playsinline></video>`;
+      const vid = $('#stage-vid', st);
+      vid.srcObject = LIVE.stream;
+      vid.play().catch(() => {});
+      if (pbar) { pbar.hidden = false; if (spSel) spSel.hidden = true; if (pipBtn) pipBtn.hidden = false; if (modeBadge) modeBadge.textContent = '🔴 LIVE STUDIO (Muted Preview)'; }
+      return;
+    }
+    if (!isLiveVideo(v)) {
+      if (pbar) pbar.hidden = true;
+      st.innerHTML = `<div class="ext-box"><div class="big" style="width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:rgba(244,63,94,.16);color:var(--red)">${icon('tv', 28)}</div>
+        <b style="font-size:17px">This Live Stream Has Ended</b><span class="muted" style="font-size:13.5px">The broadcaster is currently offline. Check out more videos below!</span></div>`;
+      return;
+    }
+    st.innerHTML = `<video id="stage-vid" controls autoplay playsinline ${th ? `poster="${esc(th)}"` : ''}></video>
+      <div class="ov" id="rtc-ov" style="pointer-events:none;background:rgba(0,0,0,.55)"><span class="spin" style="width:28px;height:28px;border-width:3px"></span><b>Connecting to real-time live stream…</b></div>`;
+    const vid = $('#stage-vid', st), ov = $('#rtc-ov', st);
+    if (pbar) { pbar.hidden = false; if (spSel) spSel.hidden = true; if (pipBtn) pipBtn.hidden = false; if (modeBadge) modeBadge.textContent = '🔴 LIVE REALTIME'; }
+    connectLiveViewer(p.streamId, vid, ov).catch(err => {
+      if (ov) ov.innerHTML = `<b>Could not connect to live stream</b><span class="muted">${esc(err.message || '')}</span>`;
+    });
+    return;
+  }
+
   if (p.kind === 'iframe') {
-    st.innerHTML = `<iframe src="${esc(p.src)}" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    st.innerHTML = `<iframe id="stage-if" src="${esc(p.src)}" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    if (pbar) { pbar.hidden = false; if (spSel) spSel.hidden = true; if (pipBtn) pipBtn.hidden = true; if (modeBadge) modeBadge.textContent = p.label; }
   } else if (p.kind === 'file') {
-    st.innerHTML = `<video controls autoplay playsinline ${p.hls ? '' : `src="${esc(p.src)}"`}></video>`;
+    st.innerHTML = `<video id="stage-vid" controls autoplay playsinline preload="auto" ${th ? `poster="${esc(th)}"` : ''} ${p.hls ? '' : `src="${esc(p.src)}"`}></video>`;
+    const vid = $('#stage-vid', st);
+    if (pbar) {
+      pbar.hidden = false;
+      if (spSel) { spSel.hidden = false; spSel.value = '1'; }
+      if (pipBtn) pipBtn.hidden = !document.pictureInPictureEnabled;
+      if (modeBadge) modeBadge.textContent = p.hls ? 'Live / HLS Stream' : 'Built-In HD Stream';
+    }
     if (p.hls) {
-      const vid = $('video', st);
-      if (vid.canPlayType('application/vnd.apple.mpegurl')) { vid.src = p.src; }
+      if (vid.canPlayType('application/vnd.apple.mpegurl')) { vid.src = p.src; vid.play().catch(() => {}); }
       else {
-        const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/hls.js@1';
-        s.onload = () => { if (window.Hls && Hls.isSupported()) { const h = new Hls(); h.loadSource(p.src); h.attachMedia(vid); h.on(Hls.Events.MANIFEST_PARSED, () => vid.play().catch(() => {})); } };
-        document.head.appendChild(s);
+        const mountHls = () => {
+          if (window.Hls && Hls.isSupported()) {
+            const h = new Hls(); h.loadSource(p.src); h.attachMedia(vid);
+            h.on(Hls.Events.MANIFEST_PARSED, () => vid.play().catch(() => {}));
+          }
+        };
+        if (window.Hls) mountHls();
+        else {
+          const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/hls.js@1';
+          s.onload = mountHls;
+          document.head.appendChild(s);
+        }
       }
+    } else {
+      vid.play().catch(() => {});
     }
   } else {
+    if (pbar) pbar.hidden = true;
     st.innerHTML = `<div class="ext-box"><div class="big" style="width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:rgba(16,185,129,.15);color:var(--acc)">${icon('external', 28)}</div>
-      <b style="font-size:17px">This video opens on its original site</b><span class="muted" style="font-size:13.5px">Embedding isn’t available for this host.</span>
+      <b style="font-size:17px">This video opens on its original site</b><span class="muted" style="font-size:13.5px">Direct embedding isn’t supported by this external link — upload the video file directly to play it inside VaultLink!</span>
       <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="${esc(v.videoUrl)}">${icon('play', 16)} Launch Full Video</a></div>`;
   }
 }
@@ -1758,7 +2638,7 @@ function route() {
 const isTopWeb = () => { try { return isWebProto() && window.top === window.self; } catch { return false; } };
 function goHome(e) {
   if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (typeof e.button === 'number' && e.button !== 0))) return;
-  if (e && state.view === 'watch' && isTopWeb()) return;
+  if (e && state.view === 'watch' && isTopWeb() && !LIVE.active) return;
   e && e.preventDefault();
   state.cat = 'home';
   if (state.query) { state.query = ''; syncSearchInputs(''); }
@@ -1774,7 +2654,7 @@ function updateNav() {
 function adminEntry() { if (state.admin) showAdmin(); else { $('#l-err').textContent = ''; $('#l-pass').value = ''; openModal('m-login'); setTimeout(() => $('#l-email').focus(), 50); } }
 function openVideoLink(id, e) {
   if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (typeof e.button === 'number' && e.button !== 0))) return;
-  if (e && isTopWeb()) return;
+  if (e && isTopWeb() && !LIVE.active) return;
   if (e) e.preventDefault();
   try { history.pushState(null, '', `${rootPath()}?v=${encodeURIComponent(id)}`); } catch {}
   openWatch(id);
@@ -1844,10 +2724,124 @@ $('#f-submit').addEventListener('click', createLink);
 $('#create-form').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); createLink(); } });
 ['#f-title', '#f-url', '#f-thumb'].forEach(s => $(s).addEventListener('input', updatePreview));
 $('#f-cat').addEventListener('change', updatePreview);
-$('#hero-create').addEventListener('click', openCreate);
-$('#nav-create').addEventListener('click', openCreate);
-$('#r-another').addEventListener('click', openCreate);
+$('#hero-create').addEventListener('click', () => openCreate('upload'));
+$('#nav-create').addEventListener('click', () => openCreate('upload'));
+$('#hero-golive').addEventListener('click', () => openCreate('live'));
+$('#nav-golive').addEventListener('click', () => openCreate('live'));
+$('#r-another').addEventListener('click', () => openCreate('upload'));
 $('#r-close').addEventListener('click', () => { $('#result').hidden = true; });
+$('#src-tabs').addEventListener('click', e => {
+  const t = e.target.closest('[data-mode]');
+  if (t) setCreateMode(t.dataset.mode);
+});
+$('#f-file').addEventListener('change', e => {
+  const f = e.target.files?.[0];
+  if (f) startFileUpload(f);
+});
+['dragenter', 'dragover'].forEach(ev => $('#up-zone').addEventListener(ev, e => { e.preventDefault(); $('#up-zone').classList.add('drag'); }));
+['dragleave', 'drop'].forEach(ev => $('#up-zone').addEventListener(ev, e => { e.preventDefault(); $('#up-zone').classList.remove('drag'); }));
+$('#up-zone').addEventListener('drop', e => {
+  const f = e.dataTransfer?.files?.[0];
+  if (f) startFileUpload(f);
+});
+$('#up-cancel').addEventListener('click', resetUploadBox);
+$('#f-thumb-file').addEventListener('change', async e => {
+  const f = e.target.files?.[0];
+  if (!f) return;
+  toast('Uploading thumbnail image…');
+  const url = await uploadThumbFree(f, '');
+  if (url) { $('#f-thumb').value = url; updatePreview(); toast('Thumbnail uploaded!'); }
+  else {
+    const r = new FileReader();
+    r.onload = () => { if (typeof r.result === 'string' && r.result.length < 170000) { $('#f-thumb').value = r.result; updatePreview(); toast('Thumbnail attached!'); } else toast('Thumbnail upload failed — try a smaller image.', 'error'); };
+    r.readAsDataURL(f);
+  }
+  e.target.value = '';
+});
+$('#e-file').addEventListener('change', async e => {
+  const f = e.target.files?.[0];
+  if (!f) return;
+  const lbl = $('#e-up-lbl');
+  const oldTxt = lbl.textContent;
+  try {
+    lbl.textContent = 'Uploading 0%…';
+    const url = await uploadVideoFree(f, (ld, tot) => { lbl.textContent = `Uploading ${tot ? Math.round(ld / tot * 100) : 0}%…`; });
+    $('#e-url').value = url;
+    const snap = await captureFrameDataAndBlob(f);
+    if (snap?.blob && !$('#e-thumb').value.trim()) {
+      const tu = await uploadThumbFree(snap.blob, snap.dataUrl);
+      if (tu) $('#e-thumb').value = tu;
+    }
+    toast('New video uploaded — click Save changes!');
+  } catch (ex) {
+    toast(ex.message || 'Upload failed', 'error');
+  } finally {
+    lbl.textContent = oldTxt;
+    e.target.value = '';
+  }
+});
+$('#live-cam-btn').addEventListener('click', () => startLivePreview('camera'));
+$('#live-scr-btn').addEventListener('click', () => startLivePreview('screen'));
+$('#live-flip-btn').addEventListener('click', () => {
+  LIVE.facing = LIVE.facing === 'user' ? 'environment' : 'user';
+  startLivePreview('camera');
+});
+$('#st-flip').addEventListener('click', async () => {
+  if (!LIVE.active || !navigator.mediaDevices?.getUserMedia) return;
+  try {
+    LIVE.facing = LIVE.facing === 'user' ? 'environment' : 'user';
+    const ns = await navigator.mediaDevices.getUserMedia({ video: { facingMode: LIVE.facing, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: true });
+    ns.getAudioTracks().forEach(t => { t.enabled = !LIVE.muted; });
+    await replaceBroadcastStream(ns);
+    toast('Switched camera');
+  } catch (ex) { toast(ex.message || 'Could not switch camera', 'error'); }
+});
+$('#st-screen').addEventListener('click', async () => {
+  if (!LIVE.active || !navigator.mediaDevices?.getDisplayMedia) return toast('Screen share not supported on this device.', 'error');
+  try {
+    const ns = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: { ideal: 30 } }, audio: true });
+    const oldAud = LIVE.stream?.getAudioTracks()?.[0];
+    if (!ns.getAudioTracks().length && oldAud) ns.addTrack(oldAud);
+    await replaceBroadcastStream(ns);
+    toast('Now streaming your screen live!');
+  } catch (ex) { toast(ex.message || 'Screen share cancelled', 'error'); }
+});
+$('#st-mute').addEventListener('click', () => {
+  if (!LIVE.stream) return;
+  LIVE.muted = !LIVE.muted;
+  LIVE.stream.getAudioTracks().forEach(t => { t.enabled = !LIVE.muted; });
+  updateStudioBar();
+  toast(LIVE.muted ? 'Microphone muted' : 'Microphone unmuted');
+});
+$('#st-stop').addEventListener('click', async () => {
+  if (await confirmBox('End Live Stream?', 'This stops your live broadcast immediately (and uploads your VOD replay if enabled).', 'End Stream')) {
+    await endBroadcasterStudio();
+  }
+});
+$('#p-speed').addEventListener('change', e => {
+  const vid = $('#stage-vid');
+  if (vid) vid.playbackRate = parseFloat(e.target.value) || 1;
+});
+$('#p-pip').addEventListener('click', async () => {
+  const vid = $('#stage-vid');
+  if (!vid) return;
+  try {
+    if (document.pictureInPictureElement) await document.exitPictureInPicture();
+    else if (vid.requestPictureInPicture) await vid.requestPictureInPicture();
+  } catch (ex) { toast(ex.message || 'PiP unavailable', 'error'); }
+});
+$('#p-theater').addEventListener('click', () => {
+  const g = $('#watch-grid');
+  if (!g) return;
+  const on = g.classList.toggle('theater');
+  $('#p-theater').textContent = on ? 'Normal View' : 'Wide';
+});
+$('#p-full').addEventListener('click', () => {
+  const el = $('#stage-vid') || $('#stage-if') || $('#w-stage');
+  if (!el) return;
+  if (document.fullscreenElement) document.exitFullscreen?.();
+  else (el.requestFullscreen || el.webkitRequestFullscreen || el.webkitEnterFullscreen)?.call(el);
+});
 $('#feed-search').addEventListener('input', e => setQuery(e.target.value, e.target));
 $('#nav-search').addEventListener('input', e => setQuery(e.target.value, e.target));
 $('#feed-search-clear').addEventListener('click', () => { setQuery(''); $('#feed-search').focus(); });
@@ -1913,20 +2907,26 @@ $$('.tab').forEach(t => t.addEventListener('click', () => {
 
 document.addEventListener('click', e => {
   if (e.target.closest('[data-clear-q]')) { setQuery(''); return; }
-  if (e.target.closest('[data-open-create]')) { openCreate(); return; }
+  if (e.target.closest('[data-open-live]')) { openCreate('live'); return; }
+  if (e.target.closest('[data-open-create]')) { openCreate('upload'); return; }
   const cg = e.target.closest('[data-cat-go]'); if (cg && cg.dataset.catGo) { selectCategory(cg.dataset.catGo, true); return; }
   const vLink = e.target.closest('[data-vid]'); if (vLink && vLink.dataset.vid) { openVideoLink(vLink.dataset.vid, e); return; }
   const c = e.target.closest('[data-copy]'); if (c) { copyText(c.dataset.copy); return; }
   const s = e.target.closest('[data-share]'); if (s) { navigator.share({ title: s.dataset.title, url: s.dataset.share }).catch(() => {}); return; }
-  const x = e.target.closest('[data-close]'); if (x) closeModal(x.dataset.close);
+  const x = e.target.closest('[data-close]'); if (x) { if (x.dataset.close === 'm-create') stopPreviewStream(); closeModal(x.dataset.close); }
 });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if ($('#m-confirm').classList.contains('open')) { $('#c-cancel').click(); return; }
+  if ($('#m-create').classList.contains('open')) stopPreviewStream();
   $$('.modal.open').forEach(m => m.classList.remove('open'));
+});
+window.addEventListener('pagehide', () => {
+  stopViewerRtc();
+  stopPreviewStream();
 });
 
 bootReady = boot();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a627ef1c7c67002c',t:'MTc5NjAyMTU5NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a627ef1c7c67002c',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6284d1eeb5ddc57',t:'MTc5NjAyNTQ0Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6284d1eeb5ddc57',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
