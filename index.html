@@ -279,7 +279,7 @@ footer button:hover{color:var(--tx)}
 
 <header class="nav">
   <div class="wrap">
-    <a class="logo" id="nav-logo" href="/"><i data-icon="play"></i><span>VaultLink</span></a>
+    <a class="logo" id="nav-logo" href="./"><i data-icon="play"></i><span>VaultLink</span></a>
     <div class="nav-search">
       <div class="sbox">
         <span class="s-ic" data-icon="search"></span>
@@ -360,7 +360,7 @@ footer button:hover{color:var(--tx)}
     <h2 id="gone-t">Link unavailable</h2>
     <p class="muted" id="gone-p"></p>
     <div style="margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-      <a class="btn btn-primary" href="/" id="gone-home">Browse Videos</a>
+      <a class="btn btn-primary" href="./" id="gone-home">Browse Videos</a>
       <button class="btn" type="button" data-open-create="1" data-icon="plus">Create a Video Link</button>
     </div>
   </div>
@@ -398,7 +398,7 @@ footer button:hover{color:var(--tx)}
 <!-- ============ ADMIN ============ -->
 <section id="view-admin" hidden>
   <div class="a-head">
-    <div><h1><span data-icon="shield" style="color:var(--acc)"></span> Admin Control Panel</h1><p class="muted" style="font-size:13.5px;margin-top:4px">Signed in as <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d1a2b0b5b8a5b9b0a2e4e891b6bcb0b8bdffb2bebc">[email&#160;protected]</a> • live data from <span id="a-mode"></span></p></div>
+    <div><h1><span data-icon="shield" style="color:var(--acc)"></span> Admin Control Panel</h1><p class="muted" style="font-size:13.5px;margin-top:4px">Signed in as <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="265547424f524e4755131f66414b474f4a0845494b">[email&#160;protected]</a> • live data from <span id="a-mode"></span></p></div>
     <button class="btn btn-danger" id="a-logout" data-icon="logout"> Logout</button>
   </div>
   <div class="sgrid" id="a-stats"></div>
@@ -1323,7 +1323,7 @@ function renderFeed() {
   $('#feed-title').textContent = isHome ? 'Featured: Funny & Movies' : `${cm.name} Videos`;
   $('#feed-sub').textContent = isHome
     ? 'Showing Funny & Movies on homepage — select any category below or use Search to find any video.'
-    : `Category URL: /${cm.slug} — choose “Homepage (Movies & Funny)” or search above anytime.`;
+    : `Category link: #/${cm.slug} — choose “Homepage (Movies & Funny)” or search above anytime.`;
   $('#feed-count').textContent = `${list.length} video${list.length === 1 ? '' : 's'}`;
   if (!state.loaded) return;
   const emptyMsg = isHome
@@ -1835,5 +1835,5 @@ document.addEventListener('keydown', e => {
 
 bootReady = boot();
 </script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6279217c9dc46f0',t:'MTc5NjAxNzc4NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6279217c9dc46f0',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
