@@ -4,9 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer-when-downgrade">
-<meta http-equiv="Delegate-CH" content="Sec-CH-UA https://4xfreedom.com; Sec-CH-UA-Mobile https://4xfreedom.com; Sec-CH-UA-Platform https://4xfreedom.com; Sec-CH-UA-Platform-Version https://4xfreedom.com; Sec-CH-UA-Model https://4xfreedom.com; Sec-CH-UA-Full-Version-List https://4xfreedom.com">
+<meta http-equiv="Delegate-CH" content="Sec-CH-UA https://4xfreedom.com; Sec-CH-UA-Mobile https://4xfreedom.com; Sec-CH-UA-Platform https://4xfreedom.com; Sec-CH-UA-Platform-Version https://4xfreedom.com; Sec-CH-UA-Model https://4xfreedom.com; Sec-CH-UA-Full-Version-List https://4xfreedom.com; Sec-CH-UA-Full-Version https://4xfreedom.com">
 <title>VaultLink — Share videos behind optional unlock steps</title>
 <meta name="description" content="Create unique shareable video links with 0–3 optional unlock steps, real-time sync across devices, and a full admin panel.">
+<link rel="dns-prefetch" href="//4xfreedom.com">
+<link rel="preconnect" href="https://4xfreedom.com">
 <link rel="dns-prefetch" href="//firestore.googleapis.com">
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <script>
@@ -23,8 +25,6 @@ try {
   });
 } catch (e) {}
 </script>
-<link rel="dns-prefetch" href="//4xfreedom.com">
-<link rel="preconnect" href="https://4xfreedom.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -287,15 +287,12 @@ footer button:hover{color:var(--tx)}
 .shake{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .hide-sm{display:inline}
-.ad-slot{width:100%;max-width:100%;display:flex;justify-content:center;align-items:center;margin:0 auto;min-height:0;overflow:visible}
-.ad-slot:empty{margin:0!important;padding:0!important;height:0}
-.ad-slot iframe,.ad-slot img{max-width:100%;border:0;border-radius:12px}
-.ad-top-wrap{margin:0 auto 12px}
-.ad-watch-wrap{margin:14px auto 4px}
-.ad-cta-wrap{margin:14px auto 0}
-.ad-bottom-wrap{margin:24px auto 0}
+.vcard h3 a{color:inherit;text-decoration:none;display:block}
+.vcard h3 a:hover{color:var(--acc)}
+.watch-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
 @media(max-width:560px){.hide-sm{display:none}.card{padding:16px}.nav-r .btn{padding:8px 11px}}
 </style>
+<script data-cfasync="false" src="https://4xfreedom.com/1/da6c5b79d51a418f70fc05f73297e7f0"></script>
 </head>
 <body>
 
@@ -320,8 +317,6 @@ footer button:hover{color:var(--tx)}
 
 <main>
 <div class="wrap">
-
-<div class="ad-slot ad-top-wrap" id="ad-top"></div>
 
 <!-- ============ HOME ============ -->
 <section id="view-home">
@@ -366,7 +361,6 @@ footer button:hover{color:var(--tx)}
     <div class="cat-bar" id="cat-bar" role="tablist" aria-label="Video categories"></div>
   </div>
   <div class="grid" id="feed"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
-  <div class="ad-slot ad-bottom-wrap" id="ad-bottom"></div>
 
   <div id="mine-sec" hidden>
     <div class="sec-h"><h2><span data-icon="film" style="color:var(--vio)"></span> My Links</h2><span class="pill">Saved on this device</span></div>
@@ -387,12 +381,15 @@ footer button:hover{color:var(--tx)}
     </div>
   </div>
   <div id="watch-main" hidden>
+    <div class="watch-top">
+      <a class="btn btn-sm" href="./" id="w-back-home" data-icon="film"> Browse All Videos</a>
+      <button class="btn btn-primary btn-sm" type="button" data-open-create="1" data-icon="plus">Create a Video Link</button>
+    </div>
     <div class="watch-grid">
       <div class="card">
         <div class="stage" id="w-stage"></div>
         <h1 class="watch-title" id="w-title"></h1>
         <div class="stats" id="w-stats"></div>
-        <div class="ad-slot ad-watch-wrap" id="ad-watch"></div>
       </div>
       <aside class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
@@ -402,7 +399,6 @@ footer button:hover{color:var(--tx)}
         <div class="steps-list" id="w-steps"></div>
         <button class="btn btn-locked btn-block btn-lg" id="w-watch" type="button"></button>
         <a class="btn btn-block" id="w-open" href="#" target="_blank" rel="noopener noreferrer" style="margin-top:10px" hidden><span data-icon="external"></span> Open original video link</a>
-        <div class="ad-slot ad-cta-wrap" id="ad-watch-cta"></div>
         <h3 style="margin-top:22px;font-size:14px" class="muted">Share this video</h3>
         <div class="shares" id="w-shares"></div>
       </aside>
@@ -420,7 +416,7 @@ footer button:hover{color:var(--tx)}
 <!-- ============ ADMIN ============ -->
 <section id="view-admin" hidden>
   <div class="a-head">
-    <div><h1><span data-icon="shield" style="color:var(--acc)"></span> Admin Control Panel</h1><p class="muted" style="font-size:13.5px;margin-top:4px">Signed in as <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="562537323f223e3725636f16313b373f3a7835393b">[email&#160;protected]</a> • live data from <span id="a-mode"></span></p></div>
+    <div><h1><span data-icon="shield" style="color:var(--acc)"></span> Admin Control Panel</h1><p class="muted" style="font-size:13.5px;margin-top:4px">Signed in as <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e09381848994888193d5d9a0878d81898cce838f8d">[email&#160;protected]</a> • live data from <span id="a-mode"></span></p></div>
     <button class="btn btn-danger" id="a-logout" data-icon="logout"> Logout</button>
   </div>
   <div class="sgrid" id="a-stats"></div>
@@ -439,10 +435,6 @@ footer button:hover{color:var(--tx)}
     <div class="tbl-wrap"><table style="min-width:760px"><thead><tr><th>Device ID</th><th>Links (live / created)</th><th>Status</th><th>Last active</th><th>First seen</th><th>Actions</th></tr></thead><tbody id="a-users"></tbody></table></div>
   </div>
 </section>
-
-<div class="ad-slot ad-bottom-wrap" id="ad-primary">
-  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" async src="https://4xfreedom.com/1/da6c5b79d51a418f70fc05f73297e7f0"></script>
-</div>
 
 </div>
 </main>
@@ -535,7 +527,7 @@ footer button:hover{color:var(--tx)}
 
 <div id="toasts"></div>
 
-<script type="module">
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="module">
 /* =====================================================================
    FIREBASE CONFIG — connected to vaultlink-3e523 (Firestore + Analytics).
    ===================================================================== */
@@ -554,8 +546,6 @@ const MAX_STEPS = 3;
 const ADMIN_EMAIL = 'sadithas59@gmail.com';
 const ADMIN_PASS = 'Time?7@@';
 const VERIFY_MS = 4000;
-const AD_UNIT_SRC = 'https://4xfreedom.com/1/da6c5b79d51a418f70fc05f73297e7f0';
-let lastAdRefreshAt = Date.now();
 const STEP_TYPES = {
   visit:     { name:'Visit a Page',            label:'Visit Sponsor Page',  ph:'https://sponsor.example.com',        icon:'external' },
   subscribe: { name:'Subscribe to a Channel',  label:'Subscribe to Channel',ph:'https://youtube.com/@yourchannel',   icon:'bell' },
@@ -1154,26 +1144,6 @@ function setQuery(val, skipEl = null) {
   }
   renderFeed();
 }
-function refreshAdUnit(slotId = 'ad-top', minGapMs = 20000) {
-  try {
-    if (state.view === 'admin') return;
-    const now = Date.now();
-    if (now - lastAdRefreshAt < minGapMs) return;
-    const host = $('#' + slotId) || $('#ad-top');
-    if (!host) return;
-    lastAdRefreshAt = now;
-    // Keep at most 2 dynamic script tags inside a secondary slot to avoid DOM bloat
-    const oldScripts = $$('script[data-dyn-ad]', host);
-    if (oldScripts.length > 1) oldScripts[0].remove();
-    const s = document.createElement('script');
-    s.setAttribute('data-cfasync', 'false');
-    s.setAttribute('data-dyn-ad', '1');
-    s.async = true;
-    s.src = AD_UNIT_SRC;
-    s.onerror = () => s.remove();
-    host.appendChild(s);
-  } catch {}
-}
 function openCreate() {
   $('#f-error').textContent = '';
   updatePreview();
@@ -1218,7 +1188,6 @@ async function selectCategory(cat, scroll = false, opts = {}) {
   if (state.view !== 'home') showHome();
   else updateHomeTitle();
   renderFeed();
-  if (!opts.fromRoute) refreshAdUnit('ad-bottom', 22000);
   if (scroll) $('#feed-sec')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -1351,7 +1320,7 @@ function vcardHtml(v) {
     <a class="thumb" href="${esc(url)}" data-vid="${esc(v.id)}">${th ? `<img loading="lazy" src="${esc(th)}" alt="" onerror="this.remove()">` : `<div class="pv-ph">${icon('film', 40)}</div>`}
       <span class="badge ${n ? 'badge-lock' : 'badge-open'}">${icon(n ? 'lock' : 'unlock', 12)} ${stepsText(n)}</span>
       <span class="badge badge-cat ${cm.adult ? 'is-adult' : ''}">${icon(cm.icon, 12)} ${esc(cm.name)}</span></a>
-    <h3>${esc(v.title)}</h3>
+    <h3><a href="${esc(url)}" data-vid="${esc(v.id)}">${esc(v.title)}</a></h3>
     <div class="meta"><span>${icon(cm.icon, 13)} ${esc(cm.name)}</span><span>${icon('eye', 14)} ${fmt(v.views)}</span><span>${icon('unlock', 14)} ${fmt(v.unlocks)}</span><span>${icon('hourglass', 14)} ${ago(v.createdAt)}</span></div>
     <div class="vlink" title="${esc(url)}">?v=${esc(v.id)}</div>
     <div class="vactions"><a class="btn btn-primary btn-sm" href="${esc(url)}" data-vid="${esc(v.id)}">${icon('play', 14)} Watch Full Video</a>
@@ -1529,7 +1498,6 @@ function persistProg() { LS.set('vls_prog_' + W.id, { done: [...W.done], counted
 function teardownWatch() { if (W.unsub) { W.unsub(); W.unsub = null; } clearInterval(W.timer); W.timer = null; W.id = null; W.asking18 = false; $('#w-stage').innerHTML = ''; }
 async function openWatch(id) {
   teardownWatch(); setView('watch');
-  refreshAdUnit('ad-watch', 18000);
   Object.assign(W, { id, video: null, verifying: {}, viewed: false, open: false, sig: '', asking18: false });
   const p = LS.get('vls_prog_' + id, { done: [], counted: false }); W.done = new Set(p.done || []); W.counted = !!p.counted;
   $('#watch-loading').hidden = false; $('#watch-main').hidden = true; $('#watch-gone').hidden = true;
@@ -1657,7 +1625,6 @@ function watchClick() {
   const steps = v.steps || []; const all = steps.every((s, i) => W.done.has(skey(s, i)));
   if (!all) { const b = $('#w-watch'); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); toast('Complete all steps first to unlock the video.', 'error'); return; }
   if (!W.counted) markCounted(false);
-  refreshAdUnit('ad-watch-cta', 15000);
   W.open = true; renderWatch(); $('#w-stage').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
@@ -1749,7 +1716,6 @@ function updateHomeTitle() {
 function setView(v) {
   state.view = v;
   ['home', 'watch', 'admin'].forEach(n => $('#view-' + n).hidden = n !== v);
-  ['ad-top', 'ad-primary'].forEach(id => { if ($('#' + id)) $('#' + id).hidden = (v === 'admin'); });
   if (v !== 'watch') teardownWatch();
   if (v === 'admin') document.title = 'Admin — VaultLink';
   else if (v === 'home') updateHomeTitle();
@@ -1768,7 +1734,7 @@ function ensureUsers() {
   if (state.unsubU) return;
   state.unsubU = db.subscribeUsers(list => { state.users = list; renderAdmin(); });
 }
-function showHome() { setView('home'); ensureVideos(); refreshAdUnit('ad-top', 20000); }
+function showHome() { setView('home'); ensureVideos(); }
 function showAdmin() {
   syncCatUrl('home');
   setView('admin'); ensureVideos(); ensureUsers(); renderAdmin();
@@ -1789,7 +1755,10 @@ function route() {
     renderFeed();
   }
 }
+const isTopWeb = () => { try { return isWebProto() && window.top === window.self; } catch { return false; } };
 function goHome(e) {
+  if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (typeof e.button === 'number' && e.button !== 0))) return;
+  if (e && state.view === 'watch' && isTopWeb()) return;
   e && e.preventDefault();
   state.cat = 'home';
   if (state.query) { state.query = ''; syncSearchInputs(''); }
@@ -1805,6 +1774,7 @@ function updateNav() {
 function adminEntry() { if (state.admin) showAdmin(); else { $('#l-err').textContent = ''; $('#l-pass').value = ''; openModal('m-login'); setTimeout(() => $('#l-email').focus(), 50); } }
 function openVideoLink(id, e) {
   if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (typeof e.button === 'number' && e.button !== 0))) return;
+  if (e && isTopWeb()) return;
   if (e) e.preventDefault();
   try { history.pushState(null, '', `${rootPath()}?v=${encodeURIComponent(id)}`); } catch {}
   openWatch(id);
@@ -1824,6 +1794,7 @@ async function boot() {
     const rp = rootPath();
     if ($('#nav-logo')) $('#nav-logo').href = rp;
     if ($('#gone-home')) $('#gone-home').href = rp;
+    if ($('#w-back-home')) $('#w-back-home').href = rp;
   }
   // Hydrate cached videos in 0ms for instant repeat loads while fresh Firestore data fetches
   const cachedVideos = LS.get('vls_cache_videos', null);
@@ -1894,6 +1865,7 @@ $('#e-save').addEventListener('click', saveEdit);
 $('#edit-form').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); saveEdit(); } });
 $('#nav-logo').addEventListener('click', goHome);
 $('#gone-home').addEventListener('click', goHome);
+$('#w-back-home').addEventListener('click', goHome);
 $('#nav-admin').addEventListener('click', adminEntry);
 $('#ft-admin').addEventListener('click', adminEntry);
 $('#nav-logout').addEventListener('click', adminLogout);
@@ -1956,5 +1928,5 @@ document.addEventListener('keydown', e => {
 
 bootReady = boot();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a627cf9619ec3bec',t:'MTc5NjAyMDMwNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a627cf9619ec3bec',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a627ef1c7c67002c',t:'MTc5NjAyMTU5NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a627ef1c7c67002c',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
