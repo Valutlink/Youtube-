@@ -27,8 +27,8 @@ try {
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   color-scheme:dark;
@@ -318,7 +318,23 @@ footer button:hover{color:var(--tx)}
 .watch-grid.theater{grid-template-columns:minmax(0,1fr)}
 .studio-bar{margin-bottom:14px;padding:12px 16px;border-radius:14px;border:1px solid rgba(244,63,94,.45);background:linear-gradient(90deg,rgba(244,63,94,.14),rgba(18,18,24,.95));display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 @media(max-width:560px){.hide-sm{display:none}.card{padding:16px}.nav-r .btn{padding:8px 11px}.mode-tabs{grid-template-columns:1fr}}
+
+/* ===== SITE NOTICE — shown on EVERY page / view ===== */
+.site-notice{display:flex;align-items:center;gap:11px;padding:12px 16px;margin:18px 0 2px;border-radius:14px;border:1px solid rgba(245,158,11,.38);background:linear-gradient(90deg,rgba(245,158,11,.15),rgba(245,158,11,.05));box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.site-notice .sn-ic{flex:none;width:30px;height:30px;border-radius:9px;background:rgba(245,158,11,.22);display:grid;place-items:center;font-size:15px}
+.site-notice p{margin:0;font-family:'Noto Sans Sinhala',Inter,system-ui,sans-serif;font-size:13.5px;font-weight:600;line-height:1.65;color:#fde68a}
+@media(max-width:560px){.site-notice{padding:10px 12px;gap:9px}.site-notice p{font-size:12.5px}}
+
+/* ===== AD SLOTS — clearly labelled, reserved space (no layout jumps) ===== */
+.ad-slot{position:relative;width:100%;max-width:760px;margin:20px auto;padding:26px 14px 16px;min-height:92px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ad-slot::before{content:"Advertisement";position:absolute;top:7px;left:13px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--dim)}
+.ad-slot .ad-hint{font-size:12.5px;color:var(--dim);text-align:center;line-height:1.55}
+.ad-slot.ad-wide{max-width:1180px}
+.ad-slot.ad-tall{min-height:250px}
+@media(max-width:560px){.ad-slot{min-height:78px;margin:14px auto;padding:24px 10px 14px}}
+.ft-note{width:100%;text-align:center;font-family:'Noto Sans Sinhala',Inter,system-ui,sans-serif;font-size:12.5px;line-height:1.65;color:var(--mut)}
 </style>
+<!-- ⚠️ AD SCRIPT (monetization) — DO NOT CHANGE OR REMOVE -->
 <script data-cfasync="false" src="https://4xfreedom.com/1/da6c5b79d51a418f70fc05f73297e7f0"></script>
 </head>
 <body>
@@ -345,6 +361,17 @@ footer button:hover{color:var(--tx)}
 
 <main>
 <div class="wrap">
+
+<!-- ========== SITE NOTICE — shown on EVERY page ========== -->
+<div class="site-notice" role="note">
+  <span class="sn-ic">📢</span>
+  <p>Click කිරීමේදි ඇඩ් එකක් Open වුවහොත් නැවත Back වන්න Server එකට අවශ්‍ය වියදම් සඳහා ඇඩ් යොදා ඇත</p>
+</div>
+
+<!-- ========== TOP AD SLOT (every page) — paste your ad code inside, replace the hint ========== -->
+<div class="ad-slot ad-wide" id="ad-top">
+  <span class="ad-hint">🙏 Ads keep VaultLink free — thank you for supporting the server!</span>
+</div>
 
 <!-- ============ HOME ============ -->
 <section id="view-home">
@@ -390,6 +417,11 @@ footer button:hover{color:var(--tx)}
     <div class="cat-bar" id="cat-bar" role="tablist" aria-label="Video categories"></div>
   </div>
   <div class="grid" id="feed"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+
+  <!-- ========== HOME MID AD — paste your ad code inside ========== -->
+  <div class="ad-slot" id="ad-home">
+    <span class="ad-hint">🙏 Ads keep VaultLink free — thank you for supporting the server!</span>
+  </div>
 
   <div id="mine-sec" hidden>
     <div class="sec-h"><h2><span data-icon="film" style="color:var(--vio)"></span> My Links</h2><span class="pill">Saved on this device</span></div>
@@ -463,7 +495,15 @@ footer button:hover{color:var(--tx)}
         <a class="btn btn-block" id="w-open" href="#" target="_blank" rel="noopener noreferrer" style="margin-top:10px" hidden><span data-icon="external"></span> Open original video link</a>
         <h3 style="margin-top:22px;font-size:14px" class="muted">Share this video</h3>
         <div class="shares" id="w-shares"></div>
+        <!-- ========== WATCH SIDEBAR AD — paste your ad code inside ========== -->
+        <div class="ad-slot ad-tall" id="ad-watch-side" style="margin:16px 0 0;max-width:100%">
+          <span class="ad-hint">🙏 Ads keep VaultLink free — thank you for supporting the server!</span>
+        </div>
       </aside>
+    </div>
+    <!-- ========== WATCH PAGE AD (below player) — paste your ad code inside ========== -->
+    <div class="ad-slot ad-wide" id="ad-watch">
+      <span class="ad-hint">🙏 Ads keep VaultLink free — thank you for supporting the server!</span>
     </div>
     <div id="w-more-sec" hidden>
       <div class="sec-h">
@@ -503,10 +543,19 @@ footer button:hover{color:var(--tx)}
 
 <footer>
   <div class="wrap">
+    <!-- ========== FOOTER AD SLOT (every page) — paste your ad code inside ========== -->
+    <div class="ad-slot ad-wide" id="ad-footer">
+      <span class="ad-hint">🙏 Ads keep VaultLink free — thank you for supporting the server!</span>
+    </div>
+  </div>
+  <div class="wrap">
     <span>© <span id="yr"></span> VaultLink — real-time video link sharing</span>
     <span style="display:flex;gap:14px;flex-wrap:wrap">
       <button id="ft-admin" data-icon="shield"> Admin</button>
     </span>
+  </div>
+  <div class="wrap" style="justify-content:center">
+    <span class="ft-note">📢 Click කිරීමේදි ඇඩ් එකක් Open වුවහොත් නැවත Back වන්න Server එකට අවශ්‍ය වියදම් සඳහා ඇඩ් යොදා ඇත</span>
   </div>
 </footer>
 
@@ -2928,5 +2977,5 @@ window.addEventListener('pagehide', () => {
 
 bootReady = boot();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6284d1eeb5ddc57',t:'MTc5NjAyNTQ0Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6284d1eeb5ddc57',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6284d1eeb5ddc57',t:'MTc5NjAyNTQ0Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6284d1eeb5ddc57',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a62e56f689eaa59b',t:'MTc5NjA4ODc2Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a62e56f689eaa59b',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
